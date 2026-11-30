@@ -1,8 +1,8 @@
 # Application Foundation: Tasks
 
-**Status:** DRAFT, drafted by Kiro; scope and decisions are the owner's (traced by Q-number in `requirements.md` section 9). Task 1 is ticked below as complete **as a toolchain probe only**. Task 2 is ticked as complete, with the deferrals it lists. Tasks 3 to 10 are not started. A box is ticked only after the command has run and its result is recorded in `docs/KIRO_USAGE.md`. No application acceptance criterion (A-1 to A-14) has been run.
+**Status:** DRAFT, drafted by Kiro; scope and decisions are the owner's (traced by Q-number in `requirements.md` section 9). Task 1 is ticked below as complete **as a toolchain probe only**. Task 2 is ticked as complete, with the deferrals it lists. Task 3 is ticked as complete; Zod stays at the root by owner decision (Q-19). Tasks 4 to 10 are not started. A box is ticked only after the command has run and its result is recorded in `docs/KIRO_USAGE.md`. No application acceptance criterion (A-1 to A-14) has been run.
 
-Dependencies: Task 2 is done (see below). Task 3 also carries Zod's move to `entropy-contracts` (Q-6), deferred from Task 2. Task 5 uses the `typescript-classic` alias (Q-15), which Task 2 installed. Task 6 uses `happy-dom` (Q-16). `pnpm` is on the owner's user PATH (Q-18), so README commands can be run as written once they exist.
+Dependencies: Tasks 2 and 3 are done (see below). Commit hashes cited in these records before 2026-11-30's history rewrite map as follows: `56ec6d8` became `41989f6`, `14d9f2a` became `a1230eb`, and the Task 2 commit `46b8ebc` became `41bf376`. Task 5 uses the `typescript-classic` alias (Q-15), which Task 2 installed. Task 6 uses `happy-dom` (Q-16). `pnpm` is on the owner's user PATH (Q-18), so README commands can be run as written once they exist.
 
 Tasks are in dependency order. Each task lists the requirements it serves and how it is verified.
 
@@ -27,9 +27,16 @@ Tasks are in dependency order. Each task lists the requirements it serves and ho
   First, commit one baseline with no later implementation changes (Q-9, approved). Explicit baseline scope: the reviewed `README.md`; `docs/` (`ENTROPY_MASTER_BRIEF.md`, `OPEN_ITEMS_AND_EOD_PLAN.md`, `TEMPORAL_ENGINE_HANDBOOK.md`, `KIRO_USAGE.md` and `STORY_BIBLE.md`, added at the owner's request); `.kiro/steering/kiro-first-engineering.md`; `.kiro/specs/application-foundation/requirements.md`, `design.md` and `tasks.md`; and the workspace files `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `tsconfig.base.json`. `docs/KIRO_USAGE.md` is included with the Task 1 results already recorded. Before committing, show the exact staged file list and staged diff and wait for the owner's explicit approval of that exact baseline; show `git status` before and after. Root configuration edits happen only after the baseline commit. Status: baseline committed as `56ec6d8` at the owner-approved staged-diff SHA-256 `A7B3D51218AB1BBE8298E4E470903526F438CB1F01D0FD2A4627533A31E04176`. Next, correct root `package.json` (private, metadata, MIT, scripts, `engines.node` `">=24.7.0 <25"` and `.nvmrc` `24.7.0` per Q-13, the `typescript-classic` alias dev dependency per Q-15; the five declared versions unchanged per Q-14), extend `tsconfig.base.json` (C-2), apply Q-6 (zod placement), and use `temporal-engine` as the next spec name (Q-8; the old empty folder is left on disk, since it has no tracked contents).
   Serves: C-2, C-4, C-5, C-6, K-5. Verify: `pnpm install` succeeds; `git status` shows only intended changes.
 
-- [ ] **3. Shared package skeletons.**
+- [x] **3. Shared package skeletons.** Complete. Zod stays at the root by owner decision (Q-19, below).
   Create `entropy-contracts`, `entropy-core`, `entropy-world` with `package.json`, `tsconfig.json`, a single exported constant each, and a smoke test. Apply the `lib`/`types` restriction to core, contracts and world (all pure, Q-3). No `build` script (Q-5). `entropy-ui` is not created (Q-4). Apply Zod's placement (Q-6, P-11), deferred from Task 2: move `zod` to `entropy-contracts` if a schema there uses it; otherwise leave it at the root and raise its removal with the owner.
-  Serves: P-1, P-3, P-4, P-6, P-7, P-8, P-10, C-3, C-7, C-8, T-1, T-2. Verify: A-7.
+  Done as recorded in `docs/KIRO_USAGE.md` ("Task 3 results"):
+  - `@entropy/contracts`, `@entropy/core` and `@entropy/world` exist. Each has one `exports` entry pointing at `src/index.ts`, `sideEffects: false`, `typecheck` (`tsc --noEmit -p tsconfig.json`) and `test` (`vitest run`) scripts, and no `build` script.
+  - Each exports one constant (`CONTRACTS_PACKAGE`, `CORE_PACKAGE`, `WORLD_PACKAGE`) and has one smoke test.
+  - Each `tsconfig.json` extends `tsconfig.base.json` and sets `lib: ["ES2022"]`, `types: []` and `noEmit: true`.
+  - No package depends on another yet, so P-6 and C-7 (`workspace:*` links) are not exercised; the first real cross-package link comes with the apps (Tasks 6 and 7).
+  - `pnpm-lock.yaml` gained three empty importer entries.
+  Zod (Q-6, P-11, Q-19): no schema exists in `entropy-contracts`, so `zod` was **not** moved. The owner decided to keep it as a root dev dependency until the first schema is added to `@entropy/contracts`, and to move it there in that same change (Q-19).
+  Serves: P-1, P-3, P-4, P-6, P-7, P-8, P-10, C-3, C-7, C-8, T-1, T-2. Verify: A-7 (passed, see `docs/KIRO_USAGE.md`).
 
 - [ ] **4. Boundary-check tests first.**
   Write fixtures and tests for rules B1 to B6 expecting failure for each violation, a clean case expecting success, and fixtures documenting known AST-check limits (aliasing, computed access).

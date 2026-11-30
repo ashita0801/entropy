@@ -1,6 +1,6 @@
 # Application Foundation: Requirements
 
-**Status:** DRAFT, revised after owner answers to Q-1 to Q-18 (section 9). Owner decisions are recorded. The spec was committed in baseline `56ec6d8` and pushed; it has not had a final owner sign-off as a whole. Tasks 1 and 2 are done as recorded in `tasks.md`. Task 1 (toolchain probes in a temporary project) is complete to the extent recorded in `docs/KIRO_USAGE.md`. No application code exists and no application acceptance check has been run.
+**Status:** DRAFT, revised after owner answers to Q-1 to Q-18 (section 9). Owner decisions are recorded. The spec was committed in the baseline (now `41989f6`) and pushed; it has not had a final owner sign-off as a whole. Tasks 1 to 3 are done as recorded in `tasks.md`. Of the acceptance criteria, only A-7 has been run. Task 1 (toolchain probes in a temporary project) is complete to the extent recorded in `docs/KIRO_USAGE.md`. No application code exists and no application acceptance check has been run.
 **Drafted by:** Kiro (IDE agent session). **Decisions and approvals by:** the project owner, Ashita Phulwani. Items labelled OWNER below are the owner's decisions; Kiro recorded them.
 **Sources read:** `.kiro/steering/kiro-first-engineering.md`, `docs/ENTROPY_MASTER_BRIEF.md`, `docs/OPEN_ITEMS_AND_EOD_PLAN.md`, `docs/TEMPORAL_ENGINE_HANDBOOK.md`, `docs/KIRO_USAGE.md`, plus the current repository state.
 
@@ -27,7 +27,8 @@ Out of scope (separate specs, not approved by this one): event catalogue and eng
 |---|---|
 | Git | `main` equals `origin/main`; one commit, `766191f Initial commit`. |
 | Working tree when first inspected | `README.md` modified; `.kiro/`, `docs/`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `tsconfig.base.json` untracked. |
-| Baseline | 14 files were committed locally as `56ec6d8` after the owner approved the exact staged diff (SHA-256 `A7B3D51218AB1BBE8298E4E470903526F438CB1F01D0FD2A4627533A31E04176`). Pushed to `origin/main` together with the follow-up commit `14d9f2a`. |
+| Baseline | 14 files were committed as `56ec6d8` after the owner approved the exact staged diff (SHA-256 `A7B3D51218AB1BBE8298E4E470903526F438CB1F01D0FD2A4627533A31E04176`). They were pushed with the follow-up commit `14d9f2a`. At the owner's instruction, the three project commits were then rebased to reset their author to `ashita0801` and force-pushed with a lease. The rewrite changed only authorship: `56ec6d8` became `41989f6`, `14d9f2a` became `a1230eb`, and Task 2's `46b8ebc` became `41bf376`. |
+| Shared packages (Task 3) | `packages/entropy-contracts`, `entropy-core` and `entropy-world` are skeleton packages (`@entropy/contracts`, `@entropy/core`, `@entropy/world`), each with one exported constant and one smoke test. `packages/entropy-ui/src` stays an empty folder, not a package (Q-4). Apps are still empty folders. |
 | `docs/STORY_BIBLE.md` | Created by the project owner and part of the baseline. Kiro changed only its formatting (line breaks and inline lists) and marked the Nyxara-opens detail as proposed (D-06), at the owner's request. See "Authorship and edit record" in `docs/KIRO_USAGE.md`. |
 | Directories | `apps/clockspire`, `apps/gilded-abyss`, `packages/entropy-contracts/src`, `packages/entropy-core/{src,tests}`, `packages/entropy-ui/src` exist and are empty. `packages/entropy-world` does not exist. |
 | `.kiro` | `steering/kiro-first-engineering.md`; empty folders `hooks/`, `settings/`, `specs/01-turning-engine/`. |
@@ -66,7 +67,7 @@ Out of scope (separate specs, not approved by this one): event catalogue and eng
 | P-8 | `entropy-contracts`, `entropy-core` and `entropy-world` are each type-checked without DOM types (`lib: ["ES2022"]`, `types: []`), so a DOM reference fails compilation. | REC | Enforces P-3, P-4 and P-7 mechanically; matches `design.md` section 3 |
 | P-9 | `entropy-ui` is not created in the foundation. The empty placeholder folder is left alone; no time is spent deleting it. | OWNER | Owner decision Q-4 |
 | P-10 | Shared packages are consumed as workspace TypeScript source with no per-package build step. Revisit only if a tool demonstrably cannot consume it. | OWNER | Owner decision Q-5 |
-| P-11 | `zod` moves from the repository root to `entropy-contracts`, if schemas there use it. Schemas are validation and contracts, not domain logic. If no schema uses it in the foundation, it is removed from the root only after owner review of the change. | OWNER | Owner decision Q-6 |
+| P-11 | `zod` stays a root dev dependency until the first schema is added to `@entropy/contracts`; that change moves it into `@entropy/contracts` (Q-19). Schemas are validation and contracts, not domain logic. | OWNER | Owner decision Q-6 |
 
 ## 5. Requirements: conventions and determinism
 
@@ -105,13 +106,13 @@ Out of scope (separate specs, not approved by this one): event catalogue and eng
 | K-3 | `.kiro/steering/` keeps the current policy. No new steering file is added in the foundation. A tech/structure steering file is proposed only after the layout is approved. | REC | |
 | K-4 | No hooks, custom agents, MCP servers, skills or Powers are created in the foundation. `.kiro/hooks/` and `.kiro/settings/` stay empty. | DOC | Steering: avoid them before the foundation exists |
 | K-5 | `.kiro/` is committed (steering and specs), not git-ignored. | DOC | Steering "Committed `.kiro/`" |
-| K-6 | `docs/KIRO_USAGE.md` gets an entry only for work that happened and has a recorded result. The current facts for this spec are: drafted by Kiro; reviewed and revised by the owner's decisions Q-1 to Q-18; Task 1 complete as a toolchain probe only; no application code; no acceptance criterion run; baseline `56ec6d8` and follow-up `14d9f2a` pushed to `origin/main`; Task 2 root configuration done, with Zod deferred to Task 3. | DOC | Steering; Usage log |
+| K-6 | `docs/KIRO_USAGE.md` gets an entry only for work that happened and has a recorded result. The current facts for this spec are: drafted by Kiro; reviewed and revised by the owner's decisions Q-1 to Q-18; Task 1 complete as a toolchain probe only; no application code; no acceptance criterion run; baseline, follow-up and Task 2 pushed to `origin/main` (now `41989f6`, `a1230eb`, `41bf376` after the authorship rewrite); Task 3 shared package skeletons done, with A-7 passed; `zod` kept at the root until the first schema is added to `@entropy/contracts` (Q-19). | DOC | Steering; Usage log |
 | K-7 | The usage log's `Specifications` and `Verification status` tables are updated with actual results after each implementation task, never before. | DOC | Usage log |
 | K-8 | Architecture decision records go in `docs/adr/` once the owner approves a decision. Handbook ADR-1 to ADR-7 stay "proposed" until then. | REC | Handbook s14 |
 
 ## 8. Acceptance criteria
 
-Each criterion lists the observable step. **Status of every criterion: not run.**
+Each criterion lists the observable step. **Status: A-7 passed (Task 3, results in `docs/KIRO_USAGE.md`). The DOM half of A-11 was observed in Task 3, but A-11 is not complete until its `Date.now()` half runs against the boundary check (Task 5). Every other criterion is not run.**
 
 | ID | Criterion | Observable verification (to be run after implementation) |
 |---|---|---|
@@ -141,7 +142,7 @@ Each criterion lists the observable step. **Status of every criterion: not run.*
 | Q-3 | `entropy-world` is pure TypeScript. | P-7 |
 | Q-4 | Do not create `entropy-ui` now. Leave the empty placeholder folder. | P-9 |
 | Q-5 | Consume workspace TypeScript source, no per-package builds. Revisit if tools show a need. | P-10 |
-| Q-6 | Move `zod` to `entropy-contracts` if schemas there use it. Deferred from Task 2 to Task 3, because no schema exists yet; `zod` is still a root dev dependency. | P-11, Task 3 |
+| Q-6 | Move `zod` to `entropy-contracts` if schemas there use it. Deferred from Task 2 to Task 3. In Task 3 no schema was added, so `zod` was not moved and stays a root dev dependency. | P-11, Task 3 |
 | Q-7 | Small in-repo boundary check using TypeScript AST analysis, with violation fixtures. | T-4, T-5, T-7 |
 | Q-8 | Use `temporal-engine`. The old `01-turning-engine` folder is empty and has no tracked contents. | K-2 |
 | Q-9 | Commit the reviewed `README.md` plus existing docs, steering and workspace files as one baseline, without later implementation changes. The owner also asked to see the exact staged file list and diff and to approve that exact baseline before it is committed, and to include `docs/STORY_BIBLE.md` in the baseline scope. Status: done. The owner approved the exact staged diff and the 14 files, including `docs/STORY_BIBLE.md`, were committed as `56ec6d8` and pushed to `origin/main`. | Task 2 |
@@ -159,6 +160,12 @@ Each criterion lists the observable step. **Status of every criterion: not run.*
 | Q-16 | `happy-dom` for app smoke tests. | Task 6 |
 | Q-17 | Owner approved installing pnpm 12.23.0 globally with `npm install -g`, run outside the repository, and verifying `pnpm --version` in a fresh shell. Result: installed (exit 0). `pnpm.cmd --version` printed 12.23.0 by full path. The first fresh-shell check **failed** because the npm global directory was not on PATH; it passed after the owner's PATH change (Q-18). | s2, Q-18 |
 | Q-18 | The owner added `C:\Users\ashit\AppData\Roaming\npm` to the user PATH. Kiro did not change PATH. Fresh-shell check afterwards, outside and inside the repo: `where pnpm.cmd` found `C:\Users\ashit\AppData\Roaming\npm\pnpm.cmd`; `pnpm --version` printed `12.23.0`, exit 0. | s2 |
+
+### Decided after Task 3
+
+| ID | Decision | Recorded in |
+|---|---|---|
+| Q-19 | Keep `zod` as a root dev dependency until the first schema is added to `@entropy/contracts`, then move it there in that same change. | P-11, Task 3 |
 
 ### Still open
 
