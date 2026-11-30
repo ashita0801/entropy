@@ -1,0 +1,58 @@
+# Application Foundation: Tasks
+
+**Status:** DRAFT, drafted by Kiro; scope and decisions are the owner's (traced by Q-number in `requirements.md` section 9). Task 1 is ticked below as complete **as a toolchain probe only**. Tasks 2 to 10 are not started. A box is ticked only after the command has run and its result is recorded in `docs/KIRO_USAGE.md`. No application acceptance criterion (A-1 to A-14) has been run.
+
+Dependencies: Task 2 needs the owner's approval of the exact staged baseline (Q-9). Task 5 uses the `typescript-classic` alias (Q-15) once Task 2 adds it. Task 6 uses `happy-dom` (Q-16) and needs the PATH question (Q-18) settled before its README commands can be verified as written.
+
+Tasks are in dependency order. Each task lists the requirements it serves and how it is verified.
+
+- [x] **1. Verify the toolchain (report only; no repository changes).** Complete as a toolchain probe, with the exceptions below.
+  Scope as run, in temporary directories outside the repo on Node v24.7.0: registry lookup and a joint install of the five declared versions; `tsc` with the C-2 strict flags and a DOM-reference rejection; a Vitest run with a fast-check property and a zod schema; jsdom and happy-dom probes; a `.mts` script run by Node's native type stripping; classic compiler API availability, including fixture checks with the `typescript-classic` alias (`typescript@6.0.3`); `pnpm build` behaviour for a package without a `build` script; a global pnpm install; and a `--frozen-lockfile` install of a copy of the current lockfile. Results are in `docs/KIRO_USAGE.md` ("Task 1 results"). Declared versions were unchanged (Q-14).
+  Not achieved or not done, and not claimed:
+  - Corepack could not run pnpm 12 (`pnpm.cjs` versus `pnpm.mjs`). The earlier plan to enable Corepack is obsolete and was not used.
+  - A fresh shell could not find `pnpm`, because the npm global directory is not on PATH. PATH was not changed (Q-18).
+  - TypeScript 7.0.2 has no classic compiler API. A walk of call expressions through `typescript/unstable/sync` was not completed; the `typescript-classic` alias was used instead.
+  - The alias does not detect aliased function references such as `const now = Date.now; now()`.
+  - The Vitest root or workspace configuration form was not chosen; only single-file runs were done.
+  - No repository code, test or acceptance criterion was run.
+  Serves: Q-1, Q-11, Q-12, T-3, T-7. Verify: results table in `docs/KIRO_USAGE.md`; probe logs are outside the repository.
+
+- [ ] **2. Baseline commit, then root configuration.**
+  First, commit one baseline with no later implementation changes (Q-9, approved). Explicit baseline scope: the reviewed `README.md`; `docs/` (`ENTROPY_MASTER_BRIEF.md`, `OPEN_ITEMS_AND_EOD_PLAN.md`, `TEMPORAL_ENGINE_HANDBOOK.md`, `KIRO_USAGE.md` and `STORY_BIBLE.md`, added at the owner's request); `.kiro/steering/kiro-first-engineering.md`; `.kiro/specs/application-foundation/requirements.md`, `design.md` and `tasks.md`; and the workspace files `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `tsconfig.base.json`. `docs/KIRO_USAGE.md` is included with the Task 1 results already recorded. Before committing, show the exact staged file list and staged diff and wait for the owner's explicit approval of that exact baseline; show `git status` before and after. Root configuration edits happen only after the baseline commit. Status: files staged, not committed. Then correct root `package.json` (private, metadata, MIT, scripts, `engines.node` `">=24.7.0 <25"` and `.nvmrc` `24.7.0` per Q-13, the `typescript-classic` alias dev dependency per Q-15; the five declared versions unchanged per Q-14), extend `tsconfig.base.json` (C-2), apply Q-6 (zod placement), and use `temporal-engine` as the next spec name (Q-8; the old empty folder is left on disk, since it has no tracked contents).
+  Serves: C-2, C-4, C-5, C-6, K-5. Verify: `pnpm install` succeeds; `git status` shows only intended changes.
+
+- [ ] **3. Shared package skeletons.**
+  Create `entropy-contracts`, `entropy-core`, `entropy-world` with `package.json`, `tsconfig.json`, a single exported constant each, and a smoke test. Apply the `lib`/`types` restriction to core, contracts and world (all pure, Q-3). No `build` script (Q-5). `entropy-ui` is not created (Q-4).
+  Serves: P-1, P-3, P-4, P-6, P-7, P-8, P-10, C-3, C-7, C-8, T-1, T-2. Verify: A-7.
+
+- [ ] **4. Boundary-check tests first.**
+  Write fixtures and tests for rules B1 to B6 expecting failure for each violation, a clean case expecting success, and fixtures documenting known AST-check limits (aliasing, computed access).
+  Serves: T-5, A-10. Verify: tests fail for the right reason before the script exists.
+
+- [ ] **5. Boundary-check script.**
+  Implement `scripts/check-boundaries.ts` with the TypeScript compiler API (AST, not regex) and the `check:boundaries` root script until Task 4 tests pass. Import the compiler API from the `typescript-classic` alias (Q-15), not from `typescript@7.0.2`. Document its limits in a short README, including that aliased function references such as `const now = Date.now; now()` are not detected.
+  Serves: T-4, P-2, P-5, C-9, F-3. Verify: A-9, A-10, A-11.
+
+- [ ] **6. Clockspire shell.**
+  Vite, React and TypeScript app on port 5173 with a shell page, a smoke import from contracts and core, a smoke test under `happy-dom` (Q-16), and a README with the documented commands. The README build command is `pnpm --filter @entropy/clockspire build`, identical to A-4 (F-9).
+  Serves: F-1 to F-9, A-2, A-4, A-6, A-12. Verify: run each README command exactly as written.
+
+- [ ] **7. Gilded Abyss shell.**
+  Same as Task 6 on port 5174. Neither app references the other.
+  Serves: F-1 to F-9, A-3, A-4, A-6, A-12. Verify: as Task 6.
+
+- [ ] **8. Independence proof.**
+  Run acceptance A-5 in temporary copies (one app removed each time) and A-2/A-3 with the other app stopped.
+  Serves: F-2, F-3, A-5. Verify: recorded outputs.
+
+- [ ] **9. Root commands and full check.**
+  Confirm `pnpm typecheck`, `test`, `build` (recursive, `--if-present`), `check:boundaries` and `check` from the root, and record how the recursive build behaves with package-less `build` scripts (A-4). Run A-1 on a fresh clone.
+  Serves: C-4, A-1, A-8. Verify: recorded exit codes.
+
+- [ ] **10. Evidence and handoff.**
+  Update `docs/KIRO_USAGE.md` (work log, specification status, verification table, libraries) with only what ran. Add `.kiro/steering/structure.md` if approved. Report unmet criteria and remaining risks.
+  Serves: K-6, K-7, A-14. Verify: every claim in the log maps to a recorded command result.
+
+## Not in this spec
+
+Event catalogue and engine behaviour (`temporal-engine`), persistence, features, gestures, Observatory, characters, audio, Playwright, hooks, agents, MCP, Powers, deployment.
