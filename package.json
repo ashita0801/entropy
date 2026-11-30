@@ -1,14 +1,19 @@
 {
   "name": "entropy",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "ENTROPY: The Myth of the Last Hour. Two independently runnable apps (Clockspire and Gilded Abyss) on a shared deterministic temporal engine.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "build": "pnpm -r --if-present build"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Ashita Phulwani",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.7.0 <25"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -21,6 +26,7 @@
   "devDependencies": {
     "fast-check": "^4.11.0",
     "typescript": "^7.0.2",
+    "typescript-classic": "npm:typescript@6.0.3",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"
   }

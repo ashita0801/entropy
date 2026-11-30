@@ -67,13 +67,13 @@ Every package and app defines the same script names so root commands can fan out
 | `dev` | none | `vite` |
 | `build` | none (source consumed directly, Q-5) | `vite build` |
 
-Root scripts (proposed):
+Root scripts. Task 2 added `typecheck`, `test` and `build`; `check:boundaries` and `check` are still proposed (Tasks 5 and 9). With no workspace package yet, all three added scripts report "No projects matched the filters" and exit 0. That is a no-op, not a pass.
 
 | Script | Behaviour |
 |---|---|
-| `typecheck` | `pnpm -r typecheck` |
-| `test` | `pnpm -r test` |
-| `build` | `pnpm -r --if-present build`. In the Task 1 temporary workspace, `pnpm -r build` exited 0 even though one package had no `build` script, but `pnpm --filter <package-without-build> build` failed unless `--if-present` was given. `--if-present` is kept as a safeguard. Behaviour in this repository is unverified until Task 9. |
+| `typecheck` | `pnpm -r --if-present typecheck` (added in Task 2) |
+| `test` | `pnpm -r --if-present test` (added in Task 2) |
+| `build` | `pnpm -r --if-present build` (added in Task 2). In the Task 1 temporary workspace, `pnpm -r build` exited 0 even though one package had no `build` script, but `pnpm --filter <package-without-build> build` failed unless `--if-present` was given. `--if-present` is kept as a safeguard. Behaviour in this repository is unverified until Task 9. |
 | `check:boundaries` | runs `scripts/check-boundaries.ts` |
 | `check` | `typecheck`, `check:boundaries`, `test` in that order |
 
@@ -89,7 +89,7 @@ pnpm --filter @entropy/clockspire typecheck
 
 Gilded Abyss uses `@entropy/gilded-abyss` and port 5174.
 
-Dependency rules: internal packages use `workspace:*`; apps list the shared packages they use; shared packages list no app. Runtime dependencies stay minimal: React and React DOM in apps, `zod` in `entropy-contracts` if approved (Q-6). Dev tools live at the root, except tools needed to build one app (Vite, the React plugin), which live in that app.
+Dependency rules: internal packages use `workspace:*`; apps list the shared packages they use; shared packages list no app. Runtime dependencies stay minimal: React and React DOM in apps, `zod` in `entropy-contracts` if a schema there uses it (Q-6; deferred to Task 3, and still a root dev dependency after Task 2). The `typescript-classic` alias is a root dev dependency, used only by the boundary script (Q-15). Dev tools live at the root, except tools needed to build one app (Vite, the React plugin), which live in that app.
 
 ## 5. Architecture-boundary check
 
@@ -130,7 +130,7 @@ Output: one line per violation (`rule, file:line, message`), exit code 1 if any,
 | pnpm 12.23.0 is installed globally, and the owner added its directory (`C:\Users\ashit\AppData\Roaming\npm`) to the user PATH (Q-18). A fresh-shell check then printed `12.23.0` (exit 0). Corepack still cannot run pnpm 12 (`pnpm.cjs` versus `pnpm.mjs`). | A machine without that PATH entry, or a shell started before the change, will not find `pnpm`. Corepack is not a fallback. | The PATH entry is the owner's machine setting, not repository configuration. Document it in the app READMEs' prerequisites. A-13 is still not run, because no app README exists yet |
 | `pnpm-lock.yaml` will change when the `typescript-classic` alias and later dependencies are added. A copy of the current lockfile passed `--frozen-lockfile` in Task 1 (temp folder). | `--frozen-lockfile` fails after dependency edits if the lockfile is not regenerated | Regenerate the lockfile in the same task that edits dependencies and show the diff to the owner |
 | The AST boundary check cannot catch aliased function references such as `const now = Date.now; now()`, or computed access. It also relies on a second TypeScript copy (`typescript-classic`, 6.0.3), because 7.0.2 has no classic compiler API (Q-15). | Violations slip through; two TypeScript versions in the tree | Fixtures that document the known limits; the TS `lib` restriction as a second layer; the alias is used only by the boundary script |
-| The 14-file baseline was approved by the owner at staged-diff SHA-256 `A7B3D512...E04176` and committed locally as `56ec6d8` (not pushed). Later edits are separate commits. | Evidence records drifting from the committed state | Record each later change as its own small commit that the owner reviews. No implementation change was bundled into the baseline. |
+| The 14-file baseline was approved by the owner at staged-diff SHA-256 `A7B3D512...E04176`, committed as `56ec6d8` and pushed with follow-up `14d9f2a`. Later edits are separate commits. | Evidence records drifting from the committed state | Record each later change as its own small commit that the owner reviews. No implementation change was bundled into the baseline. |
 | Windows shell (`cmd`) path and script differences. | Scripts work in CI but not locally | Use Node scripts, not shell one-liners; run all acceptance steps on this machine |
 | Recursive root `build` may fail where packages have no `build` script. | `pnpm build` red despite working apps | Use `--if-present`; confirm in the repository in Task 9 |
 | Provenance of the steering file. | Evidence claims could be inaccurate | Resolved by owner statement: the steering file and the project docs are owner-authored. `docs/KIRO_USAGE.md` ("Authorship and edit record") lists Kiro's edits; Kiro has not edited the steering file. Whether Kiro loads it is still unverified. |
