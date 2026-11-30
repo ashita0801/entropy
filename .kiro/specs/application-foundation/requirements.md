@@ -1,6 +1,6 @@
 # Application Foundation: Requirements
 
-**Status:** DRAFT, revised after owner answers to Q-1 to Q-18 (section 9). Owner decisions are recorded; the spec as a whole is not yet committed or finally approved. Task 1 (toolchain probes in a temporary project) is complete to the extent recorded in `docs/KIRO_USAGE.md`. No application code exists and no application acceptance check has been run.
+**Status:** DRAFT, revised after owner answers to Q-1 to Q-18 (section 9). Owner decisions are recorded. The spec was committed locally in baseline `56ec6d8` (not pushed); it has not had a final owner sign-off as a whole. Task 1 (toolchain probes in a temporary project) is complete to the extent recorded in `docs/KIRO_USAGE.md`. No application code exists and no application acceptance check has been run.
 **Drafted by:** Kiro (IDE agent session). **Decisions and approvals by:** the project owner, Ashita Phulwani. Items labelled OWNER below are the owner's decisions; Kiro recorded them.
 **Sources read:** `.kiro/steering/kiro-first-engineering.md`, `docs/ENTROPY_MASTER_BRIEF.md`, `docs/OPEN_ITEMS_AND_EOD_PLAN.md`, `docs/TEMPORAL_ENGINE_HANDBOOK.md`, `docs/KIRO_USAGE.md`, plus the current repository state.
 
@@ -27,14 +27,14 @@ Out of scope (separate specs, not approved by this one): event catalogue and eng
 |---|---|
 | Git | `main` equals `origin/main`; one commit, `766191f Initial commit`. |
 | Working tree when first inspected | `README.md` modified; `.kiro/`, `docs/`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `tsconfig.base.json` untracked. |
-| Baseline | 14 files are staged for a baseline commit awaiting owner approval of the exact diff and hash (Q-9). Nothing is committed. The staged files match the working tree at the time of staging. |
-| `docs/STORY_BIBLE.md` | Created by the project owner. Part of the staged baseline at the owner's request (Q-9). Kiro changed only its formatting (line breaks and inline lists) and marked the Nyxara-opens detail as proposed (D-06), at the owner's request. |
+| Baseline | 14 files were committed locally as `56ec6d8` after the owner approved the exact staged diff (SHA-256 `A7B3D51218AB1BBE8298E4E470903526F438CB1F01D0FD2A4627533A31E04176`). Not pushed. |
+| `docs/STORY_BIBLE.md` | Created by the project owner and part of the baseline. Kiro changed only its formatting (line breaks and inline lists) and marked the Nyxara-opens detail as proposed (D-06), at the owner's request. See "Authorship and edit record" in `docs/KIRO_USAGE.md`. |
 | Directories | `apps/clockspire`, `apps/gilded-abyss`, `packages/entropy-contracts/src`, `packages/entropy-core/{src,tests}`, `packages/entropy-ui/src` exist and are empty. `packages/entropy-world` does not exist. |
 | `.kiro` | `steering/kiro-first-engineering.md`; empty folders `hooks/`, `settings/`, `specs/01-turning-engine/`. |
 | Root `package.json` | Placeholder npm-init fields (`main: index.js`, license `ISC`, empty description, failing `test` script, no `private`). `packageManager: pnpm@12.23.0`. devDependencies: `fast-check ^4.11.0`, `typescript ^7.0.2`, `vitest ^5.1.2`, `zod ^4.6.7`. |
 | `pnpm-workspace.yaml` | Globs `packages/*` and `apps/*`. |
 | `tsconfig.base.json` | `strict`, ES2022, `Bundler` resolution, `declaration`. No `lib`/`types` restriction. |
-| Toolchain on this machine | Node v24.7.0. pnpm 12.23.0 was installed globally with npm during Task 1 (owner approved). `pnpm` is **not found in a fresh shell** because `C:\Users\ashit\AppData\Roaming\npm` is not on PATH; it runs by full path to `pnpm.cmd`. PATH was not changed (Q-18 open). Corepack 0.34.0 cannot run pnpm 12 (it looks for `pnpm.cjs`; pnpm 12 ships `pnpm.mjs`), so Corepack is not part of the plan. |
+| Toolchain on this machine | Node v24.7.0. pnpm 12.23.0 was installed globally with npm during Task 1 (owner approved). The first fresh-shell check failed because `C:\Users\ashit\AppData\Roaming\npm` was not on PATH. The owner then added it to the user PATH (Q-18). A later fresh-shell check, outside and inside the repo, found `pnpm.cmd` there and printed `12.23.0` (exit 0). Corepack 0.34.0 cannot run pnpm 12 (it looks for `pnpm.cjs`; pnpm 12 ships `pnpm.mjs`), so Corepack is not part of the plan. |
 | Declared versions (Task 1 evidence) | Unchanged, as the owner confirmed (Q-14). In a temporary project outside the repo: all five exist on the registry and installed together (exit 0); `tsc` 7.0.2 passed a strict-flag project check and rejected a DOM reference under `lib: ["ES2022"]`, `types: []`; Vitest 5.1.2 and fast-check 4.11.0 ran together (3 tests passed); happy-dom 21.0.4 passed a DOM smoke probe. The repository's own code, tests and lockfile install on the real tree have **not** been checked, except that a copy of the existing `pnpm-lock.yaml` passed `--frozen-lockfile`. |
 | TypeScript compiler API | `typescript@7.0.2` has no classic compiler API (only `typescript/unstable/*`). `typescript@6.0.3` installed as the dev alias `typescript-classic` passed the four boundary-check fixture groups in the temp project (imports of all forms; `Date.now()`, `new Date()`, `Math.random()`, `performance.now()`; a clean file; the known-limit file). Known limit: aliased function references such as `const now = Date.now; now()` are not detected. The alias is not yet in any repository file. |
 
@@ -105,7 +105,7 @@ Out of scope (separate specs, not approved by this one): event catalogue and eng
 | K-3 | `.kiro/steering/` keeps the current policy. No new steering file is added in the foundation. A tech/structure steering file is proposed only after the layout is approved. | REC | |
 | K-4 | No hooks, custom agents, MCP servers, skills or Powers are created in the foundation. `.kiro/hooks/` and `.kiro/settings/` stay empty. | DOC | Steering: avoid them before the foundation exists |
 | K-5 | `.kiro/` is committed (steering and specs), not git-ignored. | DOC | Steering "Committed `.kiro/`" |
-| K-6 | `docs/KIRO_USAGE.md` gets an entry only for work that happened and has a recorded result. The current facts for this spec are: drafted by Kiro; reviewed and revised by the owner's decisions Q-1 to Q-18; Task 1 complete as a toolchain probe only; no application code; no acceptance criterion run; baseline staged and not committed. | DOC | Steering; Usage log |
+| K-6 | `docs/KIRO_USAGE.md` gets an entry only for work that happened and has a recorded result. The current facts for this spec are: drafted by Kiro; reviewed and revised by the owner's decisions Q-1 to Q-18; Task 1 complete as a toolchain probe only; no application code; no acceptance criterion run; baseline committed locally as `56ec6d8`, not pushed. | DOC | Steering; Usage log |
 | K-7 | The usage log's `Specifications` and `Verification status` tables are updated with actual results after each implementation task, never before. | DOC | Usage log |
 | K-8 | Architecture decision records go in `docs/adr/` once the owner approves a decision. Handbook ADR-1 to ADR-7 stay "proposed" until then. | REC | Handbook s14 |
 
@@ -144,7 +144,7 @@ Each criterion lists the observable step. **Status of every criterion: not run.*
 | Q-6 | Move `zod` to `entropy-contracts` if schemas there use it. | P-11 |
 | Q-7 | Small in-repo boundary check using TypeScript AST analysis, with violation fixtures. | T-4, T-5, T-7 |
 | Q-8 | Use `temporal-engine`. The old `01-turning-engine` folder is empty and has no tracked contents. | K-2 |
-| Q-9 | Commit the reviewed `README.md` plus existing docs, steering and workspace files as one baseline, without later implementation changes. The owner also asked to see the exact staged file list and diff and to approve that exact baseline before it is committed, and to include `docs/STORY_BIBLE.md` in the baseline scope. Status: 14 files staged, including `docs/STORY_BIBLE.md`; **not committed**; awaiting approval of the exact diff and hash. | Task 2 |
+| Q-9 | Commit the reviewed `README.md` plus existing docs, steering and workspace files as one baseline, without later implementation changes. The owner also asked to see the exact staged file list and diff and to approve that exact baseline before it is committed, and to include `docs/STORY_BIBLE.md` in the baseline scope. Status: done. The owner approved the exact staged diff and the 14 files, including `docs/STORY_BIBLE.md`, were committed locally as `56ec6d8` (not pushed). | Task 2 |
 | Q-10 | Defer lint and format. | T-8 |
 | Q-11 | Demo machine is Node v24.7.0. Set the Node policy after checking tool compatibility on it (resolved by Q-13). The owner's permission to use Corepack for pnpm is **superseded**: Corepack could not run pnpm 12 (Q-17), so pnpm was installed with npm instead. | Task 1, Task 2 |
 | Q-12 | Decide fast-check compatibility (D-05) from Task 1 results. **Resolved:** the Task 1 probe showed fast-check 4.11.0 working with Vitest 5.1.2 in a temporary project. Handbook ADRs stay proposed until the owner explicitly approves them. | T-3, K-8 |
@@ -157,10 +157,9 @@ Each criterion lists the observable step. **Status of every criterion: not run.*
 | Q-14 | All five declared versions stay unchanged (pnpm 12.23.0, typescript ^7.0.2, vitest ^5.1.2, fast-check ^4.11.0, zod ^4.6.7). | s2 |
 | Q-15 | TypeScript 7.0.2 has no classic compiler API. The boundary check uses `typescript@6.0.3` added as a dev dependency under the alias `typescript-classic`, used only by the boundary script. `typescript@7.0.2` stays for project type checks. The alias detected imports and clock and random calls on probe fixtures in a temp project; the real fixtures are still to be written and run in Tasks 4 and 5. | T-7 |
 | Q-16 | `happy-dom` for app smoke tests. | Task 6 |
-| Q-17 | Owner approved installing pnpm 12.23.0 globally with `npm install -g`, run outside the repository, and verifying `pnpm --version` in a fresh shell. Result: installed (exit 0) and `pnpm.cmd --version` printed 12.23.0 by full path; the fresh-shell check **failed** because the npm global directory is not on PATH. See Q-18. | s2, Q-18 |
+| Q-17 | Owner approved installing pnpm 12.23.0 globally with `npm install -g`, run outside the repository, and verifying `pnpm --version` in a fresh shell. Result: installed (exit 0). `pnpm.cmd --version` printed 12.23.0 by full path. The first fresh-shell check **failed** because the npm global directory was not on PATH; it passed after the owner's PATH change (Q-18). | s2, Q-18 |
+| Q-18 | The owner added `C:\Users\ashit\AppData\Roaming\npm` to the user PATH. Kiro did not change PATH. Fresh-shell check afterwards, outside and inside the repo: `where pnpm.cmd` found `C:\Users\ashit\AppData\Roaming\npm\pnpm.cmd`; `pnpm --version` printed `12.23.0`, exit 0. | s2 |
 
 ### Still open
 
-| ID | Question | When |
-|---|---|---|
-| Q-18 | Add `C:\Users\ashit\AppData\Roaming\npm` to the user PATH so `pnpm` works in a fresh shell? Until then commands use the full path to `pnpm.cmd`, and the README commands cannot be verified as written (A-13). PATH has not been changed. | Before Task 6 |
+No open Q-numbered owner question remains in this register. Not resolved by it: A-13 (README commands run as written) is **not run**, because no app README exists yet (Tasks 6 and 7). Handbook ADR-1 to ADR-7 stay proposed.

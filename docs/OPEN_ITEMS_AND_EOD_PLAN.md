@@ -45,7 +45,7 @@ These are not complete just because they are listed here:
 ## Next checkpoints
 
 1. Review and mark the product decisions above as approved, changed or deferred.
-2. Have Kiro prepare the Application Foundation specification for review before implementation. Status: drafted by Kiro and reviewed by the owner; Task 1 (toolchain probes) is complete as a probe only; the baseline commit is staged but not yet approved or made. Decisions are traced as Q-numbers in `.kiro/specs/application-foundation/requirements.md`.
+2. Have Kiro prepare the Application Foundation specification for review before implementation. Status: drafted by Kiro and reviewed by the owner; Task 1 (toolchain probes) is complete as a probe only; the baseline is committed locally as `56ec6d8` (not pushed) and the root configuration edits are not started. Decisions are traced as Q-numbers in `.kiro/specs/application-foundation/requirements.md`.
 3. After the foundation is approved, implement the two-app skeleton, shared boundaries and baseline checks; record actual command results.
 4. Run the device feasibility check before committing to gesture scope or publishing performance claims.
 
