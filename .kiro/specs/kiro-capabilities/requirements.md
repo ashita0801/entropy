@@ -4,7 +4,7 @@
 
 This is the requirements document for the **Kiro Capabilities** spec of ENTROPY: making the post-foundation use of Kiro hooks, MCP, a project Skill, a project agent and Powers a required, verifiable engineering objective (section 1).
 
-**Status:** Owner-approved direction (2026-12-01). KC-2 to KC-5 are used and verified, and steering loading is confirmed; KC-1 is configured but not yet triggered. Evidence is in `docs/KIRO_USAGE.md` ("Hooks and other Kiro capabilities"). No capability is counted as adopted on configuration alone.
+**Status:** Owner-approved direction (2026-12-01). KC-1 to KC-5 are used and verified, and steering loading is confirmed. Evidence is in `docs/KIRO_USAGE.md` ("Hooks and other Kiro capabilities"). No capability is counted as adopted on configuration alone.
 
 ## 1. Purpose and boundaries
 
@@ -28,7 +28,7 @@ After the foundation, adopting Kiro capabilities is a required, verifiable engin
 
 | ID | Requirement |
 |---|---|
-| KC-1 | **Hook.** A Kiro `PostFileSave` hook (`.kiro/hooks/<id>.json`, `version: "v1"`) for files under `packages/entropy-core/src/` ending in `.ts`, with a command action running `pnpm --filter @entropy/core test` (the package's own `test` script). Trigger it with a real save and observe its output in Kiro. |
+| KC-1 | **Hook.** A Kiro `PostFileSave` hook (`.kiro/hooks/core-tests-on-save.json`, `version: "v1"`) for `.ts` files under `packages/entropy-core/src/`, with the command `node scripts/hook-core-tests.ts`, which runs the package's own `test` script through npm (`pnpm` is not on the Kiro app's PATH and Corepack cannot run pnpm 12) and writes the output to `logs/core-tests-on-save.log`, because Kiro does not show this trigger's output in chat. Trigger it with a real edit and observe its result. |
 | KC-2 | **MCP.** Configure Context7 at workspace level in `.kiro/settings/mcp.json` using `https://mcp.context7.com/mcp`; perform a real library-documentation lookup and record its actual result. |
 | KC-3 | **Skill.** Create and use the focused `temporal-invariant-check` Skill for a bounded temporal invariant review. |
 | KC-4 | **Agent.** Create and use Sentinel as a read-only reviewer for temporal invariants, package boundaries and test evidence. Explicitly attach `temporal-invariant-check` through its `resources` configuration (`skill://` URI). Defined as `.kiro/agents/sentinel.md` with `tools: ["read"]`. |
@@ -50,4 +50,4 @@ After the foundation, adopting Kiro capabilities is a required, verifiable engin
 
 ## 4. Open points for the owner
 
-The owner approved the hook trigger and command, workspace Context7, the Skill name and the read-only Sentinel scope on 2026-12-01. Remaining: trigger the hook in a new Kiro session (hooks load at session start) and record its output.
+The owner approved the hook trigger and command, workspace Context7, the Skill name and the read-only Sentinel scope on 2026-12-01. The hook was triggered and verified on 2026-12-01. Nothing remains open in this spec.

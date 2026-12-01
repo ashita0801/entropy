@@ -1,5 +1,9 @@
 # scripts
 
+## `hook-core-tests.ts`
+
+Run by the Kiro hook `.kiro/hooks/core-tests-on-save.json` after a `.ts` file under `packages/entropy-core/src/` is saved. It runs `npm --prefix packages/entropy-core run test` and writes the times, command, exit code and full output to `logs/core-tests-on-save.log` (ignored by Git), because Kiro does not show a `PostFileSave` command's output in chat. It exits with the test run's exit code. Run it by hand with `node scripts/hook-core-tests.ts`.
+
 ## `check-boundaries.ts`
 
 Architecture-boundary check for rules B1 to B6 (design section 5 of `.kiro/specs/application-foundation/design.md`).

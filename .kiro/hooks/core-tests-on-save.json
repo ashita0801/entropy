@@ -4,11 +4,11 @@
     {
       "name": "Run core tests on save",
       "trigger": "PostFileSave",
-      "description": "After a file under packages/entropy-core/src is saved, run the @entropy/core test suite (the package's own `test` script, vitest run).",
+      "description": "After a .ts file under packages/entropy-core/src is saved, run the @entropy/core test script (vitest run) via scripts/hook-core-tests.ts, which writes the output to logs/core-tests-on-save.log (ignored by Git).",
       "matcher": "packages[\\\\/]entropy-core[\\\\/]src[\\\\/].*\\.ts$",
       "action": {
         "type": "command",
-        "command": "pnpm --filter @entropy/core test",
+        "command": "node scripts/hook-core-tests.ts",
         "timeout": 120
       }
     }

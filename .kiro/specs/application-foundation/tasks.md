@@ -1,6 +1,6 @@
 # Application Foundation: Tasks
 
-**Status:** DRAFT, drafted by Kiro; scope and decisions are the owner's (traced by Q-number in `requirements.md` section 9). Task 1 is ticked below as complete **as a toolchain probe only**. Task 2 is ticked as complete, with the deferrals it lists. Task 3 is ticked as complete. Tasks 4 to 10 are ticked as complete (2026-11-30 to 2026-12-01; not yet committed). Zod is in `@entropy/contracts` (Q-19, revised 2026-12-01). A box is ticked only after the command has run and its result is recorded in `docs/KIRO_USAGE.md`. Acceptance: A-2 to A-13 passed; A-1 not run (needs a commit); A-14 approved by the owner (2026-12-01).
+**Status:** DRAFT, drafted by Kiro; scope and decisions are the owner's (traced by Q-number in `requirements.md` section 9). Task 1 is ticked below as complete **as a toolchain probe only**. Task 2 is ticked as complete, with the deferrals it lists. Task 3 is ticked as complete. Tasks 4 to 10 are ticked as complete (2026-11-30 to 2026-12-01; committed in `2c0af7f` and pushed). Zod is in `@entropy/contracts` (Q-19, revised 2026-12-01). A box is ticked only after the command has run and its result is recorded in `docs/KIRO_USAGE.md`. Acceptance: A-1 to A-13 passed (A-1 on a fresh clone of `2c0af7f`); A-14 approved by the owner (2026-12-01).
 
 Dependencies: Tasks 2 and 3 are done (see below). Commit hashes cited in these records before 2026-11-30's history rewrite map as follows: `56ec6d8` became `41989f6`, `14d9f2a` became `a1230eb`, and the Task 2 commit `46b8ebc` became `41bf376`. Task 5 uses the `typescript-classic` alias (Q-15), which Task 2 installed. Task 6 uses `happy-dom` (Q-16). `pnpm` is on the owner's user PATH (Q-18), so README commands can be run as written once they exist.
 
@@ -64,15 +64,15 @@ Tasks are in dependency order. Each task lists the requirements it serves and ho
   Serves: F-2, F-3, A-5. Verify: recorded outputs.
   Done: A-5 passed twice, on the shells and again on the first vertical slices. A-2 and A-3 passed with the other app's port not listening.
 
-- [x] **9. Root commands and full check.** Complete except A-1 (2026-12-01).
+- [x] **9. Root commands and full check.** Complete (2026-12-01).
   Confirm `pnpm typecheck`, `test`, `build` (recursive, `--if-present`), `check:boundaries` and `check` from the root, and record how the recursive build behaves with package-less `build` scripts (A-4). Run A-1 on a fresh clone.
   Serves: C-4, A-1, A-8. Verify: recorded exit codes.
-  Done: A-8 passed. `check` runs `typecheck`, `check:boundaries`, `test` and the added `test:scripts` (`vitest run scripts`), so the boundary-check tests that `pnpm -r` skips are included. The recursive `pnpm build` built the two apps and skipped the three packages, which have no `build` script; exit 0. **A-1 not run:** a fresh clone cannot contain uncommitted work. A frozen install in a copy of the working tree passed and left the lockfile unchanged; that is an approximation, not A-1.
+  Done: A-8 passed. `check` runs `typecheck`, `check:boundaries`, `test` and the added `test:scripts` (`vitest run scripts`), so the boundary-check tests that `pnpm -r` skips are included. The recursive `pnpm build` built the two apps and skipped the three packages, which have no `build` script; exit 0. A-1 was first approximated with a frozen install in a copy of the working tree, because a fresh clone cannot contain uncommitted work. **A-1 passed** after the commit: in a fresh clone of `2c0af7f`, `pnpm install --frozen-lockfile` exited 0 and `git diff --exit-code pnpm-lock.yaml` exited 0.
 
 - [x] **10. Evidence and handoff.** Complete (2026-12-01).
   Update `docs/KIRO_USAGE.md` (work log, specification status, verification table, libraries) with only what ran. Add `.kiro/steering/structure.md` if approved. Report unmet criteria and remaining risks.
   Serves: K-6, K-7, A-14. Verify: every claim in the log maps to a recorded command result.
-  Done: `docs/KIRO_USAGE.md` updated. `structure.md` not added (not approved). Unmet: A-1 (needs a commit). A-14 approved by the owner on 2026-12-01 after reviewing the log.
+  Done: `docs/KIRO_USAGE.md` updated. `structure.md` not added (not approved). A-1 passed after the commit. A-14 approved by the owner on 2026-12-01 after reviewing the log.
 
 ## Not in this spec
 

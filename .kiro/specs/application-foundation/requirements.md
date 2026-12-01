@@ -4,7 +4,7 @@
 
 This is the requirements document for the **Application Foundation** spec of ENTROPY: the pnpm workspace, the two independently runnable apps (Clockspire and Gilded Abyss), the shared package skeletons, TypeScript and script conventions, the test runner, the architecture-boundary check and the `.kiro` spec layout (section 1).
 
-**Status:** DRAFT, revised after owner answers to Q-1 to Q-18 (section 9). Owner decisions are recorded. The spec was committed in the baseline (now `41989f6`) and pushed; it has not had a final owner sign-off as a whole. Tasks 1 to 10 are done as recorded in `tasks.md`; Tasks 4 to 10 are not yet committed. Acceptance status is in section 8.
+**Status:** DRAFT, revised after owner answers to Q-1 to Q-18 (section 9). Owner decisions are recorded. The spec was committed in the baseline (now `41989f6`) and pushed; it has not had a final owner sign-off as a whole. Tasks 1 to 10 are done as recorded in `tasks.md`; Tasks 4 to 10 are committed in `2c0af7f` and pushed. Acceptance status is in section 8.
 **Drafted by:** Kiro (IDE agent session). **Decisions and approvals by:** the project owner, Ashita Phulwani. Items labelled OWNER below are the owner's decisions; Kiro recorded them.
 **Sources read:** `.kiro/steering/kiro-first-engineering.md`, `docs/ENTROPY_MASTER_BRIEF.md`, `docs/OPEN_ITEMS_AND_EOD_PLAN.md`, `docs/TEMPORAL_ENGINE_HANDBOOK.md`, `docs/KIRO_USAGE.md`, plus the current repository state.
 
@@ -126,7 +126,7 @@ Out of scope (separate specs, not approved by this one): event catalogue and eng
 
 ## 8. Acceptance criteria
 
-Each criterion lists the observable step. **Status: A-2 to A-13 passed (Tasks 3 to 9; A-11's DOM half in Task 3, its `Date.now()` half in Task 5). A-1 not run: it needs a fresh clone, which cannot include uncommitted work; a frozen install in a copy of the working tree passed as an approximation. A-14 approved by the owner on 2026-12-01 after reviewing the evidence log. Results are in `docs/KIRO_USAGE.md`.**
+Each criterion lists the observable step. **Status: A-2 to A-13 passed (Tasks 3 to 9; A-11's DOM half in Task 3, its `Date.now()` half in Task 5). A-1 passed on 2026-12-01 on a fresh clone of `2c0af7f`. A-14 approved by the owner on 2026-12-01 after reviewing the evidence log. Results are in `docs/KIRO_USAGE.md`.**
 
 | ID | Criterion | Observable verification (to be run after implementation) |
 |---|---|---|
@@ -190,4 +190,4 @@ Each criterion lists the observable step. **Status: A-2 to A-13 passed (Tasks 3 
 
 ### Still open
 
-No open Q-numbered owner question remains in this register. Both app READMEs exist, and A-13 passed on 2026-12-01. A-1 is not run (it needs a commit). A-14 was approved by the owner on 2026-12-01. Handbook ADR-1 to ADR-7 stay proposed.
+No open Q-numbered owner question remains in this register. Both app READMEs exist, and A-13 passed on 2026-12-01. A-1 passed on a fresh clone of `2c0af7f`. A-14 was approved by the owner on 2026-12-01. Handbook ADR-1 to ADR-7 stay proposed.
