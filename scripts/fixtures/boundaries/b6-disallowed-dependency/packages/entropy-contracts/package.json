@@ -1,0 +1,7 @@
+{
+  "name": "@entropy/contracts",
+  "dependencies": {
+    "@entropy/core": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

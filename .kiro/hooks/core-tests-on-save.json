@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run core tests on save",
+      "trigger": "PostFileSave",
+      "description": "After a file under packages/entropy-core/src is saved, run the @entropy/core test suite (the package's own `test` script, vitest run).",
+      "matcher": "packages[\\\\/]entropy-core[\\\\/]src[\\\\/].*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "pnpm --filter @entropy/core test",
+        "timeout": 120
+      }
+    }
+  ]
+}

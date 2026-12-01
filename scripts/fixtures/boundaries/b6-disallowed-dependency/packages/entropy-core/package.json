@@ -1,0 +1,10 @@
+{
+  "name": "@entropy/core",
+  "dependencies": {
+    "@entropy/contracts": "workspace:*",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@entropy/world": "workspace:*"
+  }
+}

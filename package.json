@@ -5,8 +5,12 @@
   "description": "ENTROPY: The Myth of the Last Hour. Two independently runnable apps (Clockspire and Gilded Abyss) on a shared deterministic temporal engine.",
   "scripts": {
     "typecheck": "pnpm -r --if-present typecheck",
+    "typecheck:scripts": "tsc -p tsconfig.scripts.json",
     "test": "pnpm -r --if-present test",
-    "build": "pnpm -r --if-present build"
+    "build": "pnpm -r --if-present build",
+    "check:boundaries": "node scripts/check-boundaries.ts",
+    "test:scripts": "vitest run scripts",
+    "check": "pnpm typecheck && pnpm typecheck:scripts && pnpm check:boundaries && pnpm test && pnpm test:scripts"
   },
   "keywords": [],
   "author": "Ashita Phulwani",
@@ -24,10 +28,10 @@
   "packageManager": "pnpm@12.23.0",
   "type": "module",
   "devDependencies": {
+    "@types/node": "^24.19.4",
     "fast-check": "^4.11.0",
     "typescript": "^7.0.2",
     "typescript-classic": "npm:typescript@6.0.3",
-    "vitest": "^5.1.2",
-    "zod": "^4.6.7"
+    "vitest": "^5.1.2"
   }
 }

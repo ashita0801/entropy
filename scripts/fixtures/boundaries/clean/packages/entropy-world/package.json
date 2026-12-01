@@ -1,0 +1,8 @@
+{
+  "name": "@entropy/world",
+  "private": true,
+  "dependencies": {
+    "@entropy/contracts": "workspace:*",
+    "@entropy/core": "workspace:*"
+  }
+}

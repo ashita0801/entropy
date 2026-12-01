@@ -155,3 +155,12 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Owner's local working checklist (not tracked)
+docs/IMPLEMENTATION_CHECKLIST.md
+docs/BLOCK_A_DECISIONS.md
+docs/CHARACTER_ART_BIBLE.md
+docs/CHARACTER_ASSET_WORKFLOW.md
+
+# Local character-bible source images; keep the catalog tracked, image binaries local.
+/images/character-bible/*

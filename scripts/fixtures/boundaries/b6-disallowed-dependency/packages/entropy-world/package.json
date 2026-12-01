@@ -1,0 +1,10 @@
+{
+  "name": "@entropy/world",
+  "dependencies": {
+    "@entropy/contracts": "workspace:*",
+    "@entropy/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@mediapipe/tasks-vision": "^0.10.0"
+  }
+}

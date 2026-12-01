@@ -132,10 +132,9 @@ storytelling.
 world, its records, and the choices available. Nyxara can guide the
 visitor between realms and experiences.
 
-**Proposed, not yet approved (open decision D-06 in
-`OPEN_ITEMS_AND_EOD_PLAN.md`, awaiting owner review):** Nyxara opens at
-the Threshold as the guide, while Aevaryn remains the Keeper and appears
-later. The Master Brief does not name the opening speaker.
+**Approved (D-06, 2026-12-01):** Nyxara opens at the Threshold as the
+guide, while Aevaryn remains the Keeper and appears later. The Master
+Brief does not name the opening speaker.
 
 **Character direction:** Intelligent, perceptive, and composed. The
 established concept allows wit, but it should be used sparingly and
@@ -143,8 +142,8 @@ should not undermine moments of consequence.
 
 **Established fact:** Nyxara is the Last Archivist and guide.
 
-**Open decisions:** Backstory, visual design, exact relationship to
-Aevaryn, and the reason Nyxara is the last Archivist.
+**Open decisions:** Backstory, final model-sheet approval, exact
+relationship to Aevaryn, and the reason Nyxara is the last Archivist.
 
 ### Tick --- Clockwork Raven
 
@@ -402,8 +401,8 @@ approved:
 -   the origin and exact nature of the Entropy;
 -   the detailed history and relationships of Aevaryn and Nyxara;
 -   why Nyxara is the Last Archivist;
--   who speaks first at the Threshold (proposed: Nyxara, with Aevaryn
-    appearing later; D-06, awaiting owner review);
+-   the approved opening presentation details for Nyxara and Aevaryn
+    (D-06 fixes who opens, while staging and final visuals remain open);
 -   Tick's origin and full personality;
 -   individual Drifter designs and their precise mapping to task states;
 -   Morvex's motives and moral position;

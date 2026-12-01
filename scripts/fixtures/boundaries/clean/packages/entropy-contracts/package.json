@@ -1,0 +1,7 @@
+{
+  "name": "@entropy/contracts",
+  "private": true,
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

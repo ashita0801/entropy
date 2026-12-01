@@ -158,8 +158,8 @@ interface Policy {
   };
   budget: {
     burnWindowDays: number;
-    leakMaxMonthlyCost: number;
-    leakReviewDays: number;
+    leakMaxMonthlyCostCents: number;       // approved: 100000 (inclusive), D-02
+    leakReviewAfterCalendarMonths: number; // approved: 1 UTC calendar month after SubscriptionAdded, D-02
   };
 }
 ```
@@ -199,7 +199,10 @@ The engine runs every registered adapter over the same log. An adapter ignores e
 - **Recurring charges:** derived from each `SubscriptionAdded` by its cadence until a `SubscriptionCancelled`. They are computed, not stored as extra events.
 - **Burn rate:** average daily net spending over `burnWindowDays` before `t`.
 - **Runway (days):** balance / burn rate when burn rate is positive; otherwise unlimited.
-- **Leak:** an active subscription with monthly cost at or below `leakMaxMonthlyCost` that has not been reviewed within `leakReviewDays`.
+- **Leak (owner decision D-02, 2026-12-01; implemented as `SUBSCRIPTION_LEAK_POLICY` v1 in `packages/entropy-core/src/policy.ts`):** two separate signals, each evaluated at `t`:
+  - *Cost signal:* the monthly amount is at or below `leakMaxMonthlyCostCents` (100,000 cents).
+  - *Review-age signal:* `t` is at or after one UTC calendar month after the subscription's original `SubscriptionAdded` time, with the time of day kept and the day clamped to the last day of a shorter month. This "age since added" is an MVP proxy: there is no review event, so it does not measure when the subscription was last reviewed. The interval is 28 to 31 days, not a fixed number of days. Cancellation does not reset it.
+  - A subscription is a leak only when it is active and both signals hold. The label never cancels anything.
 
 These formulas and parameters are proposals, not validated financial advice or final product rules. The implementation must explain projections and avoid presenting estimates as guaranteed outcomes.
 

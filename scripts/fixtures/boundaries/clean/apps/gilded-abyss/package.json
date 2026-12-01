@@ -1,0 +1,7 @@
+{
+  "name": "@entropy/gilded-abyss",
+  "private": true,
+  "dependencies": {
+    "@entropy/contracts": "workspace:*"
+  }
+}

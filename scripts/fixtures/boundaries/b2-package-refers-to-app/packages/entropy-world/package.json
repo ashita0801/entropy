@@ -1,0 +1,11 @@
+{
+  "name": "@entropy/world",
+  "private": true,
+  "dependencies": {
+    "@entropy/core": "workspace:*",
+    "@entropy/gilded-abyss": "workspace:*"
+  },
+  "devDependencies": {
+    "@entropy/clockspire": "workspace:*"
+  }
+}

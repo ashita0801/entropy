@@ -1,0 +1,11 @@
+{
+  "name": "@entropy/clockspire",
+  "private": true,
+  "dependencies": {
+    "@entropy/contracts": "workspace:*",
+    "@entropy/core": "workspace:*",
+    "@entropy/world": "workspace:*",
+    "react": "^19.0.0",
+    "three": "^0.180.0"
+  }
+}
