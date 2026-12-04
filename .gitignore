@@ -215,3 +215,6 @@ docs/STORY_BIBLE.md
 docs/SUBMISSION_CHECKLIST.md
 docs/TESTING_GUIDE.md
 docs/TEST_PLAN.md
+
+# Local note, not published with the site
+apps/entropy-host/public/voices/README.md
