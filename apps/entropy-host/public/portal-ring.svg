@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">
+  <!-- The Turning: the clockwork ring every crossing between the worlds passes through. Thin antique gold on nothing. -->
+  <defs>
+    <radialGradient id="c" r=".5"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset=".3" stop-color="#e9c675" stop-opacity=".35"/><stop offset="1" stop-color="#e9c675" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g fill="none" stroke="#e7c879">
+    <circle r="96" stroke-width="1.1" stroke-opacity=".9"/>
+    <circle r="90" stroke-width=".4" stroke-opacity=".55"/>
+    <circle r="62" stroke-width=".5" stroke-opacity=".55"/>
+    <circle r="54" stroke-width=".35" stroke-opacity=".45" stroke-dasharray="1.2 3"/>
+    <circle r="30" stroke-width=".5" stroke-opacity=".6"/>
+    <ellipse rx="80" ry="26" stroke-width=".45" stroke-opacity=".5" transform="rotate(-20)"/>
+    <ellipse rx="80" ry="26" stroke-width=".3" stroke-opacity=".35" transform="rotate(40)"/>
+    <g stroke-opacity=".85">
+      <path d="M0-96v8M48-83.1l-4 6.9M83.1-48l-6.9 4M96 0h-8M83.1 48l-6.9-4M48 83.1l-4-6.9M0 96v-8M-48 83.1l4-6.9M-83.1 48l6.9-4M-96 0h8M-83.1-48l6.9 4M-48-83.1l4 6.9" stroke-width="1.1"/>
+    </g>
+  </g>
+  <g fill="#e7c879" font-family="Georgia, serif" font-size="9" text-anchor="middle" dominant-baseline="central">
+    <text x="0" y="-76">XII</text><text x="76" y="0">III</text><text x="0" y="76">VI</text><text x="-76" y="0">IX</text>
+  </g>
+  <g fill="#b9c8ff" fill-opacity=".8" font-family="Georgia, 'Segoe UI Symbol', serif" font-size="7" text-anchor="middle" dominant-baseline="central">
+    <text x="0" y="-45">☉</text><text x="31.8" y="-31.8">☽</text><text x="45" y="0">☿</text><text x="31.8" y="31.8">♀</text>
+    <text x="0" y="45">♂</text><text x="-31.8" y="31.8">♃</text><text x="-45" y="0">♄</text><text x="-31.8" y="-31.8">✶</text>
+  </g>
+  <circle r="14" fill="url(#c)"/>
+  <circle r="2.6" fill="#fff6d8"/>
+</svg>

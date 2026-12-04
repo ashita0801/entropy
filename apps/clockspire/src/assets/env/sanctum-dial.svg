@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#00f0ff" stop-opacity=".10"/>
+      <stop offset=".6" stop-color="#6b3fb8" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="200" r="196" fill="url(#g)"/>
+  <g stroke="#d9bf86">
+    <circle cx="200" cy="200" r="190" stroke-opacity=".55" stroke-width="1.2"/>
+    <circle cx="200" cy="200" r="182" stroke-opacity=".25" stroke-width=".8"/>
+    <circle cx="200" cy="200" r="128" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="2 6"/>
+    <circle cx="200" cy="200" r="78" stroke-opacity=".3" stroke-width=".8"/>
+  </g>
+  <g stroke="#d9bf86" stroke-opacity=".5" stroke-width="1">
+    <path d="M200 10v14M200 376v14M10 200h14M376 200h14"/>
+    <path d="M295 35.5l-5 8.7M105 35.5l5 8.7M364.5 105l-8.7 5M35.5 105l8.7 5M364.5 295l-8.7-5M35.5 295l8.7-5M295 364.5l-5-8.7M105 364.5l5-8.7" stroke-opacity=".35"/>
+  </g>
+  <g fill="#d9bf86" fill-opacity=".6" font-family="Palatino Linotype, Book Antiqua, Georgia, serif" font-size="20" text-anchor="middle">
+    <text x="200" y="52">XII</text>
+    <text x="276" y="72">I</text>
+    <text x="330" y="126">II</text>
+    <text x="350" y="207">III</text>
+    <text x="330" y="288">IV</text>
+    <text x="276" y="342">V</text>
+    <text x="200" y="362">VI</text>
+    <text x="124" y="342">VII</text>
+    <text x="70" y="288">VIII</text>
+    <text x="52" y="207">IX</text>
+    <text x="70" y="126">X</text>
+    <text x="124" y="72">XI</text>
+  </g>
+  <g fill="#9fefff" fill-opacity=".55">
+    <circle cx="200" cy="72" r="2"/><circle cx="328" cy="200" r="2"/><circle cx="200" cy="328" r="2"/><circle cx="72" cy="200" r="2"/>
+    <path d="M200 116l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+    <path d="M284 200l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" transform="translate(-8 -8)"/>
+    <path d="M116 200l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" transform="translate(-8 -8)"/>
+  </g>
+</svg>
