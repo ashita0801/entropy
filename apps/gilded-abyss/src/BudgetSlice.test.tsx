@@ -94,12 +94,13 @@ describe('Gilded Abyss budget slice (EA-6)', () => {
     ]);
   });
 
-  it('rejects an unparseable amount in the UI and an empty label in the engine, writing nothing', () => {
+  it('rejects an unparseable amount and an empty label in the UI with plain messages, writing nothing', () => {
     const ui = setup();
     ui.record('expense', '12,50', 'Lunch');
     expect(ui.text('#message')).toBe('Enter an amount such as 12 or 12.50.');
     ui.record('expense', '12.50', '  ');
-    expect(ui.text('#message')).toContain('Invalid command. label:');
+    // Plain wording since 2026-12-04 (PLAIN_MESSAGES in @entropy/ui), never the engine's developer text.
+    expect(ui.text('#message')).toBe('Enter a label for this entry (up to 120 characters), such as Groceries.');
     expect(ui.engine.history()).toHaveLength(0);
   });
 
@@ -113,7 +114,8 @@ describe('Gilded Abyss budget slice (EA-6)', () => {
     ui.click('[aria-label="Cancel News"]');
     const before = ui.engine.history();
 
-    ui.setValue(ui.$('#timeline'), '1');
+    // Selecting an Engine Lens bead shows the world exactly as it was at that event.
+    ui.click('[data-event-seq="1"]');
     expect(ui.text('#timeline-status')).toBe('Viewing the recorded state at 2026-12-01 09:01 UTC. Read-only.');
     expect(ui.totals()).toMatchObject({ income: '100.00', monthly: '5.00' });
     expect(ui.$<HTMLButtonElement>('[aria-label="Cancel News"]').disabled).toBe(true);
