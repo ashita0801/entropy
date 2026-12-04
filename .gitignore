@@ -164,3 +164,54 @@ docs/CHARACTER_ASSET_WORKFLOW.md
 
 # Local character-bible source images; keep the catalog tracked, image binaries local.
 /images/character-bible/*
+
+# Not shipped (owner 2026-12-04): unused by the apps and the built site; working notes
+apps/clockspire/src/assets/characters/tick-frames/
+apps/entropy-host/public/aevaryn-male-canonical.png
+docs/COMMIT_PLAN.md
+# Source art: the owner's originals; the apps ship their own converted copies
+images/**/*.png
+images/**/*.jpg
+images/**/*.jpeg
+images/**/*.webp
+images/**/*.gif
+images/**/*.svg
+# Old style references, used nowhere (only named in ASSETS.md)
+apps/clockspire/src/assets/characters/nyxara-archivist.jpg
+apps/clockspire/src/assets/characters/tick-raven.jpg
+
+# Art build scripts (need the ignored source art in images/) and the old camera test page
+images/**/*.ps1
+apps/clockspire/camera-spike.html
+apps/clockspire/src/spike/cameraSpike.ts
+
+# Docs and readmes kept out of the repository (owner decision)
+apps/*/ASSETS.md
+apps/*/src/assets/ASSETS.md
+apps/entropy-host/ASSETS.md
+apps/gilded-abyss/src/assets/ASSETS.md
+apps/clockspire/src/assets/characters/ASSETS.md
+images/characters/README.md
+images/decay/README.md
+images/decay/assets/README.md
+images/hauntings/README.md
+images/world-map/README.md
+scripts/README.md
+docs/submission/
+docs/AUDIO_ASSET_MANIFEST.md
+docs/CHARACTER_REACTIONS.md
+docs/DECISIONS.md
+docs/DEMO_GUIDE.md
+docs/DEVICE_TRIAL.md
+docs/FEATURES.md
+docs/INVARIANTS.md
+docs/KIRO_CHARACTER_MOTION_PROMPT.md
+docs/KIRO_PROMPT_ENHANCEMENT_PACK.md
+docs/OWNER_CHECKLIST.md
+docs/PROPOSALS_FINISH.md
+docs/RELEASE_REPORT.md
+docs/STORY_APPLICATION_INTEGRATION_MAP.md
+docs/STORY_BIBLE.md
+docs/SUBMISSION_CHECKLIST.md
+docs/TESTING_GUIDE.md
+docs/TEST_PLAN.md
