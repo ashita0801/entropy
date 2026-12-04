@@ -94,7 +94,8 @@ describe('Clockspire task slice (EA-5)', () => {
     ui.setValue(ui.$('#task-title'), '   ');
     ui.submit('#new-task');
     expect(ui.$('#message').getAttribute('role')).toBe('alert');
-    expect(ui.text('#message')).toContain('Invalid command. title:');
+    // Plain wording since 2026-12-04 (PLAIN_MESSAGES in @entropy/ui), never the engine's developer text.
+    expect(ui.text('#message')).toBe('Enter a title for the task (up to 120 characters).');
     expect(ui.engine.history()).toHaveLength(0);
   });
 
@@ -120,14 +121,16 @@ describe('Clockspire task slice (EA-5)', () => {
     ui.click('[aria-label="Complete First"]');
     const before = ui.engine.history();
 
-    ui.setValue(ui.$('#timeline'), '0');
+    // Selecting an Engine Lens bead shows the world exactly as it was at that event.
+    ui.click('[data-event-seq="0"]');
     expect(ui.text('#timeline-status')).toBe('Viewing the recorded state at 2026-12-01 09:00 UTC. Read-only.');
+    expect(ui.text('[data-testid="lens-explanation"]')).toContain('Task created: First');
     expect(ui.activeTitles()).toEqual(['First']);
     expect(ui.$<HTMLFieldSetElement>('#new-task fieldset').disabled).toBe(true);
     expect(ui.$<HTMLButtonElement>('[aria-label="Complete First"]').disabled).toBe(true);
     expect(ui.text('#chronicle-heading')).toBe('Chronicle (1 of 3 events)');
 
-    ui.setValue(ui.$('#timeline'), '1');
+    ui.click('[data-event-seq="1"]');
     expect(ui.activeTitles()).toEqual(['First', 'Second']);
 
     ui.click('#timeline-status + button');
