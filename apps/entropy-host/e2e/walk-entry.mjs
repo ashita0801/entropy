@@ -28,8 +28,13 @@ await section(R, 'Entry page', async (browser) => {
   for (const target of ['/clockspire/', '/gilded-abyss/']) {
     await page.goto(`${HOST}/`);
     const clicked = await page.eval(`(() => { const a = [...document.querySelectorAll('a[href]')].find((x) => x.getAttribute('href').replace(/\\/$/, '') === ${JSON.stringify(target.replace(/\/$/, ''))}); if (!a) return false; a.click(); return true; })()`);
-    await sleep(1800);
-    R.check(`clicking the ${target} door opens that realm`, clicked && (await page.eval(`location.pathname`)).startsWith(target), await page.eval(`location.pathname`));
+    // The door plays its entering animation before it navigates; wait for the address to change (up to 8 s).
+    let at = '/';
+    for (let i = 0; i < 40 && !at.startsWith(target); i += 1) {
+      await sleep(200);
+      at = await page.eval(`location.pathname`).catch(() => '/');
+    }
+    R.check(`clicking the ${target} door opens that realm`, clicked && at.startsWith(target), at);
   }
   R.check('no uncaught errors or console errors', clean(page), errs(page));
 });

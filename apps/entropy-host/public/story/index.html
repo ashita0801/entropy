@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ENTROPY — The Myth of the Last Hour · Kiroween 2026</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="living.css" />
+  <!-- Owner: later-scene films never flash the Kiroween screen or ghosts (the Prologue and whole story keep it).
+       boot.js is a file, not inline: the app's security policy blocks inline scripts. -->
+  <script src="boot.js"></script>
+  <style>html.later-scene #intro, html.later-scene #ghosts, html.later-scene .kw-ghosts { display: none !important; }
+    html.later-scene, html.later-scene body { background: #000 !important; }</style>
+  <script>
+    // ?debug shows script errors on screen (used for headless checks)
+    if (location.search.includes('debug')) {
+      const say = (t) => { let b = document.getElementById('dbg'); if (!b) { b = document.createElement('pre'); b.id = 'dbg'; b.style.cssText = 'position:fixed;left:0;bottom:0;z-index:99;color:#f66;font:12px monospace;background:#000c;margin:0;white-space:pre-wrap'; document.documentElement.appendChild(b); } b.textContent += t + '\n'; };
+      addEventListener('error', (e) => say(`${e.message || 'load error'} @${(e.filename || e.target?.src || '').split('/').pop()}:${e.lineno || ''}`), true);
+      addEventListener('unhandledrejection', (e) => say(`reject: ${e.reason}`));
+    }
+  </script>
+</head>
+<body>
+  <main id="stage" aria-live="polite">
+    <div id="bg" class="bg"></div>
+    <div id="bg2" class="bg bg-echo"></div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div id="world" aria-hidden="true"></div>
+    <div id="cast"></div>
+    <canvas id="fx2" aria-hidden="true"></canvas>
+    <div id="fog" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="bubbles"></div>
+    <div id="caption" class="caption"></div>
+    <div id="sceneCard" class="scene-card"><small></small><h2></h2></div>
+    <div id="titleCard" class="title-card"><h1></h1><p></p></div>
+    <div id="ghosts" aria-hidden="true"></div>
+    <div id="curtain"></div>
+
+    <header id="hud">
+      <span id="hudAct"></span>
+      <span id="hudScene"></span>
+      <span id="hudLine"></span>
+    </header>
+
+    <nav id="controls" aria-label="Playback">
+      <button data-act="prevScene" title="Previous scene (Shift+←)">⏮</button>
+      <button data-act="prev" title="Previous line (←)">◀</button>
+      <button data-act="auto" id="btnAuto" title="Auto-play (A)">⏸</button>
+      <button data-act="next" title="Next line (Space / →)">▶</button>
+      <button data-act="nextScene" title="Next scene (Shift+→)">⏭</button>
+      <span class="sep"></span>
+      <button data-act="mute" id="btnMute" title="Mute (M)">🔊</button>
+      <input id="vol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume" />
+      <button data-act="subs" id="btnSubs" title="Subtitles (C)" class="on">CC</button>
+      <button data-act="tags" id="btnTags" title="Show voice tags (T)">🎭</button>
+      <button data-act="motion" id="btnMotion" title="Reduced motion (R)">✨</button>
+      <button data-act="menu" title="Scenes (S)">☰</button>
+    </nav>
+
+    <aside id="menu" hidden>
+      <h3>Scenes</h3>
+      <ol id="menuList"></ol>
+      <p class="hint">Space/→ next · ← back · A auto · M mute · C subtitles · T voice tags · R motion · S scenes</p>
+    </aside>
+
+    <section id="intro" class="kiroween">
+      <div class="kw-sky"></div>
+      <div class="kw-ghosts"></div>
+      <div class="kw-text">
+        <p class="kw-pre">Welcome, traveller</p>
+        <h1 class="kw-title">KIROWEEN <span>2026</span></h1>
+        <p class="kw-sub">ENTROPY · The Myth of the Last Hour</p>
+        <button id="enter" class="kw-enter">Enter the Turning</button>
+        <p class="kw-note">Voices coming soon · press Space to begin</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="engine.js"></script>
+</body>
+</html>

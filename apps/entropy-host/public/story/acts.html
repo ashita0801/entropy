@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ENTROPY — The Acts · Kiroween 2026</title>
+  <style>
+    :root { --gold: #f3cf7a; --ink: #f4ecdc; --dim: #b9ad9a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: var(--ink); font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      background: radial-gradient(ellipse at 50% 30%, #2a1650 0%, #110824 45%, #05030a 100%); }
+    header { text-align: center; padding: 7vh 1rem 3vh; }
+    header small { letter-spacing: .45em; text-transform: uppercase; color: #e3d4ff; font: 600 .78rem system-ui, sans-serif; }
+    h1 { margin: .4rem 0 .2rem; font-weight: 400; letter-spacing: .2em; font-size: clamp(2rem, 5vw, 3.6rem); color: var(--gold); text-shadow: 0 0 30px rgba(243,207,122,.45); }
+    header p { color: var(--dim); font-style: italic; margin: 0; }
+    main { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; max-width: 1180px; margin: 0 auto; padding: 1rem 1.4rem 4rem; }
+    a.act { position: relative; display: block; min-height: 220px; border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit;
+      border: 1px solid rgba(243,207,122,.28); box-shadow: 0 18px 40px rgba(0,0,0,.55); transition: transform .3s, box-shadow .3s, border-color .3s; }
+    a.act:hover, a.act:focus-visible { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 0 34px rgba(243,207,122,.35), 0 18px 40px rgba(0,0,0,.6); outline: none; }
+    a.act .bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(.55) saturate(1.05); transition: transform 6s ease, filter .4s; }
+    a.act:hover .bg { transform: scale(1.08); filter: brightness(.7); }
+    a.act .txt { position: absolute; inset: auto 0 0; padding: 1rem 1.1rem 1.1rem; background: linear-gradient(transparent, rgba(5,3,10,.92) 45%); }
+    a.act b { display: block; letter-spacing: .3em; text-transform: uppercase; font-size: .72rem; color: var(--gold); font-family: system-ui, sans-serif; }
+    a.act h2 { margin: .25rem 0 .3rem; font-weight: 400; font-size: 1.45rem; }
+    a.act span { color: var(--dim); font-size: .85rem; }
+    footer { text-align: center; padding-bottom: 3rem; }
+    footer a { color: var(--gold); letter-spacing: .15em; text-transform: uppercase; font: 600 .8rem system-ui, sans-serif; text-decoration: none; border: 1px solid rgba(243,207,122,.5); padding: .7rem 1.4rem; border-radius: 99px; }
+  </style>
+</head>
+<body>
+  <header>
+    <small>Welcome, traveller · Kiroween 2026</small>
+    <h1>ENTROPY</h1>
+    <p>The Myth of the Last Hour — choose an act</p>
+  </header>
+  <main id="acts"></main>
+  <footer><a href="index.html?present">Watch the whole story</a></footer>
+  <script type="module" src="acts.js"></script>
+</body>
+</html>

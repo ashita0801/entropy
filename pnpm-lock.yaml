@@ -209,6 +209,18 @@ importers:
       '@entropy/core':
         specifier: workspace:*
         version: link:../../packages/entropy-core
+      '@entropy/persistence':
+        specifier: workspace:*
+        version: link:../../packages/entropy-persistence
+      '@entropy/ui':
+        specifier: workspace:*
+        version: link:../../packages/entropy-ui
+      '@entropy/world':
+        specifier: workspace:*
+        version: link:../../packages/entropy-world
+      '@mediapipe/tasks-vision':
+        specifier: ^1.2.3
+        version: 1.2.3
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -232,6 +244,8 @@ importers:
         specifier: ^8.4.0
         version: 8.4.0(@types/node@24.19.4)
 
+  apps/entropy-host: {}
+
   apps/gilded-abyss:
     dependencies:
       '@entropy/contracts':
@@ -240,6 +254,15 @@ importers:
       '@entropy/core':
         specifier: workspace:*
         version: link:../../packages/entropy-core
+      '@entropy/persistence':
+        specifier: workspace:*
+        version: link:../../packages/entropy-persistence
+      '@entropy/ui':
+        specifier: workspace:*
+        version: link:../../packages/entropy-ui
+      '@entropy/world':
+        specifier: workspace:*
+        version: link:../../packages/entropy-world
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -275,7 +298,46 @@ importers:
         specifier: workspace:*
         version: link:../entropy-contracts
 
-  packages/entropy-world: {}
+  packages/entropy-persistence:
+    dependencies:
+      '@entropy/contracts':
+        specifier: workspace:*
+        version: link:../entropy-contracts
+      '@entropy/core':
+        specifier: workspace:*
+        version: link:../entropy-core
+    devDependencies:
+      fake-indexeddb:
+        specifier: ^6.0.0
+        version: 6.2.8
+
+  packages/entropy-ui:
+    dependencies:
+      '@entropy/contracts':
+        specifier: workspace:*
+        version: link:../entropy-contracts
+      '@entropy/core':
+        specifier: workspace:*
+        version: link:../entropy-core
+      '@entropy/persistence':
+        specifier: workspace:*
+        version: link:../entropy-persistence
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+
+  packages/entropy-world:
+    dependencies:
+      '@entropy/contracts':
+        specifier: workspace:*
+        version: link:../entropy-contracts
+      '@entropy/core':
+        specifier: workspace:*
+        version: link:../entropy-core
 
 packages:
 
@@ -288,6 +350,9 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@mediapipe/tasks-vision@1.2.3':
+    resolution: {integrity: sha512-sxJyfhbN+EamexhaaCmUlw7v8vWWMum7VDsORe6d4c8Dk/xlI4qiIgoSw9cE9hpvYhVRRVLIA8y605FbqWkNeQ==}
 
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
@@ -608,6 +673,10 @@ packages:
     resolution: {integrity: sha512-KfYbmpRm0VbLjEvVa9yGwCi9GI34xvi7A/HXYWQO65CSD2u3MczUJSuwXKFIxlGsgBQizV9q5J9NHj4VG0n+pA==}
     engines: {node: '>=12.0.0'}
 
+  fake-indexeddb@6.2.8:
+    resolution: {integrity: sha512-mpVW/HLUqwKXJ6F/s0hMgdK1eQfM4ncTHDioNGHWL0WKV3VcZCoZq1NKgboBbAge07aRCO7L48yziKssL59XEQ==}
+    engines: {node: '>=18'}
+
   fast-check@4.11.0:
     resolution: {integrity: sha512-V4Uc238rhQOdQlc+Gz7JG6SGBtrWnWL8d/6RyiBeCMcNKMhF6DZ0KkAVHJSyNV5r4lA0PmIpZ6iRpTVoz4qjoA==}
     engines: {node: '>=12.17.0'}
@@ -907,6 +976,8 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
+  '@mediapipe/tasks-vision@1.2.3': {}
+
   '@oxc-project/types@0.160.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
@@ -1089,6 +1160,8 @@ snapshots:
       '@types/estree': 1.0.11
 
   expect-type@1.4.0: {}
+
+  fake-indexeddb@6.2.8: {}
 
   fast-check@4.11.0:
     dependencies:

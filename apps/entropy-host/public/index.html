@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- First: a first visit opens with the Prologue (before this page draws, so it never flashes). -->
+    <script src="/story-acts.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ENTROPY · The Nexus</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'" />
+    <link rel="preload" as="image" href="/observatory.webp" />
+    <link rel="stylesheet" href="/nexus/nexus.css" />
+    <script src="/nexus/nexus.js" defer></script>
+  <script src="/butterflies.js" data-butterflies="spire,gold,mixed" defer></script>
+  <script src="/glimmers.js" data-glimmers="mixed" defer></script>
+  </head>
+  <body>
+    <!-- THE NEXUS OF ENTROPY: the meeting place between the Clockspire and the Gilded Abyss.
+         One temporal engine (the clock in the middle), two worlds (the gateways), one history. -->
+    <div class="nx-sky" aria-hidden="true"><span class="nx-vignette"></span></div>
+    <canvas class="nx-dust" aria-hidden="true"></canvas>
+    <svg class="nx-streams" aria-hidden="true"></svg>
+
+    <header class="nx-title">
+      <a href="/" class="nx-brand" aria-label="ENTROPY, the Nexus">
+        <span class="nx-brand-word">ENTROPY</span>
+      </a>
+      <p class="nx-sub">The Nexus <span>·</span> where the hours and the coins meet</p>
+    </header>
+
+    <main class="nx-stage">
+      <!-- Page heading for screen readers only (the painted title above is the visible one). -->
+      <h1 style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0">ENTROPY: the Nexus. Choose a world.</h1>
+      <nav class="nx-gates" aria-label="Choose a world">
+        <a class="nx-gate nx-spire" href="/clockspire/" data-enter="spire">
+          <span class="nx-arch" aria-hidden="true">
+            <span class="nx-arch-view" style="background-image: url('/nexus/spire.webp')"></span>
+            <span class="nx-arch-light"></span>
+            <span class="nx-arch-rim"></span>
+          </span>
+          <img class="nx-guardian nx-tick" src="/nexus/tick.webp" width="300" height="300" alt="" aria-hidden="true" />
+          <span class="nx-plate">
+            <span class="nx-gate-name">Clockspire</span>
+            <span class="nx-gate-line">Your hours, your tasks and the Drifters.</span>
+          </span>
+        </a>
+
+        <a class="nx-clock" href="/clockspire/observatory" data-enter="clock" aria-label="The Observatory of Turning: walk the one history, past to future">
+          <svg class="nx-clock-svg" viewBox="-100 -100 200 222" aria-hidden="true"></svg>
+          <span class="nx-clock-label">The Observatory of Turning</span>
+        </a>
+
+        <a class="nx-gate nx-abyss" href="/gilded-abyss/" data-enter="abyss">
+          <span class="nx-arch" aria-hidden="true">
+            <span class="nx-arch-view" style="background-image: url('/nexus/treasury.webp')"></span>
+            <span class="nx-arch-light"></span>
+            <span class="nx-arch-rim"></span>
+          </span>
+          <img class="nx-guardian nx-morvex" src="/nexus/morvex-cutout.webp" width="471" height="600" alt="" aria-hidden="true" />
+          <span class="nx-plate">
+            <span class="nx-gate-name">Gilded Abyss</span>
+            <span class="nx-gate-line">Money, commitments and subscriptions. Every coin leaves a trace.</span>
+          </span>
+        </a>
+      </nav>
+
+      <blockquote class="nx-voice">
+        <p>“You have arrived at the edge of the Turning. Tell me, wanderer… what have you done with your hours?”</p>
+        <cite>Aevaryn, Keeper of the Turning</cite>
+      </blockquote>
+
+      <p class="nx-motto">One temporal engine <span>·</span> Two worlds <span>·</span> One history</p>
+    </main>
+
+    <footer class="nx-foot">
+      <a class="nx-prologue" href="/story/index.html?present&amp;skip=%2F">Watch the whole story</a>
+      <p class="nx-note">Both worlds read one shared history. Nothing is uploaded.</p>
+    </footer>
+
+    <div class="nx-moth" aria-hidden="true">
+      <svg viewBox="-60 -50 120 100">
+        <defs>
+          <linearGradient id="nxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8" /><stop offset=".35" stop-color="#e3b24f" /><stop offset=".75" stop-color="#9c6a1f" /><stop offset="1" stop-color="#5a3a10" /></linearGradient>
+        </defs>
+        <g class="nxm-w nxm-back"><path d="M0,-4 C-18,-40 -54,-40 -52,-14 C-50,2 -22,6 0,2 Z" fill="url(#nxg)" opacity=".65" /></g>
+        <g><ellipse cx="0" cy="4" rx="5" ry="17" fill="#2a1a08" stroke="#c99a3e" stroke-width="1.2" /><circle cx="0" cy="-14" r="5.5" fill="#2a1a08" stroke="#c99a3e" stroke-width="1.2" />
+          <path d="M-2,-19 C-6,-28 -12,-30 -15,-27 M2,-19 C6,-28 12,-30 15,-27" stroke="#c99a3e" stroke-width="1" fill="none" /></g>
+        <g class="nxm-w nxm-front"><path d="M0,-4 C18,-40 54,-40 52,-14 C50,2 22,6 0,2 Z" fill="url(#nxg)" stroke="#fff0b8" stroke-width=".6" /><path d="M0,3 C16,10 34,22 26,36 C18,44 6,30 0,14 Z" fill="url(#nxg)" stroke="#fff0b8" stroke-width=".6" />
+          <circle cx="30" cy="-18" r="7" fill="none" stroke="#5a3a10" stroke-width="1.4" /></g>
+        <g class="nxm-w nxm-front nxm-mirror"><path d="M0,-4 C-18,-40 -54,-40 -52,-14 C-50,2 -22,6 0,2 Z" fill="url(#nxg)" stroke="#fff0b8" stroke-width=".6" /><path d="M0,3 C-16,10 -34,22 -26,36 C-18,44 -6,30 0,14 Z" fill="url(#nxg)" stroke="#fff0b8" stroke-width=".6" />
+          <circle cx="-30" cy="-18" r="7" fill="none" stroke="#5a3a10" stroke-width="1.4" /></g>
+      </svg>
+    </div>
+    <div class="nx-veil" aria-hidden="true"></div>
+  </body>
+</html>
