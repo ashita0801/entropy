@@ -41,4 +41,38 @@ for (const [realm, segments] of Object.entries(places)) {
     cpSync(path.join(dist, realm, 'index.html'), path.join(dist, realm, segment, 'index.html'));
   }
 }
+// A mistyped address (for example /clockspire/xyz) gets the nearest 404.html on Cloudflare (wrangler.jsonc
+// sets not_found_handling = "404-page"). Inside a realm that is the realm page itself, which opens its first
+// place, as the local host does; anywhere else it is a small page that leads back to the Nexus.
+for (const realm of Object.keys(places)) cpSync(path.join(dist, realm, 'index.html'), path.join(dist, realm, '404.html'));
+writeFileSync(
+  path.join(dist, '404.html'),
+  `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENTROPY · Lost in the Turning</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #07060c; color: #e9dcc0; font-family: Georgia, 'Times New Roman', serif; text-align: center; }
+  main { padding: 2rem; max-width: 34rem; }
+  h1 { font-weight: normal; letter-spacing: 0.08em; color: #d6aa5a; }
+  a { color: #00f0ff; }
+  a:focus-visible { outline: 2px solid #00f0ff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>This hour was never recorded</h1>
+  <p>No page lives at this address.</p>
+  <p><a href="/">Return to the Nexus</a></p>
+</main>
+</body>
+</html>
+`,
+);
+// The story player first asks its local viewer for a live audio list (`__audio`), then falls back to
+// audio/manifest.json. A static site has no viewer, so answer that request instead of logging a 404.
+// Not JSON-typed on purpose: the player then reads the manifest, exactly as before.
+writeFileSync(path.join(dist, 'story', '__audio'), '');
 console.log('Site ready in apps/entropy-host/dist: /, /clockspire/, /gilded-abyss/');

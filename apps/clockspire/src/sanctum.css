@@ -102,7 +102,11 @@ html, body { overflow-x: clip; }
 .app[data-place='sanctum'] #new-task input:hover,
 .app[data-place='sanctum'] #new-task select:hover { border-color: rgba(197, 160, 89, 0.45); }
 .app[data-place='sanctum'] #new-task input:focus-visible,
-.app[data-place='sanctum'] #new-task select:focus-visible {
+.app[data-place='sanctum'] #new-task select:focus-visible,
+.app[data-place='sanctum'] #new-task input[type='date']:focus,
+.app[data-place='sanctum'] #new-task input[type='datetime-local']:focus,
+.app[data-place='sanctum'] #new-task input[type='date']:focus-within,
+.app[data-place='sanctum'] #new-task input[type='datetime-local']:focus-within {
   outline: none; border-color: rgba(0, 240, 255, 0.7); box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.16), 0 0 18px rgba(0, 240, 255, 0.18);
 }
 .app[data-place='sanctum'] #new-task button[type='submit'] { border-radius: 0.6rem; letter-spacing: 0.08em; box-shadow: 0 8px 22px rgba(197, 160, 89, 0.22); }

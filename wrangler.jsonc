@@ -1,0 +1,13 @@
+// Cloudflare Workers static-assets deployment of the integrated site (apps/entropy-host/dist).
+// Build: pnpm install --frozen-lockfile && pnpm build:site. Deploy: pnpm dlx wrangler deploy
+// No Worker script: everything is static. _headers and _redirects in dist are read by Cloudflare.
+{
+  "name": "entropy",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./apps/entropy-host/dist",
+    // A mistyped address gets the nearest 404.html (inside a realm, the realm page itself).
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
