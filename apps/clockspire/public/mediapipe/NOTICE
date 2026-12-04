@@ -1,0 +1,16 @@
+Third-party software in this folder
+==================================
+
+MediaPipe Tasks Vision (@mediapipe/tasks-vision 1.2.3)
+  Files: vision_bundle.js, vision_bundle.mjs, wasm/vision_wasm_internal.js, wasm/vision_wasm_internal.wasm
+  Copyright The MediaPipe Authors.
+  Licensed under the Apache License, Version 2.0 (see LICENSE in this folder).
+  Source: https://github.com/google-ai-edge/mediapipe
+
+MediaPipe Hand Landmarker model (hand_landmarker.task, float16, version 1)
+  Copyright The MediaPipe Authors.
+  Licensed under the Apache License, Version 2.0 (see LICENSE in this folder), per the MediaPipe model card.
+  Downloaded from: https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+
+These files are redistributed unmodified. hand-worker.js and manifest.json in this folder are
+part of ENTROPY (MIT, see the repository LICENSE) and are not MediaPipe files.
