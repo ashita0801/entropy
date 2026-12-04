@@ -6,7 +6,7 @@
 //   dist/gilded-abyss/       built from apps/gilded-abyss (source stays in that folder)
 // Both realms then share one origin, so they share one IndexedDB world. Every page also carries
 // its own Content-Security-Policy <meta>, for hosts that cannot send headers.
-import { cpSync, existsSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SECURITY_HEADERS } from './server.mjs';
@@ -31,4 +31,12 @@ const redirects = Object.entries(places)
   .flatMap(([realm, segments]) => segments.flatMap((segment) => [`/${realm}/${segment} /${realm}/index.html 200`, `/${realm}/${segment}/ /${realm}/index.html 200`]))
   .join('\n');
 writeFileSync(path.join(dist, '_redirects'), `${redirects}\n`);
+// Second safety net, for hosts that ignore _redirects: a real copy of the realm page at each place. The
+// page's script and style links are absolute (/clockspire/assets/...), so the copy works at any depth.
+for (const [realm, segments] of Object.entries(places)) {
+  for (const segment of segments) {
+    mkdirSync(path.join(dist, realm, segment), { recursive: true });
+    cpSync(path.join(dist, realm, 'index.html'), path.join(dist, realm, segment, 'index.html'));
+  }
+}
 console.log('Site ready in apps/entropy-host/dist: /, /clockspire/, /gilded-abyss/');
