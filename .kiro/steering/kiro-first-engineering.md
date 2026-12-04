@@ -28,7 +28,7 @@ The human project owner approves scope, architecture decisions, trade-offs and r
 - External AI coding agents must not own or receive delegated primary application implementation.
 - External tools may be used for bounded research, documentation lookup, specialised non-AI libraries, asset production or independent feedback, but their actual contribution must be disclosed accurately.
 - Do not conceal material contributions or fabricate Kiro attribution.
-- Libraries and SDKs are not AI agents. Use specialised technologies where appropriate (e.g. MediaPipe, Three.js, React, TypeScript, Vitest, Playwright). 
+- Libraries and SDKs are not AI agents. Use specialised technologies where appropriate (in ENTROPY: MediaPipe, React, TypeScript, Vite, Zod, Vitest, fast-check).
 
 ## Product runtime boundary
 

@@ -43,6 +43,10 @@ const ALLOWED_INTERNAL: Readonly<Record<string, readonly string[]>> = {
   "packages/entropy-contracts": [],
   "packages/entropy-core": ["packages/entropy-contracts"],
   "packages/entropy-world": ["packages/entropy-core", "packages/entropy-contracts"],
+  // Browser persistence boundary (approved 2026-12-02): not pure, so B3/B4 do not apply.
+  "packages/entropy-persistence": ["packages/entropy-core", "packages/entropy-contracts"],
+  // Shared React UI for both realms (2026-12-02): not pure, so B3/B4 do not apply.
+  "packages/entropy-ui": ["packages/entropy-core", "packages/entropy-contracts", "packages/entropy-persistence"],
 };
 
 const UI_PACKAGES: readonly string[] = ["react", "react-dom", "dexie", "three"];

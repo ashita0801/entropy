@@ -122,7 +122,7 @@ Out of scope (separate specs, not approved by this one): event catalogue and eng
 | K-5 | `.kiro/` is committed (steering and specs), not git-ignored. | DOC | Steering "Committed `.kiro/`" |
 | K-6 | `docs/KIRO_USAGE.md` gets an entry only for work that happened and has a recorded result. The current facts for this spec are: drafted by Kiro; reviewed and revised by the owner's decisions Q-1 to Q-18; Task 1 complete as a toolchain probe only; no application code; no acceptance criterion run; baseline, follow-up and Task 2 pushed to `origin/main` (now `41989f6`, `a1230eb`, `41bf376` after the authorship rewrite); Task 3 shared package skeletons done, with A-7 passed; `zod` moved to `@entropy/contracts` (Q-19, revised 2026-12-01). | DOC | Steering; Usage log |
 | K-7 | The usage log's `Specifications` and `Verification status` tables are updated with actual results after each implementation task, never before. | DOC | Usage log |
-| K-8 | Architecture decision records go in `docs/adr/` once the owner approves a decision. Handbook ADR-1 to ADR-7 stay "proposed" until then. | REC | Handbook s14 |
+| K-8 | Architecture decision records go in `docs/adr/` once the owner approves a decision. Handbook ADR-1 to ADR-7 stay "proposed" until then. Superseded in practice: decisions are kept as numbered rows in `docs/DECISIONS.md` (see the `write-adr` skill); `docs/adr/` was never created. | REC | Handbook s14 |
 
 ## 8. Acceptance criteria
 

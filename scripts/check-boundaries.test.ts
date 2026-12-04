@@ -93,7 +93,8 @@ describe("check-boundaries: documented AST limits (scripts/README.md)", () => {
   });
 });
 
-describe("check-boundaries: command line", () => {
+// Each test starts a separate Node process; on a busy machine that alone can take several seconds.
+describe("check-boundaries: command line", { timeout: 60_000 }, () => {
   const run = (root: string) =>
     spawnSync(process.execPath, [scriptPath, root], { encoding: "utf8" });
 

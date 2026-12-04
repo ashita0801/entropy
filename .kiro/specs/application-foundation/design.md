@@ -1,6 +1,6 @@
 # Application Foundation: Design
 
-**Status:** DRAFT, drafted by Kiro and revised with the owner's decisions Q-1 to Q-18 (traced in `requirements.md` section 9). Not implemented. Task 1 evidence is in `docs/KIRO_USAGE.md`. Requirement IDs refer to `requirements.md`.
+**Status:** DRAFT, drafted by Kiro and revised with the owner's decisions Q-1 to Q-18 (traced in `requirements.md` section 9). Implemented: Tasks 1 to 10 in `tasks.md` are done and committed in `2c0af7f`. Task 1 evidence is in `docs/KIRO_USAGE.md`. Requirement IDs refer to `requirements.md`.
 
 ## 1. Proposed directory tree
 

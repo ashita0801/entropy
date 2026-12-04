@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run engine invariants on save",
+      "trigger": "PostFileSave",
+      "description": "After a .ts file under packages/entropy-core/src or packages/entropy-core/tests is saved, run the I1 to I7 invariant properties (docs/INVARIANTS.md, 25 runs each) via scripts/hook-invariants.ts, which writes the output to logs/invariants-on-save.log (ignored by Git).",
+      "matcher": "packages[\\\\/]entropy-core[\\\\/](src|tests)[\\\\/].*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/hook-invariants.ts",
+        "timeout": 120
+      }
+    }
+  ]
+}
