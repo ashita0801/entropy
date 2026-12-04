@@ -12,6 +12,10 @@
   "dependencies": {
     "@entropy/contracts": "workspace:*",
     "@entropy/core": "workspace:*",
+    "@entropy/persistence": "workspace:*",
+    "@entropy/ui": "workspace:*",
+    "@entropy/world": "workspace:*",
+    "@mediapipe/tasks-vision": "^1.2.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

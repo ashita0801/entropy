@@ -1,0 +1,4 @@
+{
+  "//": "Editor discovery only: editors look for tsconfig.json, so this points them at the scripts config (Node types). The CLI uses `pnpm typecheck:scripts` (tsconfig.scripts.json).",
+  "extends": "../tsconfig.scripts.json"
+}

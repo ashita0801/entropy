@@ -1,0 +1,14 @@
+{
+  "name": "@entropy/host",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Thin neutral host. Contains no app source: it builds apps/clockspire and apps/gilded-abyss into one static site (dist/) on one origin so both realms share one world, and serves it locally.",
+  "scripts": {
+    "build": "pnpm --filter @entropy/clockspire exec vite build --base /clockspire/ --outDir ../entropy-host/dist/clockspire --emptyOutDir && pnpm --filter @entropy/gilded-abyss exec vite build --base /gilded-abyss/ --outDir ../entropy-host/dist/gilded-abyss --emptyOutDir && node finish-site.mjs",
+    "start": "node server.mjs",
+    "test": "node --test server.test.mjs",
+    "e2e": "node e2e/shared-world.e2e.mjs",
+    "e2e:visual": "node e2e/visual.e2e.mjs"
+  }
+}

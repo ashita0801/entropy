@@ -1,0 +1,16 @@
+{
+  "//": "Editor discovery only. Fixtures are fake repository roots with intentional boundary violations (deep src imports, app-to-app imports, missing files, UI modules) and no node_modules. noCheck stops the editor reporting those deliberate errors; syntax errors still show. The CLI never type-checks fixtures.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022"],
+    "types": [],
+    "strict": true,
+    "noEmit": true,
+    "noCheck": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true
+  },
+  "include": ["**/*.ts"]
+}

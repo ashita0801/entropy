@@ -1,0 +1,40 @@
+// ENTROPY development container for Kiro IDE (Dev Containers: Reopen in Container).
+// Development infrastructure only: no application code depends on it, and the Windows workflow is unchanged.
+//
+// Versions come from the repository: Node ">=24.7.0 <25" (package.json engines, .nvmrc 24.7.0) and
+// pnpm 12.23.0 (packageManager, devEngines).
+//
+// Every node_modules folder is a Docker volume, so Linux packages never overwrite the Windows
+// node_modules in the shared project folder (and the reverse). The integrated site's build output
+// (apps/entropy-host/dist) is a volume as well. Source files and docs are the same files as on Windows.
+{
+  "name": "ENTROPY",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "remoteUser": "node",
+  "containerEnv": {
+    "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0"
+  },
+  "mounts": [
+    "source=entropy-nm-root-${devcontainerId},target=${containerWorkspaceFolder}/node_modules,type=volume",
+    "source=entropy-nm-clockspire-${devcontainerId},target=${containerWorkspaceFolder}/apps/clockspire/node_modules,type=volume",
+    "source=entropy-nm-gilded-abyss-${devcontainerId},target=${containerWorkspaceFolder}/apps/gilded-abyss/node_modules,type=volume",
+    "source=entropy-nm-host-${devcontainerId},target=${containerWorkspaceFolder}/apps/entropy-host/node_modules,type=volume",
+    "source=entropy-nm-contracts-${devcontainerId},target=${containerWorkspaceFolder}/packages/entropy-contracts/node_modules,type=volume",
+    "source=entropy-nm-core-${devcontainerId},target=${containerWorkspaceFolder}/packages/entropy-core/node_modules,type=volume",
+    "source=entropy-nm-persistence-${devcontainerId},target=${containerWorkspaceFolder}/packages/entropy-persistence/node_modules,type=volume",
+    "source=entropy-nm-ui-${devcontainerId},target=${containerWorkspaceFolder}/packages/entropy-ui/node_modules,type=volume",
+    "source=entropy-nm-world-${devcontainerId},target=${containerWorkspaceFolder}/packages/entropy-world/node_modules,type=volume",
+    // The integrated site's build output stays separate too: Windows and the container each build and
+    // serve their own copy (writing into the Windows dist from Linux failed with EPERM on dist/doors).
+    "source=entropy-host-dist-${devcontainerId},target=${containerWorkspaceFolder}/apps/entropy-host/dist,type=volume"
+  ],
+  // New volumes belong to root; hand them to the container user, install the repository's pnpm,
+  // then install exactly what pnpm-lock.yaml records. Nothing else runs at start: no demo data, no build.
+  "postCreateCommand": "sudo chown node:node node_modules apps/*/node_modules packages/*/node_modules apps/entropy-host/dist && npm install -g pnpm@12.23.0 && git config --global --add safe.directory \"$PWD\" && pnpm install --frozen-lockfile",
+  "forwardPorts": [4173, 5173, 5174],
+  "portsAttributes": {
+    "4173": { "label": "ENTROPY integrated site (pnpm start)", "onAutoForward": "notify" },
+    "5173": { "label": "Clockspire standalone (pnpm dev:clockspire)", "onAutoForward": "silent" },
+    "5174": { "label": "Gilded Abyss standalone (pnpm dev:gilded-abyss)", "onAutoForward": "silent" }
+  }
+}
