@@ -16,6 +16,24 @@ export const SUBSCRIPTION_LEAK_POLICY = Object.freeze({
   reviewAfterCalendarMonths: 1,
 } as const);
 
+/**
+ * Postponement policy (approved 2026-12-02). Postpone applies only to an active task with a due date.
+ * If the due date is still after the command time, it moves forward by `defaultDelayMs`; if the task
+ * is due now or overdue, the new due date is the command time plus `defaultDelayMs`.
+ */
+export const POSTPONE_POLICY = Object.freeze({
+  id: 'postpone-default',
+  version: 1,
+  defaultDelayMs: 24 * 60 * 60 * 1000,
+} as const);
+
+/** The due date a default postponement produces, or `null` if it would exceed `MAX_TIME_MS`. */
+export function postponedDueAt(dueAt: number, issuedAt: number): number | null {
+  const base = dueAt > issuedAt ? dueAt : issuedAt;
+  const next = base + POSTPONE_POLICY.defaultDelayMs;
+  return TimeSchema.safeParse(next).success ? next : null;
+}
+
 /** Throws a `RangeError` unless `ms` satisfies the contract's `TimeSchema` (integer, 0 to `MAX_TIME_MS`). */
 export function assertTimeMs(ms: number, name = 'time'): void {
   if (!TimeSchema.safeParse(ms).success) {

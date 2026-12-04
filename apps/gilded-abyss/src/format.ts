@@ -35,8 +35,46 @@ export function parseAmount(text: string): number | undefined {
   return whole * 100 + fraction;
 }
 
+/** Work-hours to one decimal place; the calculation itself keeps full precision. */
+export function formatWorkHours(hours: number): string {
+  return `${hours.toFixed(1)} work-hours`;
+}
+
+const formatDate = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+
+/** Values in an Engine Lens explanation. */
+export function formatLensValue(field: string, value: unknown): string {
+  if (value === undefined || value === null) return '—';
+  if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+  if (field === 'dueAt' && typeof value === 'number') return formatTime(value);
+  if (field === 'focusedMs' && typeof value === 'number') return formatDuration(value);
+  if (field.endsWith('Cents') && typeof value === 'number') return formatCents(value);
+  return String(value);
+}
+
 export function describeEvent(event: DomainEvent): string {
   switch (event.type) {
+    case 'TaskCreated':
+      return `Task created: ${event.payload.title}${event.payload.bill ? ` (bill ${formatCents(event.payload.bill.amountCents)})` : ''}`;
+    case 'TaskPriorityChanged':
+      return 'Task importance changed';
+    case 'TaskCompleted':
+      return 'Task completed';
+    case 'TaskReleased':
+      return event.payload.consciousChoiceId ? 'Commitment released (Conscious Choice)' : 'Task released';
+    case 'TaskProtected':
+      return 'Commitment protected with a gold seal (Conscious Choice)';
+    case 'TaskPostponed':
+      return `Task postponed to ${formatDate(event.payload.newDueAt)}`;
+    case 'TaskRescheduled':
+      return `Task rescheduled to ${formatDate(event.payload.newDueAt)}`;
+    case 'TaskPostponementRestored':
+      return `Postponement undone; due ${formatDate(event.payload.restoredDueAt)} again`;
+    case 'FocusSessionStarted':
+    case 'FocusSessionPaused':
+    case 'FocusSessionResumed':
+    case 'FocusSessionEnded':
+      return `Focus session ${event.type.replace('FocusSession', '').toLowerCase()}`;
     case 'IncomeAdded':
       return `Income recorded: ${event.payload.label}, ${formatCents(event.payload.amountCents)}`;
     case 'ExpenseAdded':
@@ -45,7 +83,11 @@ export function describeEvent(event: DomainEvent): string {
       return `Subscription added: ${event.payload.name}, ${formatCents(event.payload.amountCents)} monthly`;
     case 'SubscriptionCancelled':
       return 'Subscription cancelled';
-    default:
-      return event.type;
+    case 'TaskRenamed':
+      return `Task renamed to "${event.payload.title}"`;
+    case 'MonthlyBudgetLimitSet':
+      return `Monthly budget limit set to ${formatCents(event.payload.limitCents)}`;
+    case 'LedgerEntryVoided':
+      return `${event.payload.kind === 'income' ? 'Income' : 'Expense'} entry voided: reverses ${formatCents(event.payload.amountCents)}`;
   }
 }
