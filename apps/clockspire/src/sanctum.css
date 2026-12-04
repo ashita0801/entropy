@@ -1,0 +1,162 @@
+/* ===== Pass 8: the Celestial Sanctum (Kiro Crew presentation session; CSS only) =====
+   Midnight blue, violet and Turning cyan, framed in antique gold. Loaded after styles.css. */
+
+/* The hero was boxed at the app's width because .app clipped it; the page itself clips instead. */
+html, body { overflow-x: clip; }
+.app { overflow-x: visible; }
+
+.app[data-place='sanctum'] {
+  --sanctum-glass: linear-gradient(180deg, rgba(18, 22, 52, 0.66), rgba(8, 9, 22, 0.8));
+  --sanctum-line: rgba(197, 160, 89, 0.24);
+  --sanctum-glow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(197, 160, 89, 0.14), inset 0 1px 0 rgba(240, 217, 154, 0.35);
+}
+
+/* ---- Hero: the cathedral runs edge to edge and melts into the night ---- */
+.app[data-place='sanctum'] .app-header::before {
+  top: -9rem; bottom: -6rem;
+  background:
+    linear-gradient(90deg, rgba(5, 7, 20, 0.78) 0%, rgba(5, 7, 20, 0.35) 34%, transparent 58%),
+    linear-gradient(180deg, rgba(7, 9, 13, 0.55) 0%, rgba(7, 9, 13, 0) 22%, rgba(7, 9, 13, 0.1) 55%, rgba(9, 10, 26, 0.6) 100%),
+    image-set(url('./assets/env/clockspire-panorama-960.webp') 1x, url('./assets/env/clockspire-panorama.webp') 2x) center 38% / cover no-repeat;
+  /* Melt into the page instead of ending on a line. */
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+}
+/* A cool moonlit haze over the art, so the gold reads as the only warm light. */
+.app[data-place='sanctum'] .app-header::after {
+  content: ''; position: absolute; z-index: -1; top: -9rem; bottom: -6rem; left: 50%; width: 100vw; transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 22rem at 18% 70%, rgba(0, 200, 255, 0.10), transparent 70%),
+    radial-gradient(50rem 26rem at 80% 10%, rgba(120, 70, 220, 0.16), transparent 70%);
+  mix-blend-mode: screen;
+}
+.app[data-place='sanctum'] .realm-scene { min-height: clamp(26rem, 70vh, 44rem); padding-bottom: 2.5rem; }
+@media (min-width: 60.01rem) { .app[data-place='sanctum'] .scene-cast { margin-right: 2.5rem; } }
+
+/* The plaque already says ENTROPY; the second kicker becomes the realm's motto. */
+.app[data-place='sanctum'] .realm-scene .realm-kicker { font-size: 0; letter-spacing: 0; }
+.app[data-place='sanctum'] .realm-scene .realm-kicker::after {
+  content: 'Realm of Time'; font-size: 0.8rem; letter-spacing: 0.5em; text-transform: uppercase; color: #9fefff;
+  text-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
+}
+
+/* The celestial dial turns slowly behind the title. */
+.app[data-place='sanctum'] .realm-scene .app-title { position: relative; isolation: isolate; }
+.app[data-place='sanctum'] .realm-scene .app-title::before {
+  content: ''; position: absolute; z-index: -1; left: 4rem; top: 50%; width: clamp(20rem, 32vw, 30rem); aspect-ratio: 1;
+  translate: 0 -62%; background: url('./assets/env/sanctum-dial.svg') center / contain no-repeat;
+  opacity: 0.4; pointer-events: none; animation: sanctum-dial 240s linear infinite;
+  -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 72%); mask-image: radial-gradient(circle, #000 60%, transparent 72%);
+}
+.app[data-place='sanctum'] .realm-scene h1 {
+  margin: 0.2rem 0 0.4rem; font-size: clamp(3rem, 8.5vw, 6.2rem); letter-spacing: 0.08em; line-height: 1;
+  background: linear-gradient(180deg, #fff3cf 0%, #e6c77e 45%, #a87d36 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 18px rgba(7, 9, 13, 0.95)) drop-shadow(0 0 28px rgba(197, 160, 89, 0.3));
+  text-shadow: none;
+}
+.app[data-place='sanctum'] .realm-scene .tagline { font-family: var(--serif); font-size: clamp(1.05rem, 1.4vw, 1.25rem); color: #ece3cc; max-width: 36rem; text-shadow: 0 1px 12px rgba(7, 9, 13, 0.95); }
+
+/* Tick speaks from a glass plate with his name on it. */
+.app[data-place='sanctum'] .tick-speech {
+  margin-top: 1.4rem; padding: 0.85rem 1.15rem 0.9rem; max-width: 30rem; border-radius: 0.9rem;
+  background: linear-gradient(135deg, rgba(8, 20, 44, 0.82), rgba(18, 12, 40, 0.72));
+  border: 1px solid rgba(0, 240, 255, 0.28); border-left: 3px solid var(--cyan);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.12), 0 16px 34px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+}
+.app[data-place='sanctum'] .tick-speech::before {
+  content: 'Tick'; display: block; margin-bottom: 0.25rem; font-size: 0.68rem; letter-spacing: 0.4em; text-transform: uppercase; color: #7fe9f5;
+}
+
+/* ---- Panels: midnight glass with a brass rule and a soft star glow ---- */
+.app[data-place='sanctum'] .realm-grid { position: relative; z-index: 1; margin-top: -1.5rem; align-items: stretch; }
+.app[data-place='sanctum'] .realm-grid .panel:not(.panel .panel) {
+  border-radius: 1rem; background: radial-gradient(60% 40% at 50% 0%, rgba(120, 90, 200, 0.14), transparent 70%), var(--sanctum-glass);
+  box-shadow: var(--sanctum-glow); backdrop-filter: blur(10px) saturate(1.1);
+}
+.app[data-place='sanctum'] .realm-grid .panel:not(.panel .panel)::before,
+.app[data-place='sanctum'] .realm-grid .panel:not(.panel .panel)::after { top: -0.28rem; }
+
+/* The writing desk: no more brown block; candle light falls on the same night glass. */
+.app[data-place='sanctum'] .instruments {
+  background:
+    radial-gradient(70% 30% at 50% 0%, rgba(243, 210, 140, 0.12), transparent 75%),
+    var(--sanctum-glass);
+}
+.app[data-place='sanctum'] .instrument-tabs { border-bottom: 0; margin-bottom: 1rem; }
+.app[data-place='sanctum'] .instrument-tabs button {
+  background: none; border: 0; border-radius: 0; color: var(--gold-text); font-size: 1.25rem; letter-spacing: 0.08em;
+  min-height: 2.4rem; position: relative;
+}
+.app[data-place='sanctum'] .instrument-tabs button::after {
+  content: ''; position: absolute; left: 15%; right: 15%; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.8), transparent);
+}
+.app[data-place='sanctum'] #new-task label { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: #a9b4cc; margin-top: 0.35rem; }
+.app[data-place='sanctum'] #new-task input,
+.app[data-place='sanctum'] #new-task select {
+  border: 1px solid rgba(197, 160, 89, 0.22); border-radius: 0.5rem; background-color: rgba(4, 6, 18, 0.62);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.app[data-place='sanctum'] #new-task input:hover,
+.app[data-place='sanctum'] #new-task select:hover { border-color: rgba(197, 160, 89, 0.45); }
+.app[data-place='sanctum'] #new-task input:focus-visible,
+.app[data-place='sanctum'] #new-task select:focus-visible {
+  outline: none; border-color: rgba(0, 240, 255, 0.7); box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.16), 0 0 18px rgba(0, 240, 255, 0.18);
+}
+.app[data-place='sanctum'] #new-task button[type='submit'] { border-radius: 0.6rem; letter-spacing: 0.08em; box-shadow: 0 8px 22px rgba(197, 160, 89, 0.22); }
+.app[data-place='sanctum'] #new-task button[type='submit']:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 10px 28px rgba(197, 160, 89, 0.35); }
+
+/* ---- The Ledger of Hours ---- */
+.app[data-place='sanctum'] .tasks-panel .ledger-kicker { color: #9fefff; letter-spacing: 0.42em; }
+.app[data-place='sanctum'] .tasks-panel h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+.app[data-place='sanctum'] #active-tasks li.task-card { border-radius: 0.6rem; margin-bottom: 0.35rem; border-bottom-color: rgba(197, 160, 89, 0.12); }
+.app[data-place='sanctum'] #active-tasks li.task-card:first-child { border-top: 0; }
+.app[data-place='sanctum'] #active-tasks li.task-card:hover { background: linear-gradient(90deg, rgba(120, 90, 200, 0.1), rgba(197, 160, 89, 0.04)); }
+/* Roman numerals sit in small brass medallions. */
+.app[data-place='sanctum'] #active-tasks li.task-card::before {
+  width: 2.2rem; height: 2.2rem; line-height: 2.2rem; left: 0.7rem; top: 0.75rem; border-radius: 50%; font-size: 0.92rem; opacity: 1;
+  background: radial-gradient(circle at 35% 30%, rgba(246, 222, 160, 0.18), rgba(20, 16, 40, 0.9) 70%);
+  box-shadow: inset 0 0 0 1px rgba(197, 160, 89, 0.55), 0 0 12px rgba(197, 160, 89, 0.15);
+}
+.app[data-place='sanctum'] #active-tasks li.task-card.overdue::before { box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.7), 0 0 14px rgba(220, 38, 38, 0.25); }
+.app[data-place='sanctum'] #active-tasks li.task-card.overdue {
+  background: linear-gradient(90deg, rgba(120, 20, 40, 0.28), rgba(60, 10, 30, 0.08) 55%, transparent);
+}
+/* One gold action; the others are quiet brass outlines. */
+.app[data-place='sanctum'] .task-actions button:not(.primary),
+.app[data-place='sanctum'] .task-more summary {
+  background: rgba(10, 12, 30, 0.5); border: 1px solid rgba(197, 160, 89, 0.38); color: #e6dcc2; border-radius: 0.45rem;
+  transition: border-color 200ms ease, background 200ms ease, color 200ms ease;
+}
+.app[data-place='sanctum'] .task-actions button:not(.primary):hover:not(:disabled),
+.app[data-place='sanctum'] .task-more summary:hover { border-color: rgba(240, 217, 154, 0.8); background: rgba(197, 160, 89, 0.1); color: #fff3cf; }
+.app[data-place='sanctum'] .task-actions button.primary { border-radius: 0.45rem; }
+.app[data-place='sanctum'] .badge { box-shadow: inset 0 0 0 1px rgba(197, 160, 89, 0.3); }
+.app[data-place='sanctum'] .badge.overdue { box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.6); }
+.app[data-place='sanctum'] .bill { color: #f0d99a; }
+
+/* ---- Doorways: a starlit floor under the arches ---- */
+.app[data-place='sanctum'] .world-doorways { position: relative; margin-top: 4rem; }
+.app[data-place='sanctum'] .world-doorways::before {
+  content: ''; position: absolute; z-index: -1; inset: -3rem -10vw -2rem; pointer-events: none;
+  background: radial-gradient(50% 60% at 50% 40%, rgba(70, 50, 150, 0.22), transparent 75%);
+}
+.app[data-place='sanctum'] .doorways-kicker { color: #c9b88d; }
+.app[data-place='sanctum'] .doorways-kicker::before,
+.app[data-place='sanctum'] .doorways-kicker::after { content: '\2726'; margin: 0 0.9rem; color: #9fefff; letter-spacing: 0; }
+
+@keyframes sanctum-dial { to { rotate: 360deg; } }
+@media (max-width: 60rem) {
+  .app[data-place='sanctum'] .realm-scene { min-height: clamp(22rem, 60vh, 34rem); }
+  .app[data-place='sanctum'] .realm-scene .app-title::before { left: -3rem; width: 18rem; }
+  .app[data-place='sanctum'] .realm-grid { margin-top: 0; }
+}
+@media (max-width: 40rem) {
+  .app[data-place='sanctum'] .realm-scene .app-title::before { left: -4rem; width: 15rem; opacity: 0.4; }
+  .app[data-place='sanctum'] .realm-scene h1 { font-size: clamp(2.6rem, 13vw, 3.4rem); letter-spacing: 0.05em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app[data-place='sanctum'] .realm-scene .app-title::before { animation: none; }
+}

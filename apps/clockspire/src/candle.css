@@ -1,0 +1,66 @@
+/* The Candle of the Last Hour. Kiro Crew's file. */
+.candle-art { --breath: 0; position: relative; width: 9rem; margin: 0.5rem auto 0.25rem; }
+.candle-svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; }
+/* Its own soft pool of light, no border; breathes with the flame. */
+.candle-light {
+  position: absolute; z-index: 0; left: 50%; top: 18%; width: 22rem; height: 22rem; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 196, 110, 0.34), rgba(255, 150, 60, 0.12) 35%, transparent 65%);
+  animation: candle-light 3.1s ease-in-out infinite; transition: opacity 0.8s ease;
+}
+@keyframes candle-light { 0%, 100% { opacity: 0.9; } 37% { opacity: 1; } 61% { opacity: 0.8; } 80% { opacity: 0.95; } }
+
+.candle-svg g, .candle-svg path, .candle-svg ellipse, .candle-svg circle { transform-box: fill-box; }
+/* The flame: layers that lick upward at their own uneven rhythms, and lean away from a breath. */
+.candle-flame-g { transform-origin: 50% 100%; transform: rotate(calc(var(--breath) * 24deg)) scale(calc(1 - var(--breath) * 0.25), calc(1 - var(--breath) * 0.35)); transition: transform 0.12s linear, opacity 0.3s; }
+.flame-outer, .flame-inner, .flame-core { transform-origin: 50% 100%; }
+.flame-outer { animation: flame-outer 1.9s ease-in-out infinite; }
+.flame-inner { animation: flame-inner 1.3s ease-in-out infinite; }
+.flame-core { animation: flame-core 0.9s ease-in-out infinite; }
+.flame-lick { transform-origin: 50% 100%; animation: flame-lick 1.6s ease-out infinite; }
+.lick-b { animation-duration: 2.1s; animation-delay: -0.8s; }
+@keyframes flame-outer {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); } 18% { transform: scale(0.94, 1.07) skewX(2.5deg); } 35% { transform: scale(1.04, 0.96) skewX(-1.5deg); }
+  52% { transform: scale(0.97, 1.1) skewX(3deg); } 71% { transform: scale(1.02, 0.94) skewX(-2.5deg); } 86% { transform: scale(0.98, 1.04) skewX(1deg); }
+}
+@keyframes flame-inner { 0%, 100% { transform: scale(1, 1) skewX(0); } 30% { transform: scale(0.95, 1.08) skewX(-2deg); } 60% { transform: scale(1.03, 0.95) skewX(2deg); } }
+@keyframes flame-core { 0%, 100% { transform: scale(1, 1); opacity: 1; } 50% { transform: scale(0.92, 1.06); opacity: 0.9; } }
+@keyframes flame-lick { 0% { transform: translateY(0) scale(1); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-14px) scale(0.3); opacity: 0; } }
+
+/* Armed: a faint cyan ring on the holder says the microphone is listening. */
+.candle-armed .candle-svg { filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.35)); }
+
+/* A breath caught it: the flame lies over, thins, gutters and weakens. */
+.flame-gutter .candle-flame-g { animation: flame-gutter 1.3s ease-in forwards; }
+@keyframes flame-gutter {
+  0% { transform: rotate(18deg) scale(0.8, 0.75); opacity: 1; } 25% { transform: rotate(28deg) scale(0.55, 0.6); opacity: 0.85; }
+  45% { transform: rotate(12deg) scale(0.7, 0.7); opacity: 0.95; } 70% { transform: rotate(32deg) scale(0.4, 0.45); opacity: 0.6; }
+  100% { transform: rotate(36deg) scale(0.25, 0.3); opacity: 0.35; }
+}
+.flame-gutter .candle-light { opacity: 0.45; }
+/* Out: the flame is gone, the wick glows for a moment, smoke curls up, embers fade. */
+.flame-out .candle-flame-g, .flame-smoke .candle-flame-g { opacity: 0; transform: scale(0.1); transition: opacity 0.18s, transform 0.18s; }
+.flame-out .candle-light, .flame-smoke .candle-light { opacity: 0.08; }
+.candle-ember { opacity: 0; }
+.flame-out .candle-ember, .flame-smoke .candle-ember { animation: candle-ember 2.4s ease-out forwards; }
+@keyframes candle-ember { 0% { opacity: 1; } 100% { opacity: 0; } }
+.candle-smoke { opacity: 0; transform-origin: 50% 100%; }
+.flame-out .candle-smoke, .flame-smoke .candle-smoke { animation: candle-smoke 2.8s ease-out forwards; }
+@keyframes candle-smoke { 0% { opacity: 0; transform: translateY(6px) scaleY(0.4); } 20% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-26px) scaleY(1.3) skewX(8deg); } }
+.candle-embers circle { opacity: 0; }
+.flame-out .candle-embers circle { animation: candle-spark 1.2s ease-out forwards; }
+.flame-out .candle-embers circle:nth-child(2) { animation-delay: 0.15s; }
+.flame-out .candle-embers circle:nth-child(3) { animation-delay: 0.3s; }
+@keyframes candle-spark { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(4px, -18px); } }
+/* Relighting: the flame grows back from the wick. */
+.flame-lit .candle-flame-g { animation: flame-relight 0.6s ease-out; }
+@keyframes flame-relight { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; } }
+
+.candle-cancel { justify-content: center; }
+.candle-mic { align-items: center; gap: 0.6rem; }
+.candle-meter { position: relative; flex: 1 1 8rem; height: 0.6rem; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(197, 160, 89, 0.4); }
+.candle-meter-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #7fe9ff, #ffd27a 70%, #ff8a3a); transition: width 60ms linear; }
+
+@media (prefers-reduced-motion: reduce) {
+  .candle-art *, .candle-light { animation: none !important; transition: none !important; }
+  .candle-flame-g { transform: none; }
+}

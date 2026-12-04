@@ -1,0 +1,285 @@
+/* World navigation: plaque, map, doorways, portal and travel transitions. Kiro Crew's file. */
+
+/* The realm column must never grow to fit its widest child (the doorway row did, and widened phones to 1000 px). */
+.app { grid-template-columns: minmax(0, 1fr); }
+
+/* The plaque: where you stand, top left, in brass. */
+.world-plaque { justify-self: start; box-sizing: border-box;
+  position: relative; z-index: 50; display: inline-flex; align-items: center; gap: 0.6rem; margin: 0.6rem 0 0 0.9rem;
+  padding: 0.45rem 0.55rem 0.45rem 0.9rem; border-radius: 999px; max-width: calc(100% - 1.8rem);
+  background: linear-gradient(180deg, rgba(20, 16, 10, 0.88), rgba(8, 7, 5, 0.88)); color: #eadbb0;
+  border: 1px solid rgba(197, 160, 89, 0.65); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 236, 190, 0.18);
+}
+.world-plaque.realm-gilded-abyss { border-color: rgba(227, 184, 102, 0.75); background: linear-gradient(180deg, rgba(40, 10, 12, 0.9), rgba(14, 5, 6, 0.9)); }
+.plaque-realm { color: #c5a059; text-decoration: none; letter-spacing: 0.32em; font-size: 0.72rem; }
+.plaque-realm:hover, .plaque-realm:focus-visible { color: #fff0c8; }
+.plaque-sep { color: rgba(197, 160, 89, 0.6); }
+.plaque-place { display: inline-flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.plaque-realm-name { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: #a89b7c; }
+.plaque-place strong { font-family: var(--serif, Georgia, serif); font-weight: 600; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plaque-map {
+  flex: none; white-space: nowrap; margin-left: 0.4rem; padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.85rem; cursor: pointer;
+  border: 1px solid rgba(0, 240, 255, 0.45); background: rgba(0, 40, 60, 0.45); color: #c9f6ff;
+}
+.realm-gilded-abyss .plaque-map { border-color: rgba(255, 196, 110, 0.55); background: rgba(70, 30, 8, 0.5); color: #ffe2a8; }
+
+/* The map: a celestial chart of every place. */
+.world-map { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 1.5rem; overflow: auto;
+  background: radial-gradient(ellipse at 50% 45%, rgba(18, 22, 48, 0.96), rgba(3, 4, 10, 0.98) 70%); color: #eadbb0; animation: wm-open 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes wm-open { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: none; } }
+.wm-sky { position: absolute; inset: 0; pointer-events: none; opacity: 0.7;
+  background:
+    radial-gradient(1px 1px at 12% 20%, #fff, transparent), radial-gradient(1px 1px at 72% 12%, #fff, transparent), radial-gradient(1px 1px at 40% 80%, #cfe, transparent),
+    radial-gradient(1px 1px at 88% 66%, #fff, transparent), radial-gradient(1px 1px at 22% 62%, #ffd, transparent), radial-gradient(1px 1px at 60% 44%, #fff, transparent),
+    conic-gradient(from 0deg at 50% 50%, transparent 0 20%, rgba(197, 160, 89, 0.06) 20% 21%, transparent 21% 70%, rgba(0, 240, 255, 0.05) 70% 71%, transparent 71%); }
+.wm-close { position: absolute; top: 1rem; right: 1rem; z-index: 2; padding: 0.5rem 1rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(197, 160, 89, 0.6); background: rgba(10, 8, 4, 0.8); color: #eadbb0; }
+.wm-chart { position: relative; z-index: 1; display: grid; gap: 1.2rem 1.6rem; width: min(64rem, 100%);
+  grid-template-columns: 1fr minmax(12rem, 0.8fr) 1fr; grid-template-areas: 'top top top' 'spire heart abyss' 'end end end'; }
+.wm-threshold { grid-area: top; justify-self: center; }
+.wm-final { grid-area: end; justify-self: center; }
+.wm-spire { grid-area: spire; } .wm-observatory { grid-area: heart; align-self: center; } .wm-abyss { grid-area: abyss; }
+.wm-realm { display: grid; gap: 0.55rem; padding: 1.1rem; border-radius: 1.4rem 1.4rem 0.6rem 0.6rem / 2.5rem 2.5rem 0.6rem 0.6rem; }
+.wm-spire { background: radial-gradient(ellipse at 50% 0%, rgba(0, 200, 255, 0.16), transparent 70%); border-top: 1px solid rgba(0, 240, 255, 0.4); }
+.wm-abyss { background: radial-gradient(ellipse at 50% 0%, rgba(255, 170, 60, 0.16), transparent 70%); border-top: 1px solid rgba(255, 196, 110, 0.45); }
+.wm-observatory { background: radial-gradient(circle, rgba(168, 120, 255, 0.18), transparent 70%); border-radius: 50%; text-align: center; padding: 2rem 1rem; }
+.wm-realm h3 { margin: 0 0 0.2rem; font-family: var(--serif, Georgia, serif); font-weight: 600; letter-spacing: 0.08em; color: #f3dfa6; }
+.wm-marker { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.8rem; border-radius: 0.6rem; text-decoration: none; color: inherit;
+  border: 1px solid rgba(197, 160, 89, 0.28); background: rgba(8, 8, 14, 0.55); transition: border-color 0.35s ease, background 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.wm-marker:hover, .wm-marker:focus-visible { border-color: rgba(255, 230, 160, 0.9); background: rgba(40, 32, 12, 0.6); transform: translateY(-1px); outline: none; }
+.wm-dot { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #c5a059; box-shadow: 0 0 10px rgba(197, 160, 89, 0.8); }
+.wm-spire .wm-dot { background: #7fe9ff; box-shadow: 0 0 10px rgba(0, 240, 255, 0.8); }
+.wm-abyss .wm-dot { background: #ffc46e; box-shadow: 0 0 10px rgba(255, 170, 60, 0.85); }
+.wm-heart .wm-dot { background: #c8a8ff; box-shadow: 0 0 14px rgba(168, 120, 255, 0.9); }
+.wm-final .wm-dot { background: #9aa0b4; box-shadow: 0 0 12px rgba(120, 110, 160, 0.8); }
+.wm-name { font-family: var(--serif, Georgia, serif); font-size: 1.02rem; }
+.wm-here { border-color: rgba(255, 236, 190, 0.95); background: rgba(60, 46, 16, 0.6); }
+.wm-you { margin-left: auto; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #ffe2a8; }
+.wm-note { position: relative; z-index: 1; margin: 1.2rem 0 0; font-style: italic; color: #a89b7c; text-align: center; }
+
+/* ---- The painted world map (owner's images/world-map): labels sit on their islands ---- */
+.world-map { z-index: 160; align-content: center; justify-items: center; gap: 0.7rem; padding: 0.9rem 1.2rem;
+  background: radial-gradient(ellipse at 50% 45%, rgba(26, 20, 52, 0.97), rgba(3, 3, 9, 0.99) 72%); }
+/* nothing else talks or moves over the map */
+body:has(.world-map) .story-sound, body:has(.world-map) .story-plate, body:has(.world-map) .drifter-roam, body:has(.world-map) .tick-flyer { display: none; }
+.wm-title { position: relative; z-index: 2; margin: 0; justify-self: center; font: 600 clamp(1rem, 1.6vw, 1.45rem) var(--serif, Georgia, serif);
+  letter-spacing: 0.42em; text-transform: uppercase; color: #ead49e; text-shadow: 0 0 22px rgba(255, 200, 110, 0.35); }
+.wm-motto { position: relative; z-index: 2; margin: 0; justify-self: center; text-align: center; font: italic 500 clamp(0.95rem, 1.35vw, 1.2rem) var(--serif, Georgia, serif);
+  letter-spacing: 0.06em; color: #f3dfa6; text-shadow: 0 0 18px rgba(255, 210, 130, 0.4); animation: wm-motto 1.6s ease-out both; }
+@keyframes wm-motto { from { opacity: 0; letter-spacing: 0.3em; } }
+@media (prefers-reduced-motion: reduce) { .wm-motto { animation: none; } }
+.wm-title small { display: block; margin-top: 0.25rem; font: italic 400 0.8rem var(--serif, Georgia, serif); letter-spacing: 0.08em; text-transform: none; color: #a89b7c; }
+.wm-board { position: relative; z-index: 1; width: min(100%, 1640px, calc((100vh - 8.5rem) * 1672 / 940)); aspect-ratio: 1672 / 940;
+  container-type: inline-size; border-radius: 18px; overflow: hidden;
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(214, 178, 104, 0.55), 0 0 0 7px rgba(10, 8, 6, 0.9), 0 0 0 8px rgba(214, 178, 104, 0.28), 0 0 60px rgba(150, 110, 255, 0.18); }
+/* the edges of the world sink into night */
+.wm-board::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(3, 3, 9, 0.55) 100%); }
+.wm-footer { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem 1.4rem; }
+.wm-footer .wm-note { margin: 0; } .wm-footer .wm-acts { margin: 0; }
+.world-map .wm-close { top: 0.9rem; right: 1.2rem; z-index: 3; }
+.wm-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: wm-breathe 26s ease-in-out infinite alternate; }
+@keyframes wm-breathe { from { transform: scale(1); } to { transform: scale(1.035) translate(-0.4%, -0.3%); } }
+/* a slow drift of star-dust over the islands */
+.wm-board::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.55; mix-blend-mode: screen;
+  background: radial-gradient(1.5px 1.5px at 12% 30%, #fff, transparent), radial-gradient(1px 1px at 48% 18%, #dff, transparent), radial-gradient(1.5px 1.5px at 70% 62%, #ffe9b0, transparent),
+    radial-gradient(1px 1px at 30% 80%, #fff, transparent), radial-gradient(1.5px 1.5px at 88% 40%, #fff, transparent), radial-gradient(1px 1px at 58% 88%, #cfd, transparent);
+  background-size: 50% 50%; animation: wm-dust 40s linear infinite; }
+@keyframes wm-dust { to { background-position: 50% -100%, -50% 100%, 100% 50%, 0 -100%, -100% 0, 50% 100%; } }
+.wm-region { position: absolute; top: 2.6cqw; z-index: 2; font: 700 clamp(9px, 1.25cqw, 21px) / 1 var(--serif, Georgia, serif); letter-spacing: 0.18em; text-transform: uppercase;
+  color: #ead49e; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); }
+.wm-region-spire { left: 2.2cqw; } .wm-region-abyss { right: 2.2cqw; }
+.wm-places { position: absolute; inset: 0; z-index: 3; }
+.wm-board .wm-marker { position: absolute; display: inline-flex; align-items: center; gap: 0.55cqw; padding: 0.55cqw 1cqw; border-radius: 0.7cqw;
+  font-size: clamp(9px, 1.02cqw, 17px); white-space: nowrap; background: rgba(7, 11, 24, 0.86); border: 1px solid rgba(185, 154, 93, 0.72);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); color: #f5e5bc; backdrop-filter: blur(2px); }
+.wm-board .wm-marker:hover, .wm-board .wm-marker:focus-visible { transform: translateY(-2px); border-color: #f6d48d; background: rgba(40, 32, 14, 0.92); }
+.wm-board .wm-marker:focus-visible { outline: 3px solid #00f0ff; outline-offset: 2px; }
+.wm-board .wm-name { font-size: inherit; }
+.wm-board .wm-dot { width: 0.65em; height: 0.65em; animation: wm-pulse 2.8s ease-in-out infinite; }
+.wm-board .wm-spire .wm-dot { background: #61e4ff; box-shadow: 0 0 10px #61e4ff; }
+.wm-board .wm-abyss .wm-dot, .wm-board .wm-threshold .wm-dot { background: #ffbd62; box-shadow: 0 0 10px #ffbd62; }
+.wm-board .wm-heart .wm-dot, .wm-board .wm-final .wm-dot { background: #d2aeff; box-shadow: 0 0 12px #d2aeff; }
+@keyframes wm-pulse { 50% { transform: scale(1.35); opacity: 0.75; } }
+.wm-board .wm-here { border: 2px solid #f6d48d; background: linear-gradient(90deg, rgba(56, 44, 26, 0.97), rgba(16, 19, 33, 0.95));
+  box-shadow: 0 0 0 4px rgba(246, 212, 141, 0.18), 0 0 26px rgba(255, 210, 118, 0.45); animation: wm-here 2.4s ease-in-out infinite; }
+.wm-board .wm-here .wm-dot { background: #ffd276; box-shadow: 0 0 14px #ffd276; }
+.wm-board .wm-you { margin-left: 0.6cqw; font: 700 clamp(7px, 0.62cqw, 10px) / 1 system-ui, sans-serif; letter-spacing: 0.12em; color: #e7c278; }
+@keyframes wm-here { 50% { box-shadow: 0 0 0 7px rgba(246, 212, 141, 0.08), 0 0 34px rgba(255, 210, 118, 0.6); } }
+/* phones: the map keeps a readable size and scrolls sideways */
+@media (max-width: 48rem) { .world-map { place-items: start; justify-content: start; } .wm-board { width: 860px; flex: none; } }
+@media (prefers-reduced-motion: reduce) { .wm-art, .wm-board::after, .wm-board .wm-dot, .wm-board .wm-here { animation: none; } }
+/* Owner 2026-12-04: the title sat on the frame. More room above the board, the board a little smaller. */
+.world-map { padding-top: 1.4rem; gap: 0.55rem; }
+.wm-title { margin-bottom: 0.35rem; }
+.wm-board { width: min(100%, 1640px, calc((100vh - 12.5rem) * 1672 / 940)); }
+/* The one-history line under the map: a gold thread draws itself, then light runs slowly along the words. */
+.wm-history { position: relative; z-index: 2; margin: 0.1rem 0 0; justify-self: center; text-align: center; padding-top: 0.55rem;
+  font: italic 500 clamp(0.9rem, 1.2vw, 1.08rem) var(--serif, Georgia, serif); letter-spacing: 0.05em; }
+.wm-history span {
+  background: linear-gradient(100deg, #b99a5e 0%, #b99a5e 40%, #fff3cf 50%, #b99a5e 60%, #b99a5e 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: wm-history-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both, wm-history-shine 7s ease-in-out 2s infinite;
+}
+.wm-history::before { content: ''; position: absolute; top: 0; left: 50%; width: min(26rem, 80%); height: 1px; translate: -50% 0;
+  background: linear-gradient(90deg, transparent, rgba(214, 178, 104, 0.85), transparent);
+  transform-origin: 50% 50%; animation: wm-thread 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+@keyframes wm-history-in { from { opacity: 0; letter-spacing: 0.18em; } }
+@keyframes wm-history-shine { 0% { background-position: 100% 0; } 60%, 100% { background-position: -50% 0; } }
+@keyframes wm-thread { from { transform: scaleX(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wm-history span, .wm-history::before { animation: none; } }
+/* Owner 2026-12-04: the part of the world under the cursor lights up. The rest of the map dims a
+   little while the cursor is on it; a warm lantern follows the cursor; a place's label glows on hover. */
+.wm-art { transition: filter 0.6s ease; }
+.wm-board:hover .wm-art { filter: brightness(0.72) saturate(0.85); }
+.wm-light { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 0.5s ease;
+  background: radial-gradient(circle 15cqw at var(--mx, 50%) var(--my, 50%), rgba(255, 236, 190, 0.34), rgba(255, 220, 150, 0.12) 45%, transparent 75%);
+  mix-blend-mode: screen; }
+.wm-board:hover .wm-light { opacity: 1; }
+.wm-board .wm-marker { transition: border-color 0.35s ease, background 0.35s ease, box-shadow 0.45s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.wm-board .wm-marker:hover, .wm-board .wm-marker:focus-visible {
+  box-shadow: 0 0 0 4px rgba(246, 212, 141, 0.16), 0 0 30px rgba(255, 210, 118, 0.55), 0 6px 18px rgba(0, 0, 0, 0.6); }
+.wm-board .wm-spire.wm-marker:hover, .wm-board .wm-spire.wm-marker:focus-visible { border-color: #8ff0ff;
+  box-shadow: 0 0 0 4px rgba(97, 228, 255, 0.16), 0 0 30px rgba(97, 228, 255, 0.5), 0 6px 18px rgba(0, 0, 0, 0.6); }
+.wm-board .wm-heart.wm-marker:hover, .wm-board .wm-final.wm-marker:hover { border-color: #dcbcff;
+  box-shadow: 0 0 0 4px rgba(210, 174, 255, 0.16), 0 0 30px rgba(210, 174, 255, 0.5), 0 6px 18px rgba(0, 0, 0, 0.6); }
+@media (hover: none) { .wm-light { display: none; } .wm-board:hover .wm-art { filter: none; } }
+.wm-acts { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 0.9rem; }
+.wm-acts-title { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: #a89b7c; }
+.wm-act { padding: 0.35rem 0.8rem; border-radius: 999px; border: 1px solid rgba(197, 160, 89, 0.45); color: #eadbb0; text-decoration: none; font-size: 0.85rem; background: rgba(8, 8, 14, 0.55); }
+.wm-act:hover, .wm-act:focus-visible { border-color: rgba(255, 236, 190, 0.95); outline: none; }
+@media (max-width: 30rem) {
+  .world-plaque { margin-left: 0.5rem; gap: 0.4rem; padding-left: 0.7rem; max-width: calc(100% - 1rem); }
+  .plaque-realm { letter-spacing: 0.18em; }
+  .plaque-map { margin-left: 0.2rem; padding: 0.35rem 0.6rem; }
+}
+@media (max-width: 48rem) {
+  .wm-chart { grid-template-columns: 1fr; grid-template-areas: 'top' 'spire' 'heart' 'abyss' 'end'; }
+  .wm-observatory { border-radius: 1rem; padding: 1rem; }
+}
+
+/* Doorways at the foot of each place: arches leading to its neighbours and across to the other realm. */
+/* Each doorway is an entrance: a tall arch showing the place beyond it, its name carved at the foot. */
+.world-doorways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin: 3rem auto 1.5rem; padding: 0 1rem;
+  width: 100%; max-width: 66rem; box-sizing: border-box; }
+@media (max-width: 52rem) { .world-doorways { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
+@media (max-width: 30rem) { .world-doorways { gap: 0.8rem; padding: 0 0.6rem; } .doorway { min-height: 12rem !important; padding: 8.4rem 0.1rem 0 !important; }
+  .doorway::before, .doorway::after { height: 9rem !important; }
+  .door-name { font-size: 1.02rem !important; } .door-purpose { font-size: 0.8rem !important; } }
+.doorways-kicker { grid-column: 1 / -1; margin: 0 0 0.2rem; text-align: center; font-size: 0.74rem; letter-spacing: 0.34em; text-transform: uppercase; color: #a89b7c; }
+/* No box: an open archway onto the place itself, its picture fading into the dark of the page,
+   the name standing beneath like an inscription. */
+.doorway { position: relative; isolation: isolate; display: grid; align-content: start; gap: 0.3rem; min-height: 17rem; padding: 11.6rem 0.4rem 0.2rem;
+  text-decoration: none; color: #eadbb0; text-align: center; background: none; border: 0; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+/* the place beyond the arch */
+.doorway::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 12.5rem; z-index: -2;
+  background: var(--door, none) center 40% / cover no-repeat; border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  filter: saturate(0.9) brightness(0.8); transition: filter 0.7s ease; }
+/* a hairline of gold traces the arch and fades out as it comes down */
+.doorway::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 12.5rem; z-index: -1; pointer-events: none;
+  border: 1px solid rgba(214, 178, 104, 0.7); border-bottom: 0; border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 85%); mask-image: linear-gradient(180deg, #000 35%, transparent 85%); }
+.door-arch { display: none; }
+.doorway:hover, .doorway:focus-visible { transform: translateY(-3px); outline: none; }
+.doorway:hover::before, .doorway:focus-visible::before { filter: saturate(1.05) brightness(1.05) drop-shadow(0 0 18px rgba(255, 210, 130, 0.35)); }
+.doorway:hover .door-name, .doorway:focus-visible .door-name { color: #fff0c8; }
+.doorway:focus-visible { outline: 3px solid #00f0ff; outline-offset: 3px; }
+.door-name { font-family: var(--serif, Georgia, serif); font-size: 1.22rem; color: #f6e3ad; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); }
+.door-purpose { font-size: 0.9rem; line-height: 1.4; color: #cdbf9b; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); }
+.door-portal::after { border-color: rgba(120, 230, 255, 0.7); }
+@media (prefers-reduced-motion: reduce) { .doorway, .doorway::before { transition: none; } }
+
+/* Crossing between the worlds: the Turning. No white flash. The night of the world you are going to
+   closes in softly, a thin gold clockwork ring (/portal-ring.svg) draws itself and turns; on the other
+   side the same ring widens and fades as the new world appears (WorldNav reads the hand-off). */
+.world-portal { position: fixed; inset: 0; z-index: 130; pointer-events: none; display: grid; place-items: center; overflow: hidden;
+  animation: portal-close 0.78s cubic-bezier(0.45, 0, 0.25, 1) forwards; }
+.world-portal.to-spire { background: radial-gradient(ellipse 70% 60% at 50% 48%, #141a44 0%, #0b0d26 45%, #04050d 100%); }
+.world-portal.to-abyss { background: radial-gradient(ellipse 70% 60% at 50% 52%, #3a1410 0%, #1d0a0b 45%, #060304 100%); }
+.world-portal.to-threshold { background: radial-gradient(ellipse 70% 60% at 50% 48%, #1d1638 0%, #0d0a1c 45%, #05060b 100%); }
+.world-portal .wp-ring { width: min(72vmin, 34rem); height: auto; opacity: 0; filter: drop-shadow(0 0 18px rgba(233, 198, 117, 0.35));
+  animation: ring-in 0.78s cubic-bezier(0.3, 0, 0.2, 1) forwards, ring-turn 14s linear infinite; }
+.world-portal.to-spire .wp-ring { filter: drop-shadow(0 0 18px rgba(127, 233, 255, 0.35)); }
+@keyframes portal-close { from { opacity: 0; } to { opacity: 0.9; } }
+/* Owner 2026-12-04: "a blackout in between". The veil never goes fully black (the old world stays
+   faintly visible under it) and the ring keeps turning and breathing while the next world loads. */
+.world-portal .wp-ring { animation-duration: 0.78s, 6s; }
+.world-portal::after { content: ''; position: absolute; width: min(80vmin, 38rem); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 220, 150, 0.14), transparent 65%); animation: wp-breathe 1.6s ease-in-out infinite alternate; }
+.world-portal.to-spire::after { background: radial-gradient(circle, rgba(127, 233, 255, 0.14), transparent 65%); }
+@keyframes wp-breathe { from { opacity: 0.4; scale: 0.92; } to { opacity: 1; scale: 1.04; } }
+@keyframes ring-in { from { opacity: 0; scale: 1.35; } 60% { opacity: 1; } to { opacity: 1; scale: 1; } }
+@keyframes ring-turn { from { rotate: 0deg; } to { rotate: 360deg; } }
+/* arriving: the veil starts closed and opens, the ring widens past the edges of the screen */
+.world-portal.arrive { animation: portal-open 1.3s cubic-bezier(0.33, 0, 0.15, 1) 0.15s both; }
+.world-portal.arrive .wp-ring { opacity: 1; animation: ring-out 1.35s cubic-bezier(0.33, 0, 0.15, 1) 0.05s both, ring-turn 14s linear infinite; }
+@keyframes portal-open { from { opacity: 0.9; } to { opacity: 0; } }
+.world-portal.arrive .wp-ring { animation-duration: 1.35s, 6s; }
+.world-portal.arrive { animation-duration: 1.1s; animation-delay: 0.05s; }
+@keyframes ring-out { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 1.9; } }
+
+/* Travel inside a realm (View Transitions): each kind of journey moves differently. */
+/* Owner 2026-12-04: "not smooth, not eased, forced". The old page leaves first and quicker; the new one
+   arrives a little later and settles slowly, so the two never fight. Distances are small. */
+/* Owner 2026-12-04 (2): "lag, rough". One even crossfade: both pages move together on the same gentle
+   curve, so there is never a dark dip between them. Only opacity and transform (no blur or brightness
+   filters: those re-paint the whole page each frame and stuttered). The plaque stays still. */
+::view-transition-group(root) { animation-duration: 0.9s; }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 0.9s; animation-delay: 0s; animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.37, 0, 0.18, 1);
+}
+.world-plaque { view-transition-name: world-plaque; }
+/* While the crossing veil is up, the plaque must stay under it, not float above. */
+html:has(.world-portal) .world-plaque { view-transition-name: none; }
+::view-transition-group(world-plaque) { animation-duration: 0.9s; animation-timing-function: cubic-bezier(0.37, 0, 0.18, 1); }
+/* Crossing to the other realm (or home): the veiled old page melts into the new one instead of a hard cut. */
+/* Owner (2026-12-04, lag): no cross-page view transition. The browser had to photograph both heavy pages and hold the old one while the new one loaded; the crossing veil and the arrival light already cover the change. */
+html[data-travel='to-archive']::view-transition-old(root) { animation-name: vt-sink; }
+html[data-travel='to-archive']::view-transition-new(root) { animation-name: vt-rise-in; }
+html[data-travel='to-drifters']::view-transition-old(root) { animation-name: vt-slide-out-left; }
+html[data-travel='to-drifters']::view-transition-new(root) { animation-name: vt-slide-in-right; }
+html[data-travel='to-focus']::view-transition-new(root) { animation-name: vt-candle-in; }
+html[data-travel='to-observatory']::view-transition-old(root) { animation-name: vt-zoom-out; }
+html[data-travel='to-observatory']::view-transition-new(root) { animation-name: vt-celestial-in; animation-duration: 1.1s; }
+html[data-travel='to-observatory']::view-transition-old(root) { animation-duration: 1.1s; }
+html[data-travel='to-final']::view-transition-old(root) { animation-name: vt-fade-dark; animation-duration: 1.1s; }
+html[data-travel='to-final']::view-transition-new(root) { animation-name: vt-from-dark; animation-duration: 1.1s; }
+html[data-travel='to-ledger']::view-transition-new(root), html[data-travel='to-contracts']::view-transition-new(root) { animation-name: vt-slide-in-right; }
+html[data-travel='to-ledger']::view-transition-old(root), html[data-travel='to-contracts']::view-transition-old(root) { animation-name: vt-slide-out-left; }
+html[data-travel='to-sanctum']::view-transition-new(root), html[data-travel='to-hall']::view-transition-new(root) { animation-name: vt-rise-in; }
+html[data-travel='back']::view-transition-new(root) { animation-name: vt-slide-in-left; }
+html[data-travel='back']::view-transition-old(root) { animation-name: vt-slide-out-right; }
+/* Small, slow drifts. The old page holds its opacity a little longer, the new one arrives a little
+   earlier, so they overlap and the screen never empties. */
+@keyframes vt-sink { 0% { opacity: 1; } 100% { opacity: 0; transform: translateY(1%) scale(0.995); } }
+@keyframes vt-rise-in { 0% { opacity: 0; transform: translateY(-0.8%) scale(1.005); } 100% { opacity: 1; } }
+@keyframes vt-slide-out-left { 0% { opacity: 1; } 100% { opacity: 0; transform: translateX(-1.6%); } }
+@keyframes vt-slide-in-right { 0% { opacity: 0; transform: translateX(1.6%); } 100% { opacity: 1; } }
+@keyframes vt-slide-out-right { 0% { opacity: 1; } 100% { opacity: 0; transform: translateX(1.6%); } }
+@keyframes vt-slide-in-left { 0% { opacity: 0; transform: translateX(-1.6%); } 100% { opacity: 1; } }
+@keyframes vt-candle-in { 0% { opacity: 0; transform: scale(0.995); } 100% { opacity: 1; } }
+@keyframes vt-zoom-out { 0% { opacity: 1; } 100% { opacity: 0; transform: scale(0.98); } }
+@keyframes vt-celestial-in { 0% { opacity: 0; transform: scale(1.025) rotate(-0.4deg); } 100% { opacity: 1; } }
+@keyframes vt-fade-dark { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes vt-from-dark { 0%, 25% { opacity: 0; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .world-map, .world-portal, .world-portal::after { animation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
+
+/* Stage 1 (directive section 5): light pulses along the painted pathways; each realm has its own hover light; depth from a slow drift. */
+.wm-paths { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; filter: drop-shadow(0 0 6px rgba(255, 236, 190, 0.9)); }
+.wm-pulse { fill: none; stroke: #fff3d1; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 70 930; stroke-dashoffset: 1000; animation: wm-pulse 5.5s ease-in-out infinite; }
+.wm-pulse-1, .wm-pulse-2 { stroke: #c9f2ff; } .wm-pulse-3, .wm-pulse-4 { stroke: #ffe2a0; } .wm-pulse-0, .wm-pulse-5 { stroke: #e2d4ff; }
+.wm-pulse-1 { animation-delay: -1.2s; } .wm-pulse-2 { animation-delay: -2.6s; } .wm-pulse-3 { animation-delay: -0.6s; } .wm-pulse-4 { animation-delay: -3.4s; } .wm-pulse-5 { animation-delay: -2s; }
+@keyframes wm-pulse { 0% { stroke-dashoffset: 1000; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.wm-board .wm-marker { transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; }
+.wm-board .wm-marker.wm-spire:hover, .wm-board .wm-marker.wm-spire:focus-visible { box-shadow: 0 0 0 1px rgba(120, 220, 255, 0.9), 0 0 22px rgba(0, 200, 255, 0.55); transform: translateY(-2px); }
+.wm-board .wm-marker.wm-abyss:hover, .wm-board .wm-marker.wm-abyss:focus-visible { box-shadow: 0 0 0 1px rgba(255, 210, 130, 0.95), 0 0 22px rgba(255, 170, 60, 0.55); transform: translateY(-2px); }
+.wm-board .wm-marker:is(.wm-heart, .wm-threshold, .wm-final):hover, .wm-board .wm-marker:is(.wm-heart, .wm-threshold, .wm-final):focus-visible { box-shadow: 0 0 0 1px rgba(210, 190, 255, 0.95), 0 0 24px rgba(160, 120, 255, 0.6); transform: translateY(-2px); }
+.wm-board .wm-marker.wm-here .wm-dot { animation: wm-here 2.4s ease-in-out infinite; }
+@keyframes wm-here { 50% { box-shadow: 0 0 0 6px rgba(255, 226, 168, 0.25), 0 0 18px rgba(255, 226, 168, 0.9); } }
+@media (prefers-reduced-motion: reduce) { .wm-pulse { animation: none; stroke-dashoffset: 0; stroke-dasharray: none; opacity: 0.35; } .wm-board .wm-marker.wm-here .wm-dot { animation: none; } .wm-board .wm-marker { transition: none; } }

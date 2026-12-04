@@ -1,0 +1,314 @@
+/* Shared ENTROPY UI. Realms set: --realm-accent, --realm-accent-soft, --realm-glow, --realm-surface, --realm-line. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.world-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; font-size: 0.9rem; }
+.world-controls .world-mode { margin: 0; flex: 1 1 18rem; opacity: 0.85; }
+.world-actions, .world-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.world-confirm p { margin: 0; flex-basis: 100%; }
+
+/* Observatory of Turning */
+.observatory {
+  position: relative;
+  padding: 1.25rem 1.5rem 1rem;
+  border: 1px solid var(--realm-line, rgba(197, 160, 89, 0.35));
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--realm-glow, rgba(0, 240, 255, 0.12)), transparent 70%),
+    var(--realm-surface, rgba(7, 9, 13, 0.72));
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+.observatory::before {
+  content: '';
+  position: absolute;
+  inset: -40% 30%;
+  border-radius: 50%;
+  border: 1px dashed var(--realm-line, rgba(197, 160, 89, 0.25));
+  opacity: 0.5;
+  animation: entropy-turn 120s linear infinite;
+  pointer-events: none;
+}
+.observatory-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; position: relative; }
+.observatory-head h2 { margin: 0; letter-spacing: 0.06em; }
+.observatory-offset { font-variant-numeric: tabular-nums; color: var(--realm-accent, #c5a059); font-size: 1.1rem; }
+.observatory-track { position: relative; margin: 1rem 0 0.25rem; }
+.observatory input[type='range'] { width: 100%; accent-color: var(--realm-accent, #c5a059); min-height: 2.75rem; }
+.observatory-scale { display: flex; justify-content: space-between; font-size: 0.8rem; opacity: 0.7; }
+/* "Now" sits one third of the way along: 7 of 21 days. */
+.observatory-scale .observatory-present { position: absolute; left: calc(100% / 3); transform: translateX(-50%); bottom: 0; }
+.observatory-past { filter: saturate(0.6); }
+.observatory-future { box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.45), 0 0 40px rgba(245, 158, 11, 0.12); }
+.observatory .return-now { position: relative; }
+#timeline-status { margin: 0.5rem 0; position: relative; }
+
+/* Engine Lens */
+.engine-lens {
+  padding: 1rem 1.5rem 1.25rem;
+  border: 1px solid var(--realm-line, rgba(197, 160, 89, 0.35));
+  border-radius: 1rem;
+  background: var(--realm-surface, rgba(7, 9, 13, 0.72));
+  backdrop-filter: blur(6px);
+}
+.lens-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; }
+.lens-head h2 { margin: 0; letter-spacing: 0.06em; }
+.lens-hint { margin: 0; opacity: 0.75; font-size: 0.9rem; }
+.lens-ribbon { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding: 1rem 0.25rem; }
+.lens-thread {
+  position: absolute; left: 0; right: 0; top: 50%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--realm-accent, #c5a059), transparent);
+  box-shadow: 0 0 12px var(--realm-accent, #c5a059);
+  opacity: 0.6;
+}
+.bead {
+  position: relative;
+  width: 1.5rem; height: 1.5rem; min-width: 1.5rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 0 10px currentColor;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
+}
+/* Larger touch target without a larger visual bead. */
+.bead::after { content: ''; position: absolute; inset: -0.6rem; }
+.bead:hover, .bead:focus-visible { transform: scale(1.25); }
+.bead:focus-visible { outline: 3px solid #00f0ff; outline-offset: 3px; }
+.bead-task { background: #00c8e0; color: #00f0ff; }
+.bead-ledger { background: #d4a73c; color: #f5c35b; }
+.bead-subscription { background: #a8325a; color: #ff5c8a; }
+.bead-focus { background: #8b5cf6; color: #a78bfa; }
+.bead-later { opacity: 0.3; filter: grayscale(0.8); }
+.bead-selected { transform: scale(1.35); border-color: #fff; }
+.bead-fresh { animation: entropy-bead-arrive 900ms ease-out 1; }
+.bead-projected {
+  display: inline-block; cursor: default;
+  background: transparent; color: #f59e0b;
+  border: 2px dashed #f59e0b; box-shadow: none; opacity: 0.85;
+}
+.lens-explanation {
+  margin-top: 0.5rem; padding: 1rem 1.25rem;
+  border-left: 3px solid var(--realm-accent, #c5a059);
+  background: rgba(255, 255, 255, 0.03); border-radius: 0.5rem;
+}
+.lens-explanation h3 { margin: 0 0 0.5rem; }
+.lens-explanation dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0 0 0.75rem; }
+.lens-explanation dt { opacity: 0.7; }
+.lens-explanation dd { margin: 0; }
+.lens-changes { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.lens-changes th, .lens-changes td { text-align: left; padding: 0.3rem 0.75rem 0.3rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.lens-changes thead th { opacity: 0.7; font-weight: normal; }
+
+/* ===== 3D armillary sphere (CSS 3D, no library) ===== */
+.observatory { padding-right: clamp(1.5rem, 14vw, 13rem); }
+.armillary {
+  position: absolute; right: clamp(0.5rem, 3vw, 2.5rem); top: 50%;
+  width: clamp(6.5rem, 11vw, 10.5rem); aspect-ratio: 1; transform: translateY(-50%);
+  perspective: 700px; pointer-events: none;
+}
+.armillary-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(62deg) rotateZ(var(--turn, 0deg)); transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.armillary-spin { position: absolute; inset: 0; transform-style: preserve-3d; animation: armillary-spin 60s linear infinite; }
+.armillary .ring {
+  position: absolute; inset: 0; border-radius: 50%; transform-style: preserve-3d;
+  border: 2px solid rgba(212, 167, 60, 0.75);
+  box-shadow: 0 0 10px rgba(212, 167, 60, 0.35), inset 0 0 10px rgba(212, 167, 60, 0.2);
+}
+.armillary .ring-equator { border-width: 3px; }
+.armillary .ring-meridian { transform: rotateX(90deg); border-color: rgba(0, 240, 255, 0.55); box-shadow: 0 0 12px rgba(0, 240, 255, 0.35); }
+.armillary .ring-meridian-2 { transform: rotateX(90deg) rotateY(60deg); }
+.armillary .ring-ecliptic { transform: rotateY(23.5deg) scale(0.92); border-style: dashed; border-color: rgba(245, 158, 11, 0.8); }
+.armillary .ring-tropic { transform: translateZ(1.6rem) scale(0.78); border-width: 1px; opacity: 0.7; }
+.armillary .ring-tropic-2 { transform: translateZ(-1.6rem) scale(0.78); border-width: 1px; opacity: 0.7; }
+.armillary-core {
+  position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; margin: -11% 0 0 -11%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffbe6, #f5c35b 40%, #b07d1e 70%, transparent 72%);
+  box-shadow: 0 0 24px 6px rgba(245, 195, 91, 0.55);
+  transform: rotateX(-62deg); /* face the viewer */
+}
+.armillary .orbit { position: absolute; inset: 12%; border-radius: 50%; transform-style: preserve-3d; animation: armillary-orbit 14s linear infinite; }
+.armillary .orbit-2 { inset: 26%; animation-duration: 9s; animation-direction: reverse; }
+.armillary .orbit-3 { inset: 4%; animation-duration: 22s; }
+.armillary .planet { position: absolute; left: 50%; top: -0.3rem; width: 0.6rem; height: 0.6rem; margin-left: -0.3rem; border-radius: 50%; background: #9ff4ff; box-shadow: 0 0 10px #00f0ff; }
+.armillary .orbit-2 .planet { background: #ffd58a; box-shadow: 0 0 10px #f59e0b; }
+.armillary .orbit-3 .planet { background: #e9d5ff; box-shadow: 0 0 10px #a855f7; }
+.armillary-past .ring { border-color: rgba(180, 180, 190, 0.5); box-shadow: none; }
+.armillary-future .ring { border-color: rgba(245, 158, 11, 0.85); box-shadow: 0 0 14px rgba(245, 158, 11, 0.45); }
+@keyframes armillary-spin { to { transform: rotateZ(360deg); } }
+@keyframes armillary-orbit { to { transform: rotateZ(360deg); } }
+@media (max-width: 40rem) {
+  .observatory { padding-right: 1.5rem; }
+  .armillary { position: relative; right: auto; top: auto; transform: none; margin: 0 auto 0.5rem; width: 6rem; }
+}
+
+/* ===== Visual pass 4: one celestial mechanism for both realms ===== */
+.observatory {
+  border: 0; border-radius: 0.25rem;
+  box-shadow: inset 0 1px 0 var(--realm-line, rgba(197, 160, 89, 0.5)), 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.observatory::before { border-style: solid; opacity: 0.25; }
+/* The dial face: past is cool, worn silver; the present is a bright brass mark; the future is amber. */
+.observatory-zones { position: relative; display: flex; height: 1.6rem; margin-bottom: 0.15rem; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; }
+.observatory-zones .zone { display: flex; align-items: center; padding: 0 0.6rem; border-radius: 0.2rem; }
+.observatory-zones .zone-past {
+  flex: 0 0 calc(100% / 3); color: #aeb8c4;
+  background: linear-gradient(90deg, transparent, rgba(174, 184, 196, 0.14));
+  box-shadow: inset 0 -2px 0 rgba(174, 184, 196, 0.5);
+}
+.observatory-zones .zone-future {
+  flex: 1; justify-content: flex-end; color: #f5c35b;
+  background: repeating-linear-gradient(90deg, rgba(245, 158, 11, 0.12) 0 0.6rem, transparent 0.6rem 1rem);
+  box-shadow: inset 0 -2px 0 rgba(245, 158, 11, 0.55);
+}
+.observatory-zones .zone-now {
+  position: absolute; left: calc(100% / 3); top: -0.35rem; bottom: -2.4rem; width: 2px; transform: translateX(-1px);
+  background: linear-gradient(180deg, #fff1c2, var(--realm-accent, #c5a059));
+  box-shadow: 0 0 12px var(--realm-accent, #c5a059);
+  pointer-events: none;
+}
+.observatory-zones .zone-now::before {
+  content: ''; position: absolute; left: 50%; top: -0.3rem; width: 0.75rem; height: 0.75rem; transform: translateX(-50%) rotate(45deg);
+  background: var(--realm-accent, #c5a059); box-shadow: 0 0 10px var(--realm-accent, #c5a059);
+}
+.observatory-scale .observatory-present { color: var(--realm-accent, #c5a059); opacity: 1; font-weight: 600; letter-spacing: 0.15em; }
+.observatory-scale { font-size: 0.85rem; }
+.observatory-offset { font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; font-size: 1.35rem; }
+.observatory-past #timeline-status { color: #c4ccd6; }
+.observatory-future #timeline-status { color: #f8d79a; }
+
+/* Engine Lens: the same brass thread; recorded beads are solid, projected beads are hollow rings. */
+.engine-lens { border: 0; border-radius: 0.25rem; box-shadow: inset 0 1px 0 var(--realm-line, rgba(197, 160, 89, 0.5)), 0 18px 40px rgba(0, 0, 0, 0.45); }
+.lens-thread { height: 3px; }
+.bead-selected { box-shadow: 0 0 0 3px rgba(7, 9, 13, 0.9), 0 0 0 5px var(--realm-accent, #c5a059), 0 0 18px currentColor; }
+.lens-explanation { border-left-width: 3px; background: rgba(0, 0, 0, 0.25); }
+
+/* ===== Character stage: 2.5D presentation for cut-out characters ===== */
+.character-stage {
+  --stage-aura: rgba(168, 85, 247, 0.35);
+  --stage-rim: rgba(255, 236, 200, 0.35);
+  --stage-depth: 0.5;
+  position: relative; display: grid; place-items: end center; isolation: isolate;
+  /* Pointer parallax from the one shared listener; zero when it is off. */
+  transform: translate3d(calc(var(--stage-px, 0) * var(--stage-depth) * -10px), calc(var(--stage-py, 0) * var(--stage-depth) * -6px), 0);
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* Soft light behind the figure: a blurred pool, never a border. */
+.stage-aura {
+  position: absolute; z-index: -2; left: 50%; top: 45%; width: 92%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, var(--stage-aura) 0%, transparent 68%);
+  filter: blur(18px); opacity: 0.85;
+  animation: stage-aura 9s ease-in-out infinite alternate;
+}
+/* Contact shadow on the ground under the figure. */
+.stage-shadow {
+  position: absolute; z-index: -1; left: 50%; bottom: -2%; width: 62%; height: 9%; transform: translateX(-50%);
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 72%);
+  filter: blur(4px);
+}
+.stage-figure { position: relative; width: 100%; transform-origin: 50% 100%; }
+.stage-pose > img {
+  display: block; width: 100%; height: auto; pointer-events: none; user-select: none;
+  /* Restrained rim light and a soft drop into the scene; no outline. */
+  filter: drop-shadow(0 0 1px var(--stage-rim)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+}
+.stage-breathe .stage-figure { animation: stage-breathe 6.5s ease-in-out infinite; }
+.stage-float .stage-figure { animation: stage-float 7s ease-in-out infinite; }
+.stage-float .stage-shadow { animation: stage-shadow 7s ease-in-out infinite; }
+@keyframes stage-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.006, 1.012); } }
+@keyframes stage-float { 0%, 100% { transform: translateY(0) rotate(-0.4deg); } 50% { transform: translateY(-6px) rotate(0.4deg); } }
+@keyframes stage-shadow { 0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); } 50% { opacity: 0.7; transform: translateX(-50%) scale(0.88); } }
+@keyframes stage-aura { from { opacity: 0.65; } to { opacity: 0.95; } }
+
+/* Shimmer: a soft band of light sweeps across the figure every few seconds, clipped to its silhouette. */
+.stage-shimmer {
+  position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  overflow: hidden; mix-blend-mode: soft-light;
+}
+/* The band moves by transform (cheap), not by background position (a repaint every frame). */
+.stage-shimmer::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 60%;
+  background: linear-gradient(105deg, transparent 10%, rgba(255, 244, 214, 0.28) 42%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 244, 214, 0.28) 58%, transparent 90%);
+  animation: stage-shimmer 11s ease-in-out infinite; will-change: transform;
+}
+.stage-float .stage-shimmer::before { animation-delay: 3s; }
+@keyframes stage-shimmer { 0%, 62% { transform: translateX(0); } 100% { transform: translateX(270%); } }
+
+/* Lights placed on the art: eyes, lanterns, mainsprings. Additive glow, kept small. */
+.stage-light {
+  position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(var(--light), 0.85) 0%, rgba(var(--light), 0.35) 35%, transparent 70%);
+  mix-blend-mode: screen; opacity: 0.6;
+}
+.light-pulse { animation: light-pulse 2.6s ease-in-out infinite; }
+.light-glint { animation: light-glint 7s ease-in-out infinite; }
+.light-flicker { animation: light-flicker 5.3s steps(1, end) infinite; }
+.light-breathe { animation: light-breathe 5s ease-in-out infinite; }
+@keyframes light-pulse { 0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.9); } 18% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.1); } 36% { opacity: 0.6; } }
+@keyframes light-glint { 0%, 86%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.8); } 90% { opacity: 1; transform: translate(-50%, -50%) scale(1.4); } }
+@keyframes light-flicker { 0% { opacity: 0.7; } 13% { opacity: 0.2; } 16% { opacity: 0.8; } 47% { opacity: 0.55; } 52% { opacity: 0; } 55% { opacity: 0.75; } 81% { opacity: 0.4; } 84% { opacity: 0.85; } }
+@keyframes light-breathe { 0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.95); } 50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.08); } }
+/* Blink: the eye glow holds steady, then goes out for a moment, like a lid closing. */
+.light-blink { animation: light-blink 4.8s linear infinite; }
+@keyframes light-blink {
+  0%, 92%, 100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1, 1); }
+  94.5% { opacity: 0; transform: translate(-50%, -50%) scale(1.1, 0.1); }
+  97% { opacity: 0.95; transform: translate(-50%, -50%) scale(1, 1); }
+}
+/* The lid: a soft band in the character's own colour that closes over the painted eye in step with
+   the glow going out. Normal blending, so it hides the painted light underneath. */
+.stage-lid {
+  position: absolute; transform: translate(-50%, -50%) scaleY(0); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(var(--lid), 0.97) 0%, rgba(var(--lid), 0.9) 45%, rgba(var(--lid), 0) 72%);
+  animation: stage-lid 4.8s linear infinite;
+}
+@keyframes stage-lid {
+  0%, 92%, 97%, 100% { transform: translate(-50%, -50%) scaleY(0); }
+  94.5% { transform: translate(-50%, -50%) scaleY(1); }
+}
+
+/* Pose layer: one-shot reactions a realm can play when a character's state changes.
+   The animation runs once when the class appears; `both` holds the end pose while it stays. */
+.stage-pose { position: relative; transform-origin: 50% 100%; }
+.stage-react-nod .stage-pose { animation: stage-react-nod 0.9s ease-out 1; }
+.stage-react-tilt .stage-pose { animation: stage-react-tilt 1.2s cubic-bezier(0.3, 1.4, 0.5, 1) 1 both; }
+.stage-react-shiver .stage-pose { animation: stage-react-shiver 1.4s ease-in-out 1 both; }
+.stage-react-lean .stage-pose { animation: stage-react-lean 1.6s cubic-bezier(0.25, 1, 0.4, 1) 1 both; }
+@keyframes stage-react-nod { 0%, 100% { transform: none; } 30% { transform: translateY(3px) rotate(4deg); } 55% { transform: translateY(-4px) rotate(-1deg); } 75% { transform: translateY(1px) rotate(1.5deg); } }
+@keyframes stage-react-tilt { from { transform: none; } to { transform: rotate(-3.5deg) translateY(-2px); } }
+@keyframes stage-react-shiver {
+  0% { transform: none; } 10% { transform: translateX(-2px); } 20% { transform: translateX(2px); } 30% { transform: translateX(-1.5px); }
+  40% { transform: translateX(1px); } 100% { transform: rotate(2deg) translateY(3px) scale(0.985); }
+}
+@keyframes stage-react-lean { from { transform: none; } to { transform: rotate(-1.6deg) scale(1.025); } }
+
+/* ===== Shared atmosphere canvas: behind everything, never interactive ===== */
+.ambient-field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+/* While the dust gathers around the visitor's hand it is lifted above the page (still never interactive). */
+/* No blend mode here: blending a full-screen layer every frame made the page lag with the camera on. */
+.ambient-field.ambient-gathering { z-index: 40; }
+
+@media (prefers-reduced-motion: reduce) {
+  .character-stage { transform: none; transition: none; }
+  .stage-figure, .stage-pose, .stage-aura, .stage-shadow, .stage-light, .stage-lid { animation: none !important; }
+  /* No sweep at all; the lights stay as a steady glow so the figure still reads as lit. */
+  .stage-shimmer { display: none; }
+}
+
+@keyframes entropy-turn { to { transform: rotate(360deg); } }
+@keyframes entropy-bead-arrive {
+  0% { transform: scale(0.2); box-shadow: 0 0 0 0 currentColor; }
+  60% { transform: scale(1.5); box-shadow: 0 0 24px 6px currentColor; }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .armillary-spin, .armillary .orbit { animation: none; }
+  .armillary-tilt { transition: none; }
+  .observatory::before, .bead-fresh { animation: none; }
+  .bead { transition: none; }
+}
+
+/* Engine Lens: link to the event a void reverses. */
+.link-button { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; text-align: left; min-height: 0; }
+.link-button:focus-visible { outline: 2px solid #00f0ff; outline-offset: 2px; }

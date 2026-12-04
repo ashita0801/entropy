@@ -1,0 +1,95 @@
+/* The Lightless Hour (Kiro IDE). Static effects only; nothing flashes. */
+.lightless-entry { margin: 0.25rem 0; }
+.lightless-notice { position: relative; z-index: 5; max-width: 40rem; }
+
+.lightless-layer { position: fixed; inset: 0; z-index: 60; cursor: none; touch-action: none; --cx: 50vw; --cy: 50vh; --r: 9rem; }
+.lightless-scene { position: absolute; inset: 0; }
+.lightless-dark {
+  position: absolute; inset: 0; pointer-events: none;
+  background: rgba(3, 3, 6, 0.975);
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--cx) var(--cy), transparent 0, transparent 35%, #000 100%);
+  mask-image: radial-gradient(circle var(--r) at var(--cx) var(--cy), transparent 0, transparent 35%, #000 100%);
+}
+.lightless-reveal {
+  position: absolute; transform: translate(-50%, -50%); max-width: 16rem; margin: 0; pointer-events: none;
+  font-style: italic; color: #f2e3c4; text-shadow: 0 0 12px rgba(255, 170, 60, 0.6);
+}
+.lightless-decoy {
+  position: absolute; transform: translate(-50%, -50%); cursor: none;
+  background: rgba(40, 30, 18, 0.9); color: #f5deb0; border: 1px solid rgba(245, 195, 91, 0.6);
+}
+.lightless-decoy.is-crumbles { transform: translate(-50%, -30%) rotate(-8deg); opacity: 0.45; border-style: dashed; }
+.lightless-decoy.is-snaps { transform: translate(-50%, -50%) rotate(180deg); opacity: 0.5; }
+.lightless-decoy.is-gutters { opacity: 0.35; filter: grayscale(1); }
+.lightless-sigil { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); margin: 0; letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.75rem; color: rgba(200, 180, 140, 0.55); pointer-events: none; }
+
+/* Owner 2026-12-04: "the candle looks bad". A real taper on a brass holder: a cream wax column with
+   a melted rim and drips, a dark wick, a layered flame (blue root, gold body, white heart) that flickers,
+   and a warm pool of light around it. Same two spans; the rest is drawn with pseudo-elements. */
+.lightless-candle { position: absolute; left: var(--cx); top: var(--cy); width: 2.6rem; height: 6.2rem; transform: translate(-50%, -26%); pointer-events: none;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.6)); }
+/* warm light around the flame */
+.lightless-candle::before { content: ''; position: absolute; left: 50%; top: 0.4rem; width: 9rem; height: 9rem; translate: -50% -42%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 190, 90, 0.32), rgba(255, 150, 50, 0.12) 40%, transparent 70%);
+  animation: lightless-glow 3.4s ease-in-out infinite; }
+/* the brass holder: a saucer with a lip */
+.lightless-candle::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 3.4rem; height: 0.9rem; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, #f3d593, #b98a3c 45%, #6a4a1c 80%, #3a2810);
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 220, 150, 0.25); }
+.lightless-candle .wax { position: absolute; left: 50%; top: 2rem; bottom: 0.45rem; width: 1.25rem; transform: translateX(-50%); border-radius: 0.35rem 0.35rem 0.15rem 0.15rem;
+  background:
+    linear-gradient(90deg, rgba(120, 90, 50, 0.45), transparent 22%, rgba(255, 255, 240, 0.55) 38%, transparent 55%, rgba(110, 80, 45, 0.5)),
+    linear-gradient(180deg, #fff6df 0%, #f1e2bf 30%, #d9c39a 100%);
+  box-shadow: inset 0 0.5rem 0.6rem -0.3rem rgba(255, 210, 130, 0.75); }
+/* the melted rim and a long drip down one side */
+.lightless-candle .wax::before { content: ''; position: absolute; left: -0.08rem; right: -0.08rem; top: -0.12rem; height: 0.42rem; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 60%, #fff4d6, #e9d2a4 60%, #cdb382); }
+.lightless-candle .wax::after { content: ''; position: absolute; left: 0.12rem; top: 0.1rem; width: 0.3rem; height: 1.4rem; border-radius: 0 0 0.2rem 0.2rem;
+  background: linear-gradient(180deg, #fff1d2, #e8d3a8); box-shadow: 0.7rem 0.25rem 0 -0.05rem #efdcb4; }
+.lightless-candle .flame {
+  position: absolute; left: 50%; top: 0; width: 0.95rem; height: 2.1rem; transform: translateX(-50%); transform-origin: 50% 100%;
+  border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
+  background:
+    radial-gradient(ellipse 35% 22% at 50% 86%, rgba(90, 140, 255, 0.85), transparent 100%),
+    radial-gradient(ellipse 30% 40% at 50% 66%, #fffef4, rgba(255, 250, 225, 0.9) 45%, transparent 75%),
+    radial-gradient(ellipse 50% 60% at 50% 62%, #ffe08a, #ffb347 55%, rgba(255, 120, 40, 0.75) 80%, transparent 100%);
+  box-shadow: 0 0 18px 6px rgba(255, 170, 60, 0.5), 0 0 40px 14px rgba(255, 140, 40, 0.22);
+  animation: lightless-sway 3.2s ease-in-out infinite, lightless-flicker 1.3s ease-in-out infinite alternate;
+}
+/* the wick under the flame */
+.lightless-candle .flame::after { content: ''; position: absolute; left: 50%; bottom: -0.15rem; width: 0.12rem; height: 0.45rem; translate: -50% 0; border-radius: 0.1rem;
+  background: linear-gradient(#2a1a0c, #120a05); }
+.lightless-candle.is-holding .flame { animation: none; transform: translateX(-50%) scale(0.55); opacity: 0.6; transition: transform 2s linear, opacity 2s linear; }
+.lightless-candle.is-holding::before { animation: none; opacity: 0.45; transition: opacity 2s linear; }
+/* Hint 1: the flame leans towards itself, a little heavier. */
+.lightless-layer.stage-1 .flame, .lightless-layer.stage-2 .flame, .lightless-layer.stage-3 .flame { animation-duration: 1.8s, 1.3s; box-shadow: 0 0 24px 9px rgba(255, 200, 90, 0.65), 0 0 50px 18px rgba(255, 160, 60, 0.28); }
+.lightless-layer.stage-2 .lightless-sigil, .lightless-layer.stage-3 .lightless-sigil { color: #f5c35b; }
+
+.lightless-whisper { position: absolute; left: 50%; top: 1.5rem; transform: translateX(-50%); margin: 0; max-width: min(40rem, 90vw); text-align: center; color: #f2e3c4; pointer-events: none; }
+.lightless-caption { color: #ffd98a; }
+.lightless-plain-exit { position: absolute; right: 1.25rem; bottom: 1.25rem; cursor: pointer; }
+.lightless-keyboard-exit { position: absolute; left: 1rem; top: 1rem; z-index: 2; cursor: pointer; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+.lightless-keyboard-exit:focus-visible { clip-path: none; width: auto; height: auto; overflow: visible; outline: 3px solid #00f0ff; }
+
+.lightless-mic { position: absolute; left: 1.25rem; bottom: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; max-width: min(28rem, 70vw); color: #f2e3c4; font-size: 0.9rem; }
+.lightless-mic button, .lightless-mic select { cursor: pointer; }
+.lightless-sensitivity { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: #e8d6b0; }
+.lightless-sensitivity select { min-height: 2rem; padding: 0.2rem 0.5rem; border-radius: 0.4rem; background: rgba(20, 14, 8, 0.9); color: #f2e3c4; border: 1px solid rgba(245, 195, 91, 0.5); }
+/* level meter: the gold line in the middle is the point a blow must pass */
+.lightless-meter { position: relative; width: 9rem; height: 0.5rem; border-radius: 1rem; overflow: hidden; background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(245, 195, 91, 0.35); }
+.lightless-meter::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #f5c35b; }
+.lightless-meter-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #7ad0ff, #ffd27a); transition: width 60ms linear; }
+.lightless-mic-problem { color: #ffd0b0; }
+
+@keyframes lightless-sway { 0%, 100% { transform: translateX(-50%) rotate(-3deg) scaleY(1); } 50% { transform: translateX(-50%) rotate(4deg) scaleY(1.06); } }
+@keyframes lightless-flicker { from { opacity: 1; } to { opacity: 0.9; } }
+@keyframes lightless-glow { 0%, 100% { opacity: 0.85; scale: 1; } 50% { opacity: 1; scale: 1.06; } }
+@media (prefers-reduced-motion: reduce) {
+  .lightless-candle .flame, .lightless-candle::before { animation: none; }
+  .lightless-candle.is-holding .flame { transition: none; }
+}
+@media (prefers-contrast: more) {
+  .lightless-dark { background: rgba(0, 0, 0, 0.9); }
+  .lightless-reveal, .lightless-whisper { color: #fff; text-shadow: none; }
+}
+@media (hover: none) { .lightless-layer { --r: 11rem; } }

@@ -1,0 +1,180 @@
+/* The Lightless Hour's haunts (LightlessHaunts.tsx): things that wake in your candle light. Kiro Crew's file. */
+/* Owner: the dark is a whole page to search, taller than the screen. Things stay at their own spots on it;
+   the darkness, your candle and the controls stay on the screen while the dark scrolls beneath them. */
+/* Owner (2026-12-04): a dark you travel through. The dark is three screens tall and scrolls with the wheel;
+   the page behind is locked (its scrollbar disappears) and the dark's own gold scrollbar moves instead.
+   The realm itself lies hidden in the dark (its own art, very dim), so as you scroll, walls, clocks and
+   shelves slide past under your candle: you feel the descent, not just the hidden things moving. */
+.lightless-layer { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y;
+  scrollbar-width: thin; scrollbar-color: rgba(214, 178, 104, 0.6) rgba(0, 0, 0, 0.4); }
+.lightless-layer::-webkit-scrollbar { width: 8px; }
+.lightless-layer::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.4); }
+.lightless-layer::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #d9b46a, #8a6a2c); border-radius: 8px; }
+.lightless-layer > .lightless-scene { bottom: auto; height: 320vh; }
+html:has(.lightless-layer), body:has(.lightless-layer) { overflow: hidden !important; }
+/* the hidden realm: three of its own scenes stacked down the dark, dim, seen only in your light */
+.lightless-layer > .lightless-scene::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  filter: brightness(0.75) saturate(0.85);
+  -webkit-mask-image: linear-gradient(180deg, #000, #000 30%, rgba(0,0,0,.85) 34%, #000 38%, #000 63%, rgba(0,0,0,.85) 67%, #000 71%);
+  mask-image: linear-gradient(180deg, #000, #000 30%, rgba(0,0,0,.85) 34%, #000 38%, #000 63%, rgba(0,0,0,.85) 67%, #000 71%); }
+.lightless-layer[data-realm='clockspire'] > .lightless-scene::before { background:
+  url('./assets/lightless/room-spire.webp') center top / 100% 33.4% no-repeat,
+  url('./assets/lightless/room-dial.webp') center 50% / 100% 33.4% no-repeat,
+  url('./assets/lightless/room-library.webp') center bottom / 100% 33.4% no-repeat, #050407; }
+.lightless-layer[data-realm='gilded'] > .lightless-scene::before { background:
+  url('./assets/lightless/room-vaultgate.webp') center top / 100% 33.4% no-repeat,
+  url('./assets/lightless/room-treasury.webp') center 50% / 100% 33.4% no-repeat,
+  url('./assets/lightless/room-vault.webp') center bottom / 100% 33.4% no-repeat, #070404; }
+/* Lag: the hidden realm used a full-height mask and filter (repainted on scroll). Now it is plain images
+   dimmed by a gradient laid over them in the same layer: no mask, no filter. */
+.lightless-layer > .lightless-scene::before { filter: none; -webkit-mask-image: none; mask-image: none; }
+.lightless-layer[data-realm='clockspire'] > .lightless-scene::before,
+.lightless-layer[data-realm='gilded'] > .lightless-scene::before { background-blend-mode: normal; }
+
+/* Owner: runes and half-words drifting through the dark in every direction (LightlessGlyphs). */
+/* It lies under the darkness (no z-index), so it is read only where the candle falls. Plain ink, no glow. */
+.lightless-glyphs { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lightless-glyphs p { position: absolute; margin: 0; font-family: inherit; font-style: normal; line-height: 1.5;
+  color: #ece6d8; text-shadow: none;
+  will-change: transform; animation-name: glyph-drift; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+.lightless-glyphs p.is-line { white-space: nowrap; }
+.lightless-glyphs p.is-paragraph { width: min(26rem, 70vw); }
+.lightless-glyphs.realm-gilded p { color: #efe4cc; }
+@keyframes glyph-drift { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)); } }
+@media (prefers-reduced-motion: reduce) { .lightless-glyphs { display: none; } }
+
+/* a faint hint at the start that the dark goes on below */
+.lightless-layer > .lightless-scene::after { content: '\2193  the dark goes deeper  \2193'; position: absolute; left: 50%; top: 92vh; translate: -50% 0;
+  font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(230, 210, 170, 0.45); pointer-events: none; white-space: nowrap; }
+.lightless-layer > .lightless-dark, .lightless-layer > .lightless-candle, .lightless-layer > .lightless-whisper,
+.lightless-layer > .lightless-plain-exit, .lightless-layer > .lightless-keyboard-exit { position: fixed; }
+.lightless-layer > .lightless-whisper, .lightless-layer > .lightless-plain-exit { z-index: 3; }
+
+/* Owner: "a lot of lag, no smoothness". The darkness used to be a full-screen mask redrawn on every
+   pointer move. Now it is one large pre-drawn pool of light that only slides (transform, on the
+   compositor), and the candle slides with it; LightlessHour eases both towards the pointer. */
+.lightless-layer > .lightless-dark {
+  inset: auto; left: 0; top: 0; width: 400vmax; height: 400vmax; margin: -200vmax 0 0 -200vmax;
+  -webkit-mask-image: none; mask-image: none; will-change: transform; transform: translate3d(50vw, 50vh, 0);
+  background: radial-gradient(circle var(--r) at 50% 50%, transparent 0, transparent 35%, rgba(3, 3, 6, 0.993) 100%);
+}
+.lightless-layer > .lightless-candle { left: 0; top: 0; will-change: transform; }
+@media (prefers-contrast: more) {
+  .lightless-layer > .lightless-dark { background: radial-gradient(circle var(--r) at 50% 50%, transparent 0, transparent 35%, rgba(0, 0, 0, 0.9) 100%); }
+}
+
+/* The microphone hides in the dark too: a brass ear trumpet, and once it listens, a dial beside it. */
+.lightless-scene .lightless-mic.is-hidden-mic { position: absolute; left: 5%; top: 50%; right: auto; bottom: auto; max-width: none;
+  display: flex; align-items: center; gap: 0.6rem; filter: brightness(0.6); }
+/* Owner: the trumpet stays hidden in the dark on the first screen (lower left; only your flame shows it).
+   At 4 minutes it glints into sight above the dark; the plain way out follows a minute later. */
+/* Owner: the brass was too obvious. Until it is revealed it is tarnished, dark and dusty, the colour of the
+   realm's own stone and metal, so even under your flame it reads as part of the wall. */
+.lightless-scene .lightless-mic.is-hidden-mic { top: 64vh; left: 4%; opacity: 0.8;
+  filter: brightness(0.42) saturate(0.25) sepia(0.35) contrast(0.9); }
+.lightless-layer[data-realm='clockspire'] .lightless-scene .lightless-mic.is-hidden-mic { filter: brightness(0.4) saturate(0.2) sepia(0.2) hue-rotate(185deg) contrast(0.9); }
+.lightless-scene .lightless-mic.is-hidden-mic .mic-trumpet svg { rotate: -32deg; scale: 0.9; }
+.lightless-layer.trumpet-shown .lightless-scene .lightless-mic.is-hidden-mic { z-index: 2; opacity: 0.6; filter: brightness(0.8) drop-shadow(0 0 8px rgba(255, 200, 110, 0.45));
+  animation: trumpet-glint 5.5s ease-in-out infinite; }
+.lightless-layer.trumpet-shown .lightless-scene .lightless-mic.is-hidden-mic:hover,
+.lightless-layer.trumpet-shown .lightless-scene .lightless-mic.is-hidden-mic:focus-within,
+.lightless-layer.trumpet-shown .lightless-scene .lightless-mic.is-listening { opacity: 1; filter: brightness(1) drop-shadow(0 0 10px rgba(255, 210, 130, 0.6)); animation: none; }
+@keyframes trumpet-glint { 0%, 70%, 100% { opacity: 0.45; } 80% { opacity: 0.85; } }
+@media (prefers-reduced-motion: reduce) { .lightless-scene .lightless-mic.is-hidden-mic { animation: none; } }
+.lightless-mic .mic-trumpet, .lightless-mic .mic-dial { padding: 0; margin: 0; border: 0; background: none; cursor: none; min-height: 0; box-shadow: none; }
+.lightless-mic .mic-trumpet svg { display: block; width: 4.2rem; rotate: -14deg; transition: rotate 0.3s ease; }
+.lightless-mic .mic-trumpet:hover svg, .lightless-mic.is-listening .mic-trumpet svg { rotate: -4deg; }
+.lightless-mic.is-listening .mic-trumpet svg { filter: drop-shadow(0 0 8px rgba(255, 200, 110, 0.7)); }
+.lightless-mic .mic-dial svg { display: block; width: 2.4rem; }
+.dial-rim { fill: #3a2810; stroke: #c5a059; stroke-width: 2.5; }
+.dial-face { fill: #1a120a; }
+.dial-needle { stroke: #ffd27a; stroke-width: 2.4; stroke-linecap: round; transition: rotate 0.35s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.lightless-mic .lightless-meter { width: 4rem; }
+.lightless-mic .lightless-mic-problem { position: absolute; left: 0; top: 100%; width: 16rem; margin-top: 0.4rem; font-size: 0.85rem; }
+.lightless-layer .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The haunts sit over the decoys: the box itself must never catch a click (owner: the buttons stopped working). */
+.lightless-haunts { position: absolute; inset: 0; pointer-events: none; }
+.lightless-haunt { pointer-events: auto; }
+.lightless-haunt { position: absolute; transform: translate(-50%, -50%); cursor: none; user-select: none; -webkit-user-select: none;
+  filter: brightness(0.55) saturate(0.7); transition: filter 0.6s ease, translate 0.5s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.lightless-haunt img { display: block; width: 100%; height: auto; pointer-events: none; }
+.lightless-haunt.is-awake { filter: brightness(1) saturate(1) drop-shadow(0 0 14px rgba(170, 120, 255, 0.45)); }
+.lightless-haunt.is-poked { animation: haunt-shudder 0.45s ease-in-out 3; }
+@keyframes haunt-shudder { 25% { rotate: -6deg; } 75% { rotate: 6deg; } }
+
+/* The clock: in your light its hands lose their way. */
+.haunt-clock { width: 7rem; }
+.haunt-clock svg { display: block; width: 100%; overflow: visible; }
+.hc-rim { fill: #2a1d10; stroke: #c5a059; stroke-width: 3; }
+.hc-face { fill: #e9dcc0; opacity: 0.9; }
+.hc-mark { stroke: #2a1d10; stroke-width: 2; stroke-linecap: round; }
+.hc-hour, .hc-minute, .hc-second { stroke-linecap: round; transform-origin: 0 0; }
+.hc-hour { stroke: #1a120a; stroke-width: 4.5; rotate: 120deg; }
+.hc-minute { stroke: #1a120a; stroke-width: 3; rotate: 300deg; }
+.hc-second { stroke: #9b1c1c; stroke-width: 1.5; rotate: 200deg; }
+.hc-pin { fill: #c5a059; }
+.haunt-clock.is-awake svg { animation: hc-shake 0.9s steps(2) infinite; }
+.haunt-clock.is-awake .hc-second { animation: hc-wrong 2.6s steps(1) infinite; }
+.haunt-clock.is-awake .hc-minute { animation: hc-back 3.2s linear infinite; }
+.haunt-clock.is-awake .hc-hour { animation: hc-jitter 1.3s ease-in-out infinite; }
+.haunt-clock.is-poked .hc-minute, .haunt-clock.is-poked .hc-hour { animation-duration: 0.4s; }
+@keyframes hc-wrong { 0% { rotate: 200deg; } 12% { rotate: 206deg; } 24% { rotate: 212deg; } 36% { rotate: 206deg; } 48% { rotate: 80deg; }
+  60% { rotate: 86deg; } 72% { rotate: 92deg; } 84% { rotate: 330deg; } 92% { rotate: 324deg; } }
+@keyframes hc-back { from { rotate: 300deg; } to { rotate: -60deg; } }
+@keyframes hc-jitter { 0%, 100% { rotate: 120deg; } 40% { rotate: 150deg; } 55% { rotate: 95deg; } }
+@keyframes hc-shake { 50% { translate: 1px -1px; } }
+
+/* The hourglass: it keeps turning itself over, so the hour never starts. */
+.haunt-hourglass { width: 5.5rem; }
+.haunt-hourglass.is-awake img { animation: hg-turn 3.4s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+.haunt-hourglass.is-poked img { animation: hg-turn 0.9s cubic-bezier(0.6, 0, 0.3, 1) 2; }
+@keyframes hg-turn { 0%, 20% { rotate: 0deg; } 45%, 65% { rotate: 180deg; } 90%, 100% { rotate: 360deg; } }
+
+/* The spare candle: dim until your light finds it, then one second of borrowed light. */
+.haunt-candle { width: 5rem; }
+.haunt-candle.is-flaring { filter: brightness(1.45) saturate(1.2) drop-shadow(0 0 30px rgba(170, 120, 255, 0.9)); transition-duration: 0.12s; }
+.haunt-moth { position: absolute; left: 50%; top: 27%; width: 2.6rem !important; translate: -50% -50%; rotate: -12deg;
+  animation: moth-rest 4.5s ease-in-out infinite; transform-origin: 50% 60%; }
+@keyframes moth-rest { 0%, 70%, 100% { scale: 1 1; } 78% { scale: 0.55 1; } 86% { scale: 1 1; } 92% { scale: 0.7 1; } }
+
+/* The key "to the light": it edges away from your flame; caught, it turns in no lock and smokes away. */
+.haunt-key { width: 3rem; }
+.haunt-key.is-awake img { animation: key-bob 1.8s ease-in-out infinite; }
+.haunt-key.is-turning { animation: none; }
+.haunt-key.is-turning img { animation: key-turn 1.5s ease-in forwards; }
+@keyframes key-bob { 50% { translate: 0 -6px; rotate: 4deg; } }
+@keyframes key-turn { 30% { rotate: 90deg; filter: none; } 45% { rotate: 80deg; } 60% { rotate: 92deg; opacity: 1; filter: blur(0); }
+  100% { rotate: 90deg; opacity: 0; filter: blur(10px) brightness(2) hue-rotate(40deg); scale: 1.4; } }
+
+/* Above the darkness: the flare, and the moth that flies into it. */
+.lightless-flare { position: absolute; z-index: 2; width: 0; height: 0; pointer-events: none; }
+.flare-glow { position: absolute; left: 0; top: -4.2rem; width: 34rem; height: 34rem; translate: -50% -50%; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgba(255, 248, 230, 0.75) 0, rgba(190, 150, 255, 0.45) 18%, rgba(120, 80, 220, 0.18) 45%, transparent 70%);
+  mix-blend-mode: screen; }
+.lightless-flare.is-on .flare-glow { animation: flare 1.1s ease-out forwards; }
+@keyframes flare { 0% { opacity: 0; scale: 0.4; } 12% { opacity: 1; scale: 1; } 30% { opacity: 0.7; } 42% { opacity: 1; } 70% { opacity: 0.5; } 100% { opacity: 0; scale: 1.1; } }
+/* The flare lifts the dark for a breath, so the room shows for one second. */
+.lightless-layer:has(.lightless-flare.is-on) .lightless-dark { opacity: 0.45; transition: opacity 0.1s ease; }
+.lightless-dark { transition: opacity 0.7s ease; }
+
+.flare-moth { position: absolute; left: 0; top: -2.4rem; width: 2.6rem; translate: -50% -50%; animation: moth-burn 1.6s ease-in forwards; }
+.flare-moth img { display: block; width: 100%; }
+@keyframes moth-burn {
+  0% { translate: -50% -50%; rotate: -12deg; filter: none; }
+  25% { translate: -40% -110%; rotate: 8deg; scale: 1.15; filter: brightness(1.3); }
+  45% { translate: -50% -150%; filter: sepia(1) saturate(4) brightness(1.8) drop-shadow(0 0 10px #ff9a3a); }
+  75% { scale: 0.5; filter: sepia(1) brightness(0.3) drop-shadow(0 0 6px #ff6a1a); }
+  100% { translate: -50% -120%; scale: 0.2; opacity: 0; filter: brightness(0); }
+}
+.flare-moth .ash { position: absolute; left: 50%; top: 40%; width: 4px; height: 4px; border-radius: 50%; background: #ffb060; opacity: 0;
+  box-shadow: 0 0 6px #ff8a3a; animation: ash 1.6s ease-out 0.6s forwards; }
+.flare-moth .a2 { animation-delay: 0.75s; left: 30%; }
+.flare-moth .a3 { animation-delay: 0.9s; left: 70%; background: #8a7a6a; box-shadow: none; }
+@keyframes ash { 0% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: var(--dx, 6px) 46px; } }
+.flare-moth .a1 { --dx: -10px; } .flare-moth .a3 { --dx: 12px; }
+
+@media (max-width: 40rem) { .haunt-clock { width: 4.5rem; } .haunt-hourglass { width: 3.6rem; } .haunt-candle { width: 3.4rem; } .haunt-key { width: 2.2rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .lightless-haunt, .lightless-haunt *, .lightless-flare * { animation: none !important; transition: none !important; }
+}

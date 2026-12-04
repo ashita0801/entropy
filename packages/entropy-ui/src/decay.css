@@ -1,0 +1,98 @@
+/* The Decay, v4 (Kiro Crew, with Kiro IDE's permission 2026-12-04 10:00; owner directive §11/§16).
+   The page never changes; only its atmosphere does. Same levels and rules in both realms, all from decayOf:
+   0 clean · 1 caption only · 2 darker edges + dust · 3 adds cobwebs and drifting grit · 4 adds cracks.
+   Owner rules: no dot grid, no page-wide grey wash, nothing flashing, static under reduced motion,
+   click-through overlays, readable text. Every layer fades (1.6 s), so the realm recovers gradually. */
+
+/* ---------- The Condition of the Realm: a brass gauge and a line of text, not a dashboard card ---------- */
+.realm-condition { box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.4rem 1.1rem;
+  margin: 0.8rem auto; padding: 0.7rem 1.1rem; width: min(52rem, calc(100% - 2rem)); border-radius: 999px 1.2rem 1.2rem 999px;
+  border: 1px solid var(--rc-line, rgba(197, 160, 89, 0.34)); color: #e7dcc0;
+  background:
+    radial-gradient(ellipse 30% 120% at 0% 50%, var(--rc-glow, rgba(110, 150, 255, 0.14)), transparent 70%),
+    linear-gradient(180deg, rgba(14, 12, 22, 0.78), rgba(8, 7, 12, 0.66));
+  box-shadow: inset 0 1px 0 rgba(255, 230, 170, 0.08), 0 12px 32px rgba(0, 0, 0, 0.38); }
+.realm-condition.realm-gilded-abyss { --rc-line: rgba(212, 167, 60, 0.4); --rc-glow: rgba(255, 170, 70, 0.16);
+  background: radial-gradient(ellipse 30% 120% at 0% 50%, var(--rc-glow), transparent 70%), linear-gradient(180deg, rgba(32, 10, 14, 0.8), rgba(12, 6, 8, 0.68)); }
+.realm-condition p { margin: 0; }
+.rc-text { display: grid; gap: 0.18rem; min-width: 0; text-align: left; }
+.rc-kicker { font-size: 0.64rem; letter-spacing: 0.36em; text-transform: uppercase; color: #b9a678; }
+.rc-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; }
+.rc-level { font-family: var(--serif, Georgia, serif); font-size: 1.15rem; letter-spacing: 0.08em; color: #f1d898; font-weight: 600; }
+.rc-name { font-family: var(--serif, Georgia, serif); font-style: italic; color: #cbbd98; }
+.rc-projected { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.66rem; }
+.rc-mood { font-family: var(--serif, Georgia, serif); font-style: italic; font-size: 1rem; color: #efe3c4; transition: color 1s ease; }
+.rc-causes { font-size: 0.84rem; color: #c3b797; }
+.realm-condition.level-0 .rc-mood { color: #cfc6ad; }
+.realm-condition.level-3 .rc-mood, .realm-condition.level-4 .rc-mood { color: #f0cf96; }
+.decay-toggle { min-height: 2rem; padding: 0.25rem 0.85rem; font-size: 0.78rem; border-radius: 999px; white-space: nowrap; }
+/* the old one-line caption class still marks this element for tests; keep its old flex rules off */
+.decay-caption.realm-condition { flex-wrap: initial; }
+
+/* the gauge: five notches 0-IV, a worn arc filling up to the level, the needle at the level */
+.rc-gauge { width: 5.6rem; height: auto; overflow: visible; }
+.rc-arc { fill: none; stroke: rgba(197, 160, 89, 0.35); stroke-width: 6; stroke-linecap: round; }
+.rc-arc-worn { fill: none; stroke: var(--rc-wear, #8a6a9e); stroke-width: 6; stroke-linecap: round; transition: stroke-dasharray 1.4s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.realm-clockspire .rc-arc-worn { --rc-wear: #6d7fd0; }
+.realm-gilded-abyss .rc-arc-worn { --rc-wear: #b0722e; }
+.rc-notch { stroke: rgba(240, 216, 150, 0.55); stroke-width: 2; }
+.rc-notch.is-here { stroke: #ffe3a0; stroke-width: 3; }
+.rc-numeral { fill: #b9a678; font: 600 9px/1 var(--serif, Georgia, serif); text-anchor: middle; dominant-baseline: middle; }
+.rc-needle { transition: rotate 1.4s cubic-bezier(0.3, 1.3, 0.4, 1); }
+.rc-needle path { fill: #f3d593; stroke: #5a3f16; stroke-width: 0.8; }
+.rc-hub { fill: #c5a059; stroke: #3a2810; stroke-width: 1.2; }
+@media (max-width: 40rem) {
+  .realm-condition { grid-template-columns: auto minmax(0, 1fr); border-radius: 1.2rem; }
+  .realm-condition .decay-toggle { grid-column: 1 / -1; justify-self: center; }
+  .rc-gauge { width: 4.4rem; }
+}
+
+/* ---------- Behind the content: shadow gathering at the edges, drifting dust ---------- */
+.decay-atmos { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; --shade: 0; --edge: 0; --dust: 0; }
+.decay-atmos > * { position: absolute; inset: 0; transition: opacity 1.6s ease, background 1.6s ease; }
+/* the light weakens from the edges in: the middle of the page, where you read, stays clear */
+.decay-shade { opacity: var(--shade); mix-blend-mode: multiply; }
+.decay-atmos.realm-clockspire .decay-shade { background: radial-gradient(ellipse 85% 80% at 50% 42%, transparent 40%, rgb(70, 78, 120) 78%, rgb(40, 44, 78) 100%); }
+/* Gilded Abyss: the gold tarnishes at the edges (a brown-green patina), the candlelight sinks */
+.decay-atmos.realm-gilded-abyss .decay-shade { background: radial-gradient(ellipse 85% 80% at 50% 45%, transparent 40%, rgb(120, 104, 70) 76%, rgb(70, 66, 44) 100%); }
+.decay-vignette { background: radial-gradient(ellipse 80% 74% at 50% 45%, transparent 52%, rgba(6, 5, 4, 0.9) 100%); opacity: var(--edge); }
+/* dust only at the margins, never over the text in the middle */
+.decay-dust { width: 100%; height: 100%; object-fit: cover; opacity: var(--dust); animation: decay-dust 26s ease-in-out infinite alternate;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, transparent 35%, #000 85%); mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, transparent 35%, #000 85%); }
+@keyframes decay-dust { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0.6%, -1.2%, 0); } }
+
+.decay-atmos.level-2 { --shade: 0.4; --edge: 0.45; --dust: 0.5; }
+.decay-atmos.level-3 { --shade: 0.58; --edge: 0.62; --dust: 0.72; }
+.decay-atmos.level-4 { --shade: 0.72; --edge: 0.78; --dust: 0.88; }
+
+/* ---------- At the screen's corners: cobwebs (level 3) and cracks (level 4), and falling grit ---------- */
+.decay-layer { position: fixed; inset: 0; pointer-events: none; z-index: 30; animation: decay-in 1.6s ease both; }
+.decay-layer > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: 0; transition: opacity 1.6s ease; }
+.decay-layer.level-3 .decay-webs, .decay-layer.level-4 .decay-webs { opacity: 0.85; }
+.decay-layer.level-4 .decay-cracks { opacity: 0.9; }
+.decay-layer.realm-clockspire .decay-cracks { filter: brightness(0.85); }
+.decay-layer.realm-gilded-abyss .decay-cracks { filter: sepia(0.35) brightness(0.9); }
+@keyframes decay-in { from { opacity: 0; } }
+@media (max-aspect-ratio: 1/1) {
+  .decay-layer > .decay-webs { height: auto; bottom: auto; object-fit: contain; }
+  .decay-layer > .decay-cracks { height: auto; top: auto; object-fit: contain; }
+}
+.decay-grit { position: absolute; inset: 0; }
+.decay-grit i { position: absolute; top: -2%; width: 3px; height: 3px; border-radius: 50%; background: rgba(205, 190, 160, 0.55);
+  animation: decay-grit linear infinite; }
+.decay-layer.realm-gilded-abyss .decay-grit i { background: rgba(220, 180, 110, 0.5); }
+.decay-grit i:nth-child(3n) { width: 2px; height: 2px; }
+@keyframes decay-grit { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 8% { opacity: 1; } 85% { opacity: 0.8; } 100% { transform: translate3d(1.5vw, 42vh, 0); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .decay-dust, .decay-grit i { animation: none; }
+  .decay-grit { display: none; }
+  .decay-atmos > *, .decay-layer > img, .rc-arc-worn, .rc-needle { transition: none; }
+  .decay-layer { animation: none; }
+}
+@media (prefers-contrast: more) { .decay-layer, .decay-atmos { display: none; } }
+
+/* Ghost panel: what is not recorded. Dashed outline plus text, never colour alone. */
+.ghost-panel { border: 1px dashed var(--ghost-line, rgba(245, 158, 11, 0.85)); }
+.ghost-list { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+.ghost-list li { margin: 0.15rem 0; }

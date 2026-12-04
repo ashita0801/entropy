@@ -1,0 +1,54 @@
+/* The narrator's plate: the speaking character, their words, and Skip. Sits over the real place, never blocks it. */
+.story-plate {
+  position: fixed; z-index: 140; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.9rem;
+  width: min(46rem, calc(100% - 1.6rem)); padding: 0.75rem 0.9rem 0.75rem 0.75rem; border-radius: 1.1rem;
+  background: linear-gradient(180deg, rgba(14, 11, 22, 0.94), rgba(6, 5, 10, 0.96)); color: #efe4c4;
+  border: 1px solid rgba(197, 160, 89, 0.55); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 236, 190, 0.12);
+  animation: story-in 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes story-in { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+/* the speaker as a small full figure standing at the plate's edge (not a round avatar) */
+.story-face { align-self: end; width: 4.6rem; height: 6.4rem; margin: -2.6rem 0 -0.75rem -0.2rem; object-fit: contain; object-position: 50% 100%;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.7)); animation: story-face-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+@keyframes story-face-in { from { opacity: 0; transform: translateY(10px); } }
+.story-words { min-width: 0; }
+.story-who { margin: 0 0 0.2rem; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.story-who b { color: #f3dfa6; font-weight: 600; }
+.story-who small { margin-left: 0.4rem; letter-spacing: 0.04em; text-transform: none; font-style: italic; color: #a89b7c; font-size: 0.8rem; }
+.story-line { margin: 0; font-family: var(--serif, Georgia, serif); font-style: italic; font-size: 1.05rem; line-height: 1.45; }
+.story-skip { align-self: start; padding: 0.3rem 0.75rem; border-radius: 999px; cursor: pointer; font-size: 0.8rem;
+  border: 1px solid rgba(197, 160, 89, 0.45); background: transparent; color: #cbbd97; }
+.story-skip:hover, .story-skip:focus-visible { color: #fff0c8; border-color: rgba(255, 236, 190, 0.9); outline: none; }
+.who-nyxara { border-color: rgba(215, 184, 255, 0.55); } .who-nyxara .story-who b { color: #d7b8ff; }
+.who-tick { border-color: rgba(159, 227, 255, 0.55); } .who-tick .story-who b { color: #9fe3ff; }
+.who-morvex { border-color: rgba(255, 179, 92, 0.6); } .who-morvex .story-who b { color: #ffb35c; }
+.who-null { border-color: rgba(176, 166, 201, 0.5); background: linear-gradient(180deg, rgba(8, 6, 14, 0.97), rgba(2, 2, 4, 0.98)); }
+.who-null .story-who b { color: #b0a6c9; }
+.who-drifter .story-who b { color: #a6ffcf; }
+
+/* the sound switch sits quietly in the top corner, level with the plaque, not floating over the page */
+.story-sound { position: fixed; z-index: 141; right: 1rem; top: 0.95rem; }
+.story-sound button { font-size: 0.78rem !important; padding: 0.4rem 0.8rem !important; }
+/* Owner: on phones it covered page headings. It now waits at the top right, under the plaque, and scrolls away with the page. */
+@media (max-width: 40rem) { .story-sound { position: absolute; top: 4.3rem; right: 0.6rem; left: auto; bottom: auto; }
+  .story-sound button { font-size: 0.72rem !important; padding: 0.3rem 0.7rem !important; } }
+.story-sound button { padding: 0.45rem 0.9rem; border-radius: 999px; cursor: pointer; font-size: 0.85rem;
+  border: 1px solid rgba(197, 160, 89, 0.6); background: rgba(10, 8, 4, 0.85); color: #eadbb0; }
+.story-sound .story-sound-on { border-color: rgba(255, 220, 150, 0.9); box-shadow: 0 0 18px rgba(255, 200, 110, 0.35); }
+.story-sound button:focus-visible { outline: 3px solid #00f0ff; outline-offset: 2px; }
+/* the plate leaves room for the sound button on phones */
+@media (max-width: 40rem) {
+  .story-plate { bottom: 3.6rem; grid-template-columns: auto minmax(0, 1fr); }
+  .story-skip { grid-column: 2; justify-self: end; }
+  .story-face { width: 3.4rem; height: 4.8rem; margin-top: -2rem; }
+  .story-line { font-size: 0.98rem; }
+}
+@media (prefers-reduced-motion: reduce) { .story-plate, .story-face { animation: none; } }
+
+/* arriving from the Prologue: the golden light of the archive doors fades off the realm */
+.arrival-light { position: fixed; inset: 0; z-index: 200; pointer-events: none; background: radial-gradient(circle at 50% 40%, rgba(255, 236, 190, 0.95), rgba(255, 236, 190, 0.6) 35%, rgba(10, 8, 16, 0.9) 75%); animation: arrival-fade 2.1s cubic-bezier(0.33, 0, 0.2, 1) forwards; }
+@keyframes arrival-fade { 0%, 12% { opacity: 1; } 100% { opacity: 0; } }
+/* out of a film: the place rises out of the same night the film sank into */
+.arrival-light.arrival-night { background: radial-gradient(circle at 50% 46%, rgba(255, 228, 170, 0.18), #040309 45%); animation-duration: 1.7s; }
+@media (prefers-reduced-motion: reduce) { .arrival-light { animation-duration: 0.4s; } }

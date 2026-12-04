@@ -1,0 +1,192 @@
+/*
+ * Tick's rig motion. Every moving part of TickRig is its own SVG group with a pivot in the rig's
+ * own units (viewBox 240 x 200), so parts turn on joints instead of the whole picture rotating.
+ *   shoulder 138,96 · neck 100,72 · beak hinge 68,57 · hip 120,160 · tail root 172,146
+ *   eye 83,45 · heart 112,122 · feet 122,176
+ */
+.tick-rig { --tr-eye: 120, 235, 255; --tr-heart: 70, 190, 255; position: relative; pointer-events: none; }
+.tick-alert .tick-rig { --tr-heart: 0, 230, 255; }
+.tick-concerned .tick-rig { --tr-heart: 255, 96, 72; --tr-eye: 170, 230, 255; }
+.tick-acknowledged .tick-rig { --tr-heart: 255, 206, 120; }
+.tick-rig-svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; user-select: none;
+  filter: drop-shadow(0 0 1px rgba(210, 180, 120, 0.35)) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55)); }
+.tick-rig g, .tick-rig ellipse, .tick-rig circle { transform-box: view-box; }
+
+/* Pivots */
+.tr-turn { transform-origin: 125px 176px; transition: transform 380ms cubic-bezier(0.3, 0.9, 0.4, 1); }
+.tr-bird { transform-origin: 122px 176px; }
+.tr-torso { transform-origin: 128px 162px; }
+.tr-head { transform-origin: 100px 72px; transition: transform 320ms cubic-bezier(0.3, 1.3, 0.5, 1); }
+.tr-jaw { transform-origin: 68px 57px; }
+.tr-wing { transform-origin: 138px 96px; }
+.tr-wing-far { opacity: 0.75; transform: translate(-5px, -3px); }
+.tr-legs { transform-origin: 120px 160px; }
+.tr-tail { transform-origin: 172px 146px; }
+.tr-lid { transform-origin: 83px 45px; transform: scaleY(0); }
+.tr-pupil { transition: transform 250ms ease; }
+.tr-gear { transform-origin: 112px 122px; }
+.tr-heart { opacity: 0.8; }
+.tr-eye-glow { opacity: 0.35; filter: blur(2px); }
+
+/* Feathers: each primary hangs from the shoulder; --i fans them. Folded along the back by default. */
+.tr-f { transform: translate(138px, 96px) rotate(calc(30deg + var(--i) * 2.6deg)); }
+
+/* ===== Arrival ===== */
+.tr-phase-away { opacity: 0; }
+.tr-phase-away .tr-perch, .tr-phase-fly .tr-perch, .tr-phase-land .tr-perch, .tr-phase-fold .tr-perch { opacity: 1; }
+.tr-phase-away .tr-bird { transform: translate(240px, -190px) scale(0.7); }
+.tr-phase-fly .tr-bird { animation: tr-fly 1.7s cubic-bezier(0.35, 0.1, 0.45, 1) forwards; }
+.tr-phase-fly .tr-f { animation: tr-flap 0.26s ease-in-out infinite alternate; animation-delay: calc(var(--i) * 12ms); }
+.tr-phase-fly .tr-wing-near { animation: tr-shoulder 0.26s ease-in-out infinite alternate; }
+.tr-phase-fly .tr-legs { transform: rotate(-62deg) scale(0.85); }
+.tr-phase-fly .tr-tail { transform: rotate(-10deg); }
+.tr-phase-fly .tr-head { transform: rotate(6deg); }
+
+/* Landing: wings up to brake, legs reach for the perch, the body drops and settles. */
+.tr-phase-land .tr-bird { animation: tr-land 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+.tr-phase-land .tr-f { animation: tr-brake 0.38s ease-in-out 2 alternate; animation-delay: calc(var(--i) * 15ms); }
+.tr-phase-land .tr-legs { animation: tr-legs-reach 0.75s ease-out forwards; }
+.tr-phase-land .tr-torso { animation: tr-squash 0.75s ease-out forwards; }
+.tr-phase-land .tr-tail { animation: tr-tail-balance 0.75s ease-out forwards; }
+
+/* Folding: feathers sweep back along the body one after another, then a small shake. */
+.tr-phase-fold .tr-f { animation: tr-fold 0.65s cubic-bezier(0.3, 0.8, 0.4, 1) both; animation-delay: calc((6 - var(--i)) * 25ms); }
+.tr-phase-fold .tr-torso { animation: tr-shake 0.5s ease-out 0.2s; }
+
+@keyframes tr-fly {
+  0% { transform: translate(240px, -190px) scale(0.7) rotate(-10deg); }
+  45% { transform: translate(120px, -110px) scale(0.85) rotate(-6deg); }
+  80% { transform: translate(40px, -48px) scale(0.97) rotate(-3deg); }
+  100% { transform: translate(14px, -26px) scale(1) rotate(4deg); }
+}
+@keyframes tr-land {
+  0% { transform: translate(14px, -26px) rotate(4deg); }
+  55% { transform: translate(0, 2px) rotate(-2deg); }
+  75% { transform: translate(0, -1px) rotate(0.5deg); }
+  100% { transform: none; }
+}
+@keyframes tr-flap {
+  from { transform: translate(138px, 96px) rotate(calc(-132deg + var(--i) * 11deg)); }
+  to { transform: translate(138px, 98px) rotate(calc(-14deg + var(--i) * 8deg)); }
+}
+@keyframes tr-shoulder { from { transform: translateY(-2px) rotate(-6deg); } to { transform: translateY(2px) rotate(4deg); } }
+@keyframes tr-brake {
+  from { transform: translate(138px, 96px) rotate(calc(-120deg + var(--i) * 13deg)); }
+  to { transform: translate(138px, 96px) rotate(calc(-80deg + var(--i) * 12deg)); }
+}
+@keyframes tr-legs-reach { 0% { transform: rotate(-62deg) scale(0.85); } 45% { transform: rotate(8deg) scale(1.05); } 100% { transform: none; } }
+@keyframes tr-squash { 0%, 50% { transform: none; } 62% { transform: scale(1.04, 0.92); } 82% { transform: scale(0.99, 1.02); } 100% { transform: none; } }
+@keyframes tr-tail-balance { 0% { transform: rotate(-10deg); } 60% { transform: rotate(9deg); } 100% { transform: none; } }
+@keyframes tr-fold {
+  from { transform: translate(138px, 96px) rotate(calc(-80deg + var(--i) * 12deg)); }
+  to { transform: translate(138px, 96px) rotate(calc(30deg + var(--i) * 2.6deg)); }
+}
+@keyframes tr-shake { 0%, 100% { transform: none; } 25% { transform: rotate(-1.2deg); } 50% { transform: rotate(1deg); } 75% { transform: rotate(-0.4deg); } }
+
+/* ===== Idle on the perch: restrained ===== */
+.tr-phase-perched .tr-torso { animation: tr-breathe 4.6s ease-in-out infinite; }
+.tr-phase-perched .tr-head { animation: tr-look 12s ease-in-out infinite; }
+.tr-phase-perched .tr-pupil { animation: tr-glance 12s ease-in-out infinite; }
+.tr-phase-perched .tr-lid { animation: tr-blink 5.3s linear infinite 1.2s; }
+.tr-phase-perched .tr-tail { animation: tr-tail-flick 9s ease-in-out infinite 2s; }
+.tr-phase-perched .tr-wing-near { animation: tr-settle 15s ease-in-out infinite 4s; }
+.tr-gear { animation: tr-gear 12s steps(24) infinite; }
+.tr-heart { animation: tr-heart 2.8s ease-in-out infinite; }
+.tick-alert .tr-heart { animation-duration: 1.6s; }
+.tick-concerned .tr-heart { animation-duration: 1.25s; }
+.tr-eye-glow { animation: tr-eye 6s ease-in-out infinite; }
+
+@keyframes tr-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.012, 1.022) translateY(-0.6px); } }
+@keyframes tr-look {
+  0%, 12% { transform: none; }
+  18%, 30% { transform: rotate(-7deg); }              /* looks up and out */
+  36%, 46% { transform: rotate(4deg) translate(1px, 1px); }
+  52%, 62% { transform: rotate(-15deg) translate(-1px, -1px); } /* the inquisitive tilt */
+  68%, 100% { transform: none; }
+}
+@keyframes tr-glance {
+  0%, 12% { transform: none; } 18%, 30% { transform: translate(-1.2px, -0.4px); } 36%, 46% { transform: translate(1px, 0.3px); }
+  52%, 62% { transform: translate(-0.6px, 0.8px); } 68%, 100% { transform: none; }
+}
+@keyframes tr-blink { 0%, 92%, 100% { transform: scaleY(0); } 94.5% { transform: scaleY(1); } 97% { transform: scaleY(0); } }
+@keyframes tr-tail-flick { 0%, 88%, 100% { transform: none; } 91% { transform: rotate(-6deg); } 94% { transform: rotate(2deg); } }
+@keyframes tr-settle { 0%, 90%, 100% { transform: none; } 93% { transform: translate(1px, -2.5px) rotate(-3deg); } 96% { transform: rotate(1deg); } }
+@keyframes tr-gear { to { transform: rotate(360deg); } }
+@keyframes tr-heart { 0%, 100% { opacity: 0.55; } 18% { opacity: 1; } 36% { opacity: 0.7; } }
+@keyframes tr-eye { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.6; } }
+
+/* ===== Interaction ===== */
+/* Turn towards what the visitor points at: the whole bird turns, the head aims. */
+.tr-looking .tr-turn { transform: scaleX(var(--look-flip, 1)); }
+.tr-looking .tr-head { animation: none; transform: rotate(var(--look-rot, 0deg)); }
+.tr-looking .tr-pupil { animation: none; transform: translate(-1.2px, 0.4px); }
+/* Open the beak for a new line. */
+.tr-speak .tr-jaw { animation: tr-jaw 0.22s ease-in-out 4 alternate; }
+@keyframes tr-jaw { from { transform: none; } to { transform: rotate(-13deg); } }
+/* Peck at the ledger when a task turns due or overdue. */
+.tr-peck .tr-head { animation: tr-peck 0.42s ease-in-out 2; }
+@keyframes tr-peck { 0%, 100% { transform: none; } 45% { transform: rotate(-24deg) translate(-3px, 5px); } 60% { transform: rotate(-26deg) translate(-3px, 6px); } }
+/* Happy after an accepted completion: two small hops, a flutter, head up. Then idle again. */
+.tr-happy .tr-bird { animation: tr-hop 0.5s cubic-bezier(0.3, 0.6, 0.4, 1) 2; }
+.tr-happy .tr-f { animation: tr-flutter 0.16s ease-in-out 6 alternate; animation-delay: calc(var(--i) * 10ms); }
+.tr-happy .tr-head { animation: none; transform: rotate(8deg); }
+.tr-happy .tr-tail { animation: tr-tail-flick 0.5s ease-in-out 2; }
+@keyframes tr-hop { 0%, 100% { transform: none; } 15% { transform: scale(1.03, 0.95); } 50% { transform: translateY(-9px); } 85% { transform: scale(1.02, 0.97); } }
+@keyframes tr-flutter {
+  from { transform: translate(138px, 96px) rotate(calc(30deg + var(--i) * 2.6deg)); }
+  to { transform: translate(138px, 96px) rotate(calc(-30deg + var(--i) * 8deg)); }
+}
+
+/* Off screen or hidden: nothing runs. */
+.tr-paused, .tr-paused * { animation-play-state: paused !important; }
+
+/* Tick inhabits the scene, so the old picture-wide nudges no longer apply. */
+.scene-tick.tick, .scene-tick.tick.tick-acknowledged { animation: none; }
+
+/* ===== The wandering clockwork crow: rests at the screen edge, flies between resting places ===== */
+.tick-wanderer {
+  position: fixed; left: 0; top: 0; z-index: 30; width: 6.5rem; pointer-events: none;
+  /* A cyan rim so the dark crow reads against the dark Clockspire. */
+  filter: drop-shadow(0 0 2px rgba(120, 235, 255, 0.85));
+  transform: translate(calc(var(--wx) * 1vw - 50%), calc(var(--wy) * 1vh - 100%));
+  transition: transform 2.2s cubic-bezier(0.45, 0.05, 0.4, 1);
+}
+.tick-wanderer * { pointer-events: none; }
+.tick-wanderer .tr-perch { display: none; }
+.tick-wanderer.tw-flying .tw-arc { animation: tw-arc 2.2s ease-in-out; }
+.tw-face-right .tw-flip { transform: scaleX(-1); }
+/* In flight the body bobs with each wingbeat instead of following the arrival path. */
+.tick-wanderer .tr-phase-fly .tr-bird { animation: tw-glide 0.52s ease-in-out infinite alternate; }
+.tick-wanderer .tr-phase-land .tr-bird { animation: tw-land 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+@keyframes tw-arc { 0%, 100% { transform: none; } 50% { transform: translateY(-3.5rem); } }
+@keyframes tw-glide { from { transform: translateY(-14px) rotate(-4deg); } to { transform: translateY(-8px) rotate(2deg); } }
+@keyframes tw-land { 0% { transform: translateY(-14px) rotate(3deg); } 55% { transform: translateY(2px) rotate(-2deg); } 100% { transform: none; } }
+@media (max-width: 40rem) { .tick-wanderer { width: 3.75rem; } }
+@media (prefers-reduced-motion: reduce) { .tick-wanderer { transition: none; } .tick-wanderer .tw-arc { animation: none; } }
+
+.tick-sound {
+  display: block; margin: 0.15rem auto 0; padding: 0.15rem 0.55rem; font-size: 0.7rem; letter-spacing: 0.04em;
+  border-radius: 999px; border: 1px solid rgba(197, 160, 89, 0.4); background: rgba(7, 9, 13, 0.6); color: #cbbf98; cursor: pointer;
+}
+.tick-sound[aria-pressed='true'] { border-color: rgba(0, 240, 255, 0.6); color: #bff6ff; }
+.tick-sound:focus-visible { outline: 2px solid #00f0ff; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* A stable perched pose: wings folded, eye open, nothing moves. */
+  .tick-rig, .tick-rig * { animation: none !important; transition: none !important; }
+  .tr-phase-away, .tr-phase-fly, .tr-phase-land, .tr-phase-fold { opacity: 1; }
+  .tick-rig .tr-bird, .tick-rig .tr-legs, .tick-rig .tr-tail, .tick-rig .tr-head, .tick-rig .tr-turn { transform: none; }
+  .tick-rig .tr-f { transform: translate(138px, 96px) rotate(calc(30deg + var(--i) * 2.6deg)); }
+}
+
+/* Tick played from the motion studies: the frames carry empty margin, so scale him up from his feet. */
+.tick-framed .tick-frame { transform: scale(1.3); transform-origin: 50% 96%; }
+
+
+/* Owner request (2026-12-03): no grey wash and no dot grid over the world. The Decay keeps its
+   caption, toggle, darkened edges, cracks and cobwebs. Override lives here so Kiro IDE's decay.css is untouched. */
+.decay-layer .decay-wash, .decay-layer .decay-dust { display: none; }
+
+/* Tick in flight around the screen (a copy of him; the perched Tick waits hidden). */
+.tick-flyer { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; height: auto; will-change: transform; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 10px rgba(0, 210, 240, 0.25)); }
+/* Tick sits on a panel edge after a flight: keep him above the panel he lands on. */ .tick-away-seat { position: relative; z-index: 40; }

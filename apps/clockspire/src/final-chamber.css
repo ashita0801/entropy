@@ -1,0 +1,119 @@
+/* ENTROPY, Experience Correction 04: the Final Chamber becomes the Hall of Forgotten Hours.
+   A visual refinement only (CSS). Same markup, same routes, same Conscious Choice and Null behaviour.
+   The hall is the approved Null Speaks art (story bg/cosmic.webp), cropped for the page. */
+
+/* ---------- 1. The hall: circular gothic chamber, pillars, polished floor, a celestial mechanism ---------- */
+.app[data-place='final'] .world-backdrop { background: #04030a url('./assets/env/final-hall.webp') center 28% / cover no-repeat; }
+@media (max-aspect-ratio: 4/5) { .app[data-place='final'] .world-backdrop { background-image: url('./assets/env/final-hall-tall.webp'); background-position: center 30%; } }
+.app[data-place='final'] .world-backdrop .backdrop-art { opacity: 0 !important; }
+/* blue, violet and antique-gold light; the floor sinks into shadow so the doorways read clearly */
+.app[data-place='final'] .world-backdrop::after { content: ''; position: absolute; inset: 0; pointer-events: none; background:
+  radial-gradient(ellipse 34% 30% at 50% 58%, rgba(150, 120, 255, 0.16), transparent 72%),
+  radial-gradient(ellipse 22% 40% at 50% 0%, rgba(232, 200, 130, 0.12), transparent 70%),
+  radial-gradient(ellipse 90% 70% at 50% 45%, transparent 55%, rgba(2, 2, 8, 0.75) 100%),
+  linear-gradient(180deg, rgba(4, 3, 10, 0.25) 0%, rgba(4, 3, 10, 0.1) 35%, rgba(4, 3, 10, 0.72) 100%); }
+/* gentle mist across the floor, drifting very slowly */
+.app[data-place='final'] .world-backdrop::before { content: ''; position: absolute; left: -10%; right: -10%; bottom: -5%; height: 55%; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 40% 45% at 30% 70%, rgba(160, 150, 220, 0.12), transparent 70%),
+              radial-gradient(ellipse 45% 40% at 72% 78%, rgba(130, 150, 230, 0.1), transparent 70%);
+  animation: hall-mist 38s ease-in-out infinite alternate; }
+@keyframes hall-mist { from { transform: translate3d(-2%, 0, 0); } to { transform: translate3d(2.5%, -1.5%, 0); } }
+/* faint light beams falling from the dome (reusing the rings span; its old rings are not shown here) */
+.app[data-place='final'] .world-backdrop .backdrop-rings { opacity: 1 !important; background:
+  linear-gradient(100deg, transparent 38%, rgba(220, 210, 255, 0.05) 42%, transparent 47%),
+  linear-gradient(80deg, transparent 53%, rgba(232, 200, 130, 0.045) 57%, transparent 62%) !important;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 80%); mask-image: linear-gradient(180deg, #000, transparent 80%);
+  animation: hall-beams 14s ease-in-out infinite alternate; border: 0 !important; }
+@keyframes hall-beams { from { opacity: 0.6; } to { opacity: 1; } }
+
+/* the heading sits closer to the top so the hall needs less scrolling */
+.app[data-place='final'] .place-header { padding-top: clamp(2.2rem, 6vh, 4rem); padding-bottom: 0.5rem; }
+
+/* ---------- 2. The Null, far off above the altar ---------- */
+.app[data-place='final'] .final-null { margin: 0 auto -2.6rem; position: relative; z-index: 0; }
+.app[data-place='final'] .final-null .the-null { width: clamp(8.5rem, 15vw, 12.5rem); }
+
+/* ---------- 3. Conscious Choice: an antique altar with an hourglass ---------- */
+.app[data-place='final'] :is(.conscious-entry, .conscious-choice) {
+  position: relative; z-index: 1; box-sizing: border-box; width: min(40rem, calc(100% - 2rem)); max-width: none; margin: 0 auto 2.4rem;
+  padding: 7.4rem clamp(1.2rem, 3vw, 2.4rem) 2rem; text-align: center; border: 0;
+  border-radius: 50% 50% 0.5rem 0.5rem / 9rem 9rem 0.5rem 0.5rem;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 96'%3E%3Cg fill='none' stroke='%23d9b46a' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M8 5h48M8 91h48'/%3E%3Cpath d='M14 5v5c0 14 15 22 15 38S14 72 14 86v5M50 5v5c0 14-15 22-15 38s15 24 15 38v5'/%3E%3C/g%3E%3Cpath d='M20 17h24c-2 8-10 14-12 22-2-8-10-14-12-22z' fill='%23f2d58f' opacity='.78'/%3E%3Cpath d='M32 54c2 10 14 15 15 31H17c1-16 13-21 15-31z' fill='%23f2d58f' opacity='.55'/%3E%3Crect x='31.2' y='39' width='1.6' height='16' fill='%23fff3c8'/%3E%3C/svg%3E") center 1.5rem / 3.4rem auto no-repeat,
+    radial-gradient(ellipse 55% 34% at 50% 0%, rgba(255, 214, 140, 0.2), transparent 72%),
+    linear-gradient(180deg, rgba(24, 18, 34, 0.9), rgba(8, 6, 12, 0.94));
+  box-shadow: inset 0 0 0 1px rgba(214, 178, 104, 0.6), inset 0 0 0 6px rgba(10, 8, 14, 0.92), inset 0 0 0 7px rgba(214, 178, 104, 0.22),
+    0 0 70px rgba(150, 120, 255, 0.16), 0 28px 60px rgba(0, 0, 0, 0.7);
+  animation: altar-glow 7s ease-in-out infinite alternate; }
+@keyframes altar-glow {
+  from { box-shadow: inset 0 0 0 1px rgba(214, 178, 104, 0.6), inset 0 0 0 6px rgba(10, 8, 14, 0.92), inset 0 0 0 7px rgba(214, 178, 104, 0.22), 0 0 60px rgba(150, 120, 255, 0.12), 0 28px 60px rgba(0, 0, 0, 0.7); }
+  to   { box-shadow: inset 0 0 0 1px rgba(232, 196, 120, 0.75), inset 0 0 0 6px rgba(10, 8, 14, 0.92), inset 0 0 0 7px rgba(232, 196, 120, 0.3), 0 0 90px rgba(170, 140, 255, 0.22), 0 28px 60px rgba(0, 0, 0, 0.7); } }
+/* a soft floating light behind the hourglass */
+.app[data-place='final'] :is(.conscious-entry, .conscious-choice)::before {
+  content: ''; display: block; position: absolute; left: 50%; top: 0.6rem; right: auto; bottom: auto; width: 7rem; height: 6rem; margin-left: -3.5rem;
+  border: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 222, 150, 0.32), rgba(170, 140, 255, 0.08) 55%, transparent 72%);
+  pointer-events: none; animation: altar-light 6s ease-in-out infinite alternate; }
+@keyframes altar-light { from { transform: translateY(0); opacity: 0.75; } to { transform: translateY(-5px); opacity: 1; } }
+/* the stepped stone base the altar stands on */
+.app[data-place='final'] :is(.conscious-entry, .conscious-choice)::after {
+  content: ''; display: block; position: absolute; left: -5%; right: -5%; top: auto; bottom: -1.5rem; width: auto; height: 1.5rem; margin: 0;
+  border: 0; border-radius: 0.25rem; pointer-events: none;
+  background: linear-gradient(180deg, rgba(214, 178, 104, 0.55) 0 1px, rgba(30, 24, 36, 0.95) 1px 45%, rgba(214, 178, 104, 0.3) 45% calc(45% + 1px), rgba(14, 11, 18, 0.95) calc(45% + 1px));
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 40px rgba(150, 120, 255, 0.12); }
+.app[data-place='final'] :is(.conscious-entry, .conscious-choice) h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: 0.08em; color: #f3dca0; margin: 0 0 0.4rem; }
+.app[data-place='final'] .choice-lede { font-family: var(--serif, Georgia, serif); font-style: italic; font-size: 1.05rem; color: #e1d5f2; margin: 0 0 1.1rem; }
+.app[data-place='final'] #choice-open { padding: 0.75rem 1.7rem; border-radius: 999px; border: 1px solid rgba(255, 230, 170, 0.7); font-weight: 600; letter-spacing: 0.06em;
+  color: #1c1308; background: linear-gradient(180deg, #f0d48a, #c39a48); box-shadow: 0 0 24px rgba(240, 210, 140, 0.35); cursor: pointer; transition: box-shadow 0.4s ease, transform 0.4s ease; }
+.app[data-place='final'] #choice-open:hover:not(:disabled), .app[data-place='final'] #choice-open:focus-visible { box-shadow: 0 0 36px rgba(240, 210, 140, 0.55); transform: translateY(-1px); }
+.app[data-place='final'] #choice-open:disabled { opacity: 0.55; cursor: not-allowed; }
+/* the open choice keeps its list readable inside the altar */
+.app[data-place='final'] .conscious-choice { text-align: left; width: min(46rem, calc(100% - 2rem)); }
+.app[data-place='final'] .conscious-choice h2, .app[data-place='final'] .conscious-choice .closing-line { text-align: center; }
+
+/* Owner: a bigger altar, and the words that explain the choice (narrative clarity refinement) */
+.app[data-place='final'] :is(.conscious-entry, .conscious-choice) { width: min(56rem, calc(100% - 2rem)); padding-left: clamp(1.4rem, 4vw, 3.4rem); padding-right: clamp(1.4rem, 4vw, 3.4rem); }
+.app .choice-kicker { margin: 0 0 0.3rem; font-size: 0.72rem; letter-spacing: 0.42em; text-transform: uppercase; color: #cdb985; text-align: center; }
+.app[data-place='final'] .choice-lede { font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: #f1e6c8; }
+.app .choice-intro { margin: 0 auto 1.4rem; max-width: 40rem; display: grid; gap: 0.45rem; text-align: center;
+  font-family: var(--serif, Georgia, serif); font-size: 1.04rem; line-height: 1.6; color: #e2d8c4; }
+.app .choice-intro p { margin: 0; }
+.app .choice-intro p:last-child { margin-top: 0.3rem; font-style: italic; color: #f0dfa8; }
+/* Protect in antique gold, Release in muted violet */
+.app .choice-meaning { margin: 0.4rem auto 1.1rem; padding: 0.8rem 1.1rem; max-width: 40rem; text-align: center; border-radius: 0.5rem;
+  border: 1px solid var(--cm-line); background: var(--cm-bg); }
+.app .choice-meaning.is-protect { --cm-line: rgba(222, 182, 98, 0.55); --cm-bg: linear-gradient(180deg, rgba(222, 182, 98, 0.1), rgba(222, 182, 98, 0.03)); --cm-ink: #f0d58f; }
+.app .choice-meaning.is-release { --cm-line: rgba(170, 150, 220, 0.5); --cm-bg: linear-gradient(180deg, rgba(150, 120, 220, 0.12), rgba(150, 120, 220, 0.03)); --cm-ink: #cfc0f5; }
+.app .choice-meaning p { margin: 0; }
+.app .choice-meaning-name { font-size: 0.78rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--cm-ink); font-weight: 600; }
+.app .choice-meaning-text { margin-top: 0.35rem !important; font-family: var(--serif, Georgia, serif); font-size: 1.12rem; line-height: 1.5; color: #f3ead6; }
+.app .choice-meaning-caption { margin-top: 0.25rem !important; font-style: italic; color: var(--cm-ink); }
+.app .choice-meaning-note { margin-top: 0.55rem !important; font-size: 0.86rem; color: #c9bfa8; }
+.app .choice-significance { margin: 0.5rem 0 0.8rem; font-family: var(--serif, Georgia, serif); font-style: italic; color: #e8dcc0; }
+.app .choice-verse { margin: 0.2rem 0 0; text-align: center; font-family: var(--serif, Georgia, serif); font-size: clamp(1.2rem, 2vw, 1.5rem); color: #f3dfa6; }
+.app .choice-verse-soft { margin: 0.3rem 0 1rem; text-align: center; font-style: italic; color: #ddd2ec; }
+.app .choice-null-note { margin-top: 0.8rem; text-align: center; font-size: 0.9rem; color: #c8bde0; }
+.app[data-place='final'] .conscious-choice .choice-option { font-size: 1rem; }
+
+/* After the choice: where the two tasks went, and the way to choose again */
+.app .choice-where { list-style: none; margin: 1.2rem auto 0; padding: 0.9rem 1.1rem; max-width: 36rem; display: grid; gap: 0.7rem; text-align: left;
+  border-top: 1px solid rgba(214, 178, 104, 0.3); font-size: 0.95rem; line-height: 1.55; color: #e7dfcb; }
+.app .choice-where a { color: #f3d58f; text-decoration: underline; text-underline-offset: 3px; }
+.app .choice-where .seal { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 50%; vertical-align: -0.1rem;
+  background: radial-gradient(circle at 35% 35%, #fff1c2, #d9a640 55%, #8a5d18); box-shadow: 0 0 8px rgba(240, 200, 110, 0.6); }
+.app .choice-again { margin-top: 1rem; padding: 0.6rem 1.4rem; border-radius: 999px; border: 1px solid rgba(255, 230, 170, 0.6); color: #f3dfa6;
+  background: rgba(30, 22, 40, 0.8); cursor: pointer; }
+.app .choice-again:hover:not(:disabled) { box-shadow: 0 0 24px rgba(240, 210, 140, 0.35); }
+/* Owner 2026-12-04: when no new choice is possible, a quiet line says so in place of the button. */
+.app .choice-none-left { margin: 1rem auto 0; max-width: 34rem; padding: 0.6rem 1.1rem; border-radius: 0.8rem; font-size: 0.92rem; line-height: 1.5;
+  color: #e4dcc6; border: 1px dashed rgba(255, 230, 170, 0.4); background: rgba(10, 8, 20, 0.45); }
+.app .choice-none-left a { color: #f3d58f; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 4. Doorways: one architectural design for every place, now in entropy-ui world-finish.css ---------- */
+@media (max-width: 30rem) { .app[data-place='final'] :is(.conscious-entry, .conscious-choice) { padding-top: 6.4rem; border-radius: 50% 50% 0.5rem 0.5rem / 6rem 6rem 0.5rem 0.5rem; } }
+
+/* ---------- 5. Restraint ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .app[data-place='final'] .world-backdrop::before, .app[data-place='final'] .world-backdrop .backdrop-rings,
+  .app[data-place='final'] :is(.conscious-entry, .conscious-choice), .app[data-place='final'] :is(.conscious-entry, .conscious-choice)::before { animation: none; }
+  .app[data-place='final'] .doorway { transition: none; }
+}

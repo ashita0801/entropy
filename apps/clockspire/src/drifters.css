@@ -1,0 +1,51 @@
+/* The Drifters as roaming creatures. Kiro Crew's file. */
+
+/* One full-screen layer; only the creatures themselves take clicks. */
+.drifter-roam { position: fixed; inset: 0; z-index: 25; pointer-events: none; overflow: hidden; }
+.drifter-archive-note { margin: 0 0 0.5rem; font-size: 0.85rem; color: var(--ink-muted, #b8ae95); font-style: italic; }
+
+.drifter-creature {
+  position: absolute; left: 0; top: 0; width: 104px; height: 108px; padding: 0; margin: 0; border: 0; background: none;
+  pointer-events: auto; cursor: grab; will-change: transform; transition: opacity 0.35s ease; contain: layout paint;
+}
+/* A static glow behind each creature: no filters on moving things, so the page stays smooth. */
+.drifter-creature::before { content: ''; position: absolute; inset: 8%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 220, 150, 0.28), transparent 68%); }
+.drifter-creature img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; transition: opacity 0.28s ease-in-out; }
+/* Passing "behind" a panel, a control or text: faint, and clicks go to what is underneath. */
+.drifter-creature.creature-behind { opacity: 0.22; pointer-events: none; }
+/* One species, slight colour variations. */
+/* Slight size variations instead of colour filters (filters on moving images are costly). */
+.drifter-creature.hue-1 { width: 92px; height: 96px; }
+.drifter-creature.hue-2 { width: 112px; height: 116px; }
+.drifter-creature.creature-overdue::before { background: radial-gradient(circle, rgba(255, 120, 90, 0.35), transparent 68%); }
+/* Caught: it glows and goes still. */
+.drifter-creature.creature-caught { opacity: 1; cursor: default; }
+.drifter-creature.creature-caught::before { inset: -10%; background: radial-gradient(circle, rgba(0, 240, 255, 0.55), rgba(0, 240, 255, 0.15) 45%, transparent 70%); }
+/* The finger as a pointer in the choice panel (Hand of Time): a ring, and the control under it lit. */
+/* A short line beside the hand: "Pinch to catch it." / "Got it. Open your hand to see the choices." */
+.hand-hint { position: fixed; left: 0; top: 0; z-index: 96; pointer-events: none; opacity: 0; white-space: nowrap;
+  padding: 0.35rem 0.7rem; border-radius: 999px; font-size: 0.95rem; color: #e9fbff; background: rgba(6, 14, 28, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.55); box-shadow: 0 0 14px rgba(0, 240, 255, 0.25); transition: opacity 0.2s, transform 60ms linear; will-change: transform; }
+
+/* The ring fills as the finger rests on a control; full means pressed. */
+.hand-pointer { --dwell: 0; position: fixed; left: 0; top: 0; z-index: 95; width: 44px; height: 44px; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: conic-gradient(rgba(0, 240, 255, 0.9) calc(var(--dwell) * 360deg), rgba(0, 240, 255, 0.15) 0);
+  -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%); mask: radial-gradient(circle, transparent 58%, #000 60%);
+  transition: transform 60ms linear, opacity 0.2s; will-change: transform; }
+.hand-pointer.hand-pressed { background: rgba(255, 230, 160, 0.95); }
+.drifter-panel .hand-hover { outline: 2px solid rgba(0, 240, 255, 0.85); outline-offset: 2px; box-shadow: 0 0 14px rgba(0, 240, 255, 0.35); }
+.drifter-panel.hand-active::after { content: 'Rest your finger on a choice to press it, or pinch.'; display: block; margin-top: 0.6rem; font-size: 0.85rem; color: #9fefff; }
+/* While a hand is present, the choices become big targets. */
+.drifter-panel.hand-active .drifter-choice { display: block; padding: 0.9rem 1rem; margin: 0.4rem 0; font-size: 1.05rem; border: 1px solid rgba(197, 160, 89, 0.4); border-radius: 0.6rem; }
+.drifter-panel.hand-active .drifter-actions button { padding: 0.9rem 1.4rem; font-size: 1.05rem; }
+
+/* The Hand of Time is over it: it shivers in the light, ready to be pinched. */
+.drifter-creature.creature-pointed::before { inset: -6%; background: radial-gradient(circle, rgba(255, 235, 170, 0.6), transparent 70%); }
+.drifter-creature.creature-pointed img { animation: creature-wriggle 0.9s ease-in-out infinite; }
+.drifter-creature.creature-wriggle img { animation: creature-wriggle 0.45s ease-in-out; }
+@keyframes creature-wriggle { 0%, 100% { transform: none; } 20% { transform: rotate(-14deg) scale(1.1); } 40% { transform: rotate(12deg) scale(0.94); } 60% { transform: rotate(-9deg); } 80% { transform: rotate(6deg); } }
+.drifter-creature[data-mode='dash'], .drifter-creature[data-mode='escape'] { cursor: grabbing; }
+
+@media (max-width: 40rem) { .drifter-roam { display: none; } }
+@media (prefers-reduced-motion: reduce) { .drifter-creature img { animation: none !important; } }

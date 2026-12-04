@@ -1,0 +1,49 @@
+/* Morvex's coin moth: wanders the treasury. Kiro Crew's file. */
+.gilded-moth {
+  position: fixed; left: 0; top: 0; z-index: 30; width: 6.5rem; pointer-events: none;
+  transform: translate(calc(var(--wx) * 1vw - 50%), calc(var(--wy) * 1vh - 50%));
+  transition: transform 2.6s cubic-bezier(0.45, 0.05, 0.4, 1);
+  filter: drop-shadow(0 0 4px rgba(255, 200, 90, 0.55));
+}
+.gilded-moth * { pointer-events: none; }
+.gm-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gm-svg g { transform-box: view-box; transform-origin: 0 0; }
+/* Seen from above at rest: wings slowly open and close, like breathing. */
+.gm-wing-front { animation: gm-rest 3.6s ease-in-out infinite; }
+.gm-wing-back { animation: gm-rest-back 3.6s ease-in-out infinite; }
+.gm-body { animation: gm-bob 3.6s ease-in-out infinite; }
+.gm-trail { opacity: 0; }
+@keyframes gm-rest { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.55); } }
+@keyframes gm-rest-back { 0%, 100% { transform: scaleX(0.9); } 50% { transform: scaleX(0.5); } }
+@keyframes gm-bob { 0%, 100% { transform: none; } 50% { transform: translateY(-1px); } }
+/* In flight: fast, uneven flutter, a looping path, and a trail of gold dust. */
+.gm-flying .gm-wing-front { animation: gm-flap 0.16s ease-in-out infinite alternate; }
+.gm-flying .gm-wing-back { animation: gm-flap 0.16s ease-in-out 0.04s infinite alternate; }
+.gm-flying .gm-arc { animation: gm-loop 2.6s ease-in-out; }
+.gm-flying .gm-trail { opacity: 1; }
+.gm-face-left .gm-svg { transform: rotate(-12deg); }
+.gm-face-right .gm-svg { transform: rotate(12deg); }
+@keyframes gm-flap { from { transform: scaleX(1); } to { transform: scaleX(0.12); } }
+@keyframes gm-loop { 0%, 100% { transform: none; } 30% { transform: translate(0.6rem, -2.5rem); } 60% { transform: translate(-0.8rem, -1.2rem); } }
+.gm-dust {
+  position: absolute; left: 50%; top: 60%; width: 3px; height: 3px; border-radius: 50%; opacity: 0;
+  background: #ffe29a; box-shadow: 0 6px 0 rgba(255, 220, 140, 0.7), -5px 14px 0 rgba(255, 220, 140, 0.5), 4px 22px 0 rgba(255, 220, 140, 0.35), -2px 30px 0 rgba(255, 220, 140, 0.2);
+}
+.gm-flying .gm-dust { animation: gm-dust 0.6s linear infinite; }
+@keyframes gm-dust { 0% { opacity: 0.9; transform: translateY(0); } 100% { opacity: 0; transform: translateY(12px); } }
+/* Morvex's turn: the registered studies sit exactly over the cutout and take its place while he turns. */
+.morvex-turn { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.2s ease; }
+.morvex-turn img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.morvex-turning .morvex-turn { opacity: 1; }
+.morvex-base { transition: opacity 0.2s ease; }
+.morvex-turning .morvex-base { opacity: 0; }
+.gm-paused, .gm-paused * { animation-play-state: paused !important; }
+@media (max-width: 40rem) { .gilded-moth { width: 3.5rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .gilded-moth { transition: none; }
+  .gilded-moth * { animation: none !important; }
+}
+
+/* Owner request (2026-12-03): no grey wash and no dot grid over the world. The Decay keeps its
+   caption, toggle, darkened edges, cracks and cobwebs. Override lives here so Kiro IDE's decay.css is untouched. */
+.decay-layer .decay-wash, .decay-layer .decay-dust { display: none; }

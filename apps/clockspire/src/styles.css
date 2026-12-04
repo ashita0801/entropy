@@ -1,28 +1,808 @@
+/* Clockspire. Palette: art bible section 2 (void obsidian, velvet violet-black, antique gold,
+   restrained Turning cyan and Nyxara violet). */
 :root {
   color-scheme: dark;
+  --obsidian: #07090d;
+  --velvet: #160d24;
+  --gold: #c5a059;
+  --gold-text: #d9bf86;
+  --silver: #8a9ea7;
+  --cyan: #00f0ff;
+  --violet: #a855f7;
+  --crimson: #dc2626;
+  --ink: #ebe5d6;
+  --ink-muted: #aaa396;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
   font-family: system-ui, sans-serif;
-  background: #0e0d14;
-  color: #e8e3d4;
+  color: var(--ink);
+  background: var(--obsidian);
 }
-body { margin: 0; }
-.app { max-width: 48rem; margin: 0 auto; padding: 1.5rem; display: grid; gap: 1rem; }
-h1 { margin: 0; letter-spacing: 0.08em; color: #d9b66b; }
-.tagline { margin: 0.25rem 0 0; color: #a39d8f; }
-.panel { border: 1px solid #2c2838; border-radius: 0.5rem; padding: 1rem; background: #15131d; }
-.panel h2 { margin-top: 0; font-size: 1.05rem; }
-fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
-input, select, button { font: inherit; padding: 0.35rem 0.5rem; border-radius: 0.3rem; border: 1px solid #3b3550; background: #1d1a27; color: inherit; }
-button { cursor: pointer; background: #2a2440; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(70rem 36rem at 75% -8%, rgba(88, 52, 140, 0.3), transparent 62%),
+    radial-gradient(50rem 30rem at -10% 35%, rgba(0, 240, 255, 0.05), transparent 60%),
+    radial-gradient(40rem 30rem at 110% 85%, rgba(197, 160, 89, 0.06), transparent 60%),
+    linear-gradient(180deg, #0b0b15 0%, var(--obsidian) 60%);
+  background-attachment: fixed;
+}
+.app { max-width: 60rem; margin: 0 auto; padding: 1.5rem; display: grid; gap: 1.1rem; }
+
+h1, h2 { font-family: var(--serif); font-weight: 600; }
+h1 { margin: 0; font-size: clamp(2.1rem, 5vw, 2.9rem); letter-spacing: 0.08em; color: #dcbc72; text-shadow: 0 0 24px rgba(197, 160, 89, 0.25); }
+.tagline { margin: 0.3rem 0 0; color: var(--ink-muted); }
+.realm-kicker { margin: 0 0 0.15rem; font-size: 0.72rem; letter-spacing: 0.45em; color: var(--silver); }
+
+.panel {
+  border: 1px solid rgba(197, 160, 89, 0.22);
+  border-radius: 0.6rem;
+  padding: 1.1rem 1.2rem;
+  background: linear-gradient(180deg, rgba(22, 13, 36, 0.74), rgba(10, 11, 18, 0.88));
+  box-shadow: inset 0 1px 0 rgba(197, 160, 89, 0.08), 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+.panel h2 { margin: 0 0 0.75rem; font-size: 1.15rem; letter-spacing: 0.04em; color: var(--gold-text); }
+
+*, *::before, *::after { box-sizing: border-box; }
+/* min-width: 0 stops a fieldset growing to fit its widest option and spilling out of its column. */
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.4rem; min-width: 0; }
+fieldset > input, fieldset > select { max-width: 100%; min-width: 0; }
+.row > select { flex: 1 1 10rem; min-width: 0; max-width: 100%; }
+/* Panels never grow wider than their column, whatever their widest select or date input. */
+.realm-column > * { min-width: 0; max-width: 100%; }
+input, select { max-width: 100%; }
+select { text-overflow: ellipsis; }
+input, select, button {
+  font: inherit;
+  padding: 0.4rem 0.55rem;
+  border-radius: 0.35rem;
+  border: 1px solid rgba(138, 158, 167, 0.35);
+  background: rgba(7, 9, 13, 0.72);
+  color: inherit;
+}
+button { cursor: pointer; background: #22183a; border-color: rgba(197, 160, 89, 0.38); }
+button:hover:not(:disabled) { border-color: rgba(197, 160, 89, 0.7); }
 button:disabled, input:disabled, select:disabled { opacity: 0.5; cursor: not-allowed; }
-input[type='range'] { width: 100%; }
-.items { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+input[type='range'] { width: 100%; box-sizing: border-box; accent-color: var(--gold); }
+.items { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
 .items li { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .item-title { flex: 1 1 12rem; }
-.meta { color: #a39d8f; font-size: 0.9em; }
-.badge { font-size: 0.8em; padding: 0.1rem 0.4rem; border-radius: 0.3rem; background: #2c2838; }
+.meta { color: var(--ink-muted); font-size: 0.9em; }
+.badge { font-size: 0.8em; padding: 0.1rem 0.45rem; border-radius: 0.3rem; background: #2a2236; }
 .badge.overdue { background: #5a1f2a; }
 .message.error { color: #ff9b9b; }
 .message.ok { color: #9be3b0; }
-.chronicle { margin: 0; padding-left: 1.25rem; color: #c8c2b2; }
-.empty, footer { color: #a39d8f; }
-:focus-visible { outline: 2px solid #d9b66b; outline-offset: 2px; }
+.message.info { color: #c9d4e8; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.world-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 1rem; font-size: 0.9rem; }
+.world-controls .world-mode { margin: 0; flex: 1 1 18rem; }
+.world-actions, .world-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.world-confirm p { margin: 0; flex-basis: 100%; }
+.chronicle { margin: 0; padding-left: 1.25rem; color: #cbc4b4; }
+.empty, footer { color: var(--ink-muted); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Header and the ambient Null (negative space; never competes with content) */
+.app-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding-top: 0.5rem; }
+.app-header h1:focus { outline: none; }
+/* Focus is moved here after the Threshold (tabindex -1, not interactive), so no ring is needed. */
+.app-header h1:focus-visible { outline: none; }
+.character { pointer-events: none; }
+.null-ambient {
+  display: block;
+  width: 4.75rem;
+  height: auto;
+  flex: none;
+  filter: drop-shadow(0 0 14px rgba(138, 158, 167, 0.12));
+}
+
+/* The Threshold */
+.threshold {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  border-radius: 0.8rem;
+  background:
+    radial-gradient(28rem 30rem at 22% 60%, rgba(168, 85, 247, 0.18), transparent 70%),
+    linear-gradient(90deg, rgba(7, 9, 13, 0.35) 0%, rgba(7, 9, 13, 0.7) 42%, rgba(7, 9, 13, 0.9) 100%),
+    var(--threshold-scene) center 30% / cover no-repeat,
+    var(--obsidian);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 80px rgba(7, 9, 13, 0.8);
+}
+.threshold-atmosphere { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.mote {
+  position: absolute;
+  bottom: -0.5rem;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #f3dca6;
+  box-shadow: 0 0 6px rgba(243, 220, 166, 0.85);
+  opacity: 0;
+  animation: mote-rise 16s linear infinite;
+}
+.mote:nth-child(3n) { background: #d9b8ff; box-shadow: 0 0 6px rgba(168, 85, 247, 0.9); }
+.corner { position: absolute; width: 2.25rem; height: 2.25rem; }
+.corner.tl { top: 0.5rem; left: 0.5rem; }
+.corner.tr { top: 0.5rem; right: 0.5rem; transform: rotate(90deg); }
+.corner.br { bottom: 0.5rem; right: 0.5rem; transform: rotate(180deg); }
+.corner.bl { bottom: 0.5rem; left: 0.5rem; transform: rotate(270deg); }
+
+.threshold-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(15rem, 21rem) 1fr;
+  gap: 2.25rem;
+  align-items: end;
+  padding: 2.25rem 2.5rem 0;
+}
+/* An archive-window arch (echoing Tick's perch), cropped to knee height; the robe dissolves into
+   the scene. The elliptical top keeps her hood, face and grimoire inside the frame. */
+.threshold-figure {
+  aspect-ratio: 528 / 780; /* matches nyxara.webp exactly, so nothing is cropped */
+  overflow: hidden;
+  border: 1px solid rgba(197, 160, 89, 0.6);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 7rem 7rem 0 0;
+  box-shadow: 0 0 48px rgba(168, 85, 247, 0.22);
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent);
+}
+.threshold-text { align-self: center; display: grid; gap: 1rem; padding-bottom: 2.25rem; max-width: 34rem; }
+.threshold-text h2 {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+.gold-divider { width: 12rem; height: 1rem; display: block; }
+.dialogue { margin: 0; }
+.dialogue blockquote { margin: 0; }
+.dialogue blockquote p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  line-height: 1.45;
+  color: #f3ecff;
+  text-shadow: 0 2px 14px rgba(7, 9, 13, 0.9);
+}
+.dialogue figcaption { margin-top: 0.6rem; color: #c9bfd9; font-size: 0.9rem; letter-spacing: 0.06em; }
+.threshold-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; padding-top: 0.25rem; }
+.threshold-actions button { min-height: 2.75rem; padding: 0.55rem 1.15rem; font-size: 1rem; letter-spacing: 0.03em; }
+#threshold-enter {
+  background: linear-gradient(180deg, #3e2a62, #26183f);
+  border-color: rgba(197, 160, 89, 0.75);
+  color: #fbf4e2;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.25);
+}
+#threshold-skip { background: rgba(7, 9, 13, 0.6); border-color: rgba(138, 158, 167, 0.55); }
+.threshold-actions button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+/* Nyxara */
+.nyxara { position: relative; display: block; }
+.nyxara-art { display: block; width: 100%; height: auto; }
+.nyxara-grimoire-glow {
+  position: absolute;
+  /* Over the open grimoire in nyxara.webp (canonical #50 crop). */
+  left: 78%;
+  top: 62%;
+  width: 40%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 140, 0.32), rgba(168, 85, 247, 0.14) 45%, transparent 70%);
+  mix-blend-mode: screen;
+  animation: grimoire-breathe 7s ease-in-out infinite;
+}
+.nyxara.is-historical { filter: saturate(0.75) drop-shadow(0 0 14px rgba(0, 240, 255, 0.35)); }
+
+/* Active tasks with Tick perched beside them */
+.tasks-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 11.5rem);
+  grid-template-areas: 'head tick' 'list tick';
+  grid-template-rows: auto 1fr;
+  column-gap: 1.4rem;
+  align-items: start;
+}
+.tasks-main { display: contents; }
+.tasks-main > h2 { grid-area: head; }
+.tasks-main > ul, .tasks-main > p { grid-area: list; }
+.tick-perch { grid-area: tick; }
+.tick {
+  position: relative;
+  overflow: hidden;
+  border-radius: 45% 45% 0.75rem 0.75rem / 30% 30% 0.75rem 0.75rem;
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 600ms ease, border-color 600ms ease, filter 600ms ease;
+}
+.tick-art { display: block; width: 100%; height: auto; }
+.tick-eye-glow, .tick-heart-glow {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  transition: opacity 600ms ease;
+}
+/* Positions measured on tick.webp (canonical #10 crop): eye 21.6% / 9.8%, chest mainspring 28.4% / 42.7%. */
+.tick-eye-glow { left: 21.6%; top: 9.8%; width: 10%; background: radial-gradient(circle, rgba(0, 240, 255, 0.6), transparent 70%); opacity: 0.3; }
+.tick-heart-glow { left: 28.4%; top: 42.7%; width: 22%; background: radial-gradient(circle, rgba(0, 240, 255, 0.55), transparent 70%); opacity: 0.25; }
+.tick-idle { filter: saturate(0.85) brightness(0.92); }
+.tick-alert { border-color: rgba(0, 240, 255, 0.5); box-shadow: 0 0 22px rgba(0, 240, 255, 0.2), 0 12px 28px rgba(0, 0, 0, 0.5); }
+.tick-alert .tick-eye-glow { opacity: 0.9; animation: tick-watch 5s ease-in-out infinite; }
+/* Shown only for an accepted TaskCompleted event (selectTickCue); two pulses, then steady. */
+.tick-acknowledged { border-color: rgba(197, 160, 89, 0.85); box-shadow: 0 0 24px rgba(197, 160, 89, 0.25), 0 12px 28px rgba(0, 0, 0, 0.5); }
+.tick-acknowledged .tick-heart-glow { opacity: 0.95; animation: tick-heart-pulse 1.4s ease-in-out 2; }
+.tick-concerned { border-color: rgba(220, 38, 38, 0.5); filter: saturate(0.75); }
+.tick-concerned .tick-eye-glow { opacity: 0.6; }
+
+@keyframes mote-rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0.75; }
+  85% { opacity: 0.45; }
+  100% { transform: translate(1.5rem, -34rem); opacity: 0; }
+}
+@keyframes grimoire-breathe { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+@keyframes tick-watch { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+@keyframes tick-heart-pulse { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.45; } }
+
+/* ===== Full-bleed Clockspire environment (behind a readable, composed interface) ===== */
+:root {
+  --realm-accent: #c5a059;
+  --realm-glow: rgba(0, 240, 255, 0.14);
+  --realm-surface: linear-gradient(180deg, rgba(22, 13, 36, 0.72), rgba(10, 11, 18, 0.86));
+  --realm-line: rgba(197, 160, 89, 0.3);
+}
+.app { max-width: 84rem; position: relative; isolation: isolate; }
+.world-backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; transition: filter 900ms ease; }
+.backdrop-art {
+  position: absolute; inset: -2%;
+  background: image-set(url('./assets/env/clockspire-panorama-960.webp') 1x, url('./assets/env/clockspire-panorama.webp') 2x) center 30% / cover no-repeat;
+  opacity: 0.22;
+  filter: blur(4px) saturate(0.8);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 85%);
+}
+.backdrop-rings {
+  position: absolute; left: 50%; top: 38%; width: 140vmax; height: 140vmax;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, transparent 0 9vmax, rgba(197, 160, 89, 0.07) 9vmax calc(9vmax + 1px)),
+    conic-gradient(from 0deg, transparent 0 20deg, rgba(0, 240, 255, 0.05) 20deg 21deg, transparent 21deg 140deg, rgba(197, 160, 89, 0.06) 140deg 141deg, transparent 141deg);
+  animation: clockspire-turn 240s linear infinite;
+}
+.backdrop-dust {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(243, 220, 166, 0.7), transparent),
+    radial-gradient(1px 1px at 33% 68%, rgba(217, 184, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 58% 14%, rgba(0, 240, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 76% 52%, rgba(243, 220, 166, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 90% 84%, rgba(217, 184, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 44% 92%, rgba(243, 220, 166, 0.5), transparent);
+  background-size: 38rem 38rem;
+  animation: clockspire-dust 90s linear infinite;
+  opacity: 0.8;
+}
+/* Time you can feel: subtle light changes driven by the Observatory position. */
+.time-past .world-backdrop { filter: saturate(0.35) brightness(0.8) contrast(0.95); }
+.time-future .world-backdrop { filter: sepia(0.45) saturate(1.3) hue-rotate(-12deg) brightness(1.05); }
+.time-past .panel { filter: saturate(0.7); }
+.time-future .panel { box-shadow: inset 0 1px 0 rgba(245, 158, 11, 0.25), 0 14px 32px rgba(0, 0, 0, 0.35); }
+
+.realm-grid { display: grid; grid-template-columns: minmax(18rem, 25rem) minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+.realm-column { display: grid; gap: 1.1rem; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.note { color: var(--ink-muted); font-size: 0.9rem; }
+button, input, select { min-height: 2.5rem; }
+.reschedule { display: inline-flex; gap: 0.4rem; flex-basis: 100%; }
+.bill { color: #f5c35b; }
+.badge.due-now, .badge.due-soon { background: #123a44; color: #9ff4ff; }
+.projected-fees { grid-column: 1 / -1; border-top: 1px dashed rgba(245, 158, 11, 0.5); margin-top: 0.75rem; padding-top: 0.5rem; color: #f8d79a; }
+.projected-fees h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+
+/* Drifters: wisps of postponed time, each bound to a real task */
+.drifter-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.drifter {
+  position: relative; width: 100%; text-align: left; display: grid; gap: 0.2rem;
+  padding: 0.8rem 0.9rem 0.8rem 3rem; border-radius: 1rem;
+  background: radial-gradient(circle at 1.4rem 50%, rgba(0, 240, 255, 0.22), transparent 3rem), rgba(10, 14, 24, 0.8);
+  border-color: rgba(0, 240, 255, 0.35);
+}
+/* Canonical Drifter art (#13): a parchment wisp, one per postponed task. */
+.drifter { padding-left: 4.2rem; min-height: 4.2rem; }
+.drifter-wisp {
+  position: absolute; left: 0.6rem; top: 50%; width: 3rem; height: 3rem; transform: translateY(-50%);
+  border-radius: 50%; object-fit: cover; border: 1px solid rgba(0, 240, 255, 0.45);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
+  animation: drifter-float 5s ease-in-out infinite;
+}
+.drifter-overdue { border-color: rgba(220, 38, 38, 0.55); }
+.drifter-overdue .drifter-wisp { border-color: rgba(220, 38, 38, 0.7); box-shadow: 0 0 14px rgba(220, 38, 38, 0.6); }
+.drifter-pointed { box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.55), 0 0 26px rgba(0, 240, 255, 0.32); }
+.drifter-caught { box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.8), 0 0 28px rgba(0, 240, 255, 0.4); }
+.drifter-title { font-weight: 600; }
+.drifter-panel { margin-top: 0.9rem; padding: 0.9rem 1rem; border-radius: 0.6rem; border: 1px solid rgba(0, 240, 255, 0.35); background: rgba(0, 20, 28, 0.55); }
+.drifter-panel h3 { margin: 0 0 0.25rem; }
+.drifter-choice { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.35rem 0; }
+.drifter-choice input { min-height: auto; margin-top: 0.3rem; }
+.drifter-choice.unavailable { opacity: 0.55; }
+.drifter-date { display: grid; gap: 0.3rem; max-width: 14rem; }
+.drifter-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+
+/* The candle */
+.candle-flame { position: relative; width: 3rem; height: 5rem; margin: 0.5rem auto; }
+.candle-flame .wick { position: absolute; left: 50%; bottom: 0; width: 1.4rem; height: 2.2rem; transform: translateX(-50%); border-radius: 0.3rem 0.3rem 0.2rem 0.2rem; background: linear-gradient(180deg, #efe6d2, #b9a989); }
+.candle-flame .flame {
+  position: absolute; left: 50%; bottom: 2.1rem; width: 1.1rem; height: 2.2rem; margin-left: -0.55rem;
+  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%; transform-origin: 50% 100%;
+  background: radial-gradient(ellipse at 50% 75%, #fff6d0, #f8b84e 45%, rgba(220, 90, 20, 0.6) 70%, transparent 75%);
+  box-shadow: 0 0 24px rgba(248, 184, 78, 0.6);
+  animation: candle-flicker 2.4s ease-in-out infinite;
+}
+.candle-flame.listening .wick { box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.35); }
+meter { width: 8rem; }
+
+/* Tier 4: Tick's lines, gold seals and the Conscious Choice */
+.tick-line { margin: 0.6rem 0 0; font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: #d9cfa8; }
+.tick-reaction { margin: 0.25rem 0 0; font-size: 0.85rem; color: var(--gold-text); }
+.seal {
+  display: inline-block; width: 1.05rem; height: 1.05rem; margin-right: 0.45rem; vertical-align: -0.15rem; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff1b8, #d4a73c 45%, #8a6420 75%);
+  box-shadow: 0 0 10px rgba(212, 167, 60, 0.7), inset 0 0 0 2px rgba(120, 80, 20, 0.6);
+}
+.conscious-entry { text-align: center; border-color: rgba(197, 160, 89, 0.45); }
+.choice-lede { font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: #e7dcc0; }
+.conscious-choice legend { font-family: var(--serif); font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--gold-text); }
+.choice-act { font-size: 0.8rem; letter-spacing: 0.3em; color: var(--ink-muted); margin-left: 0.5rem; }
+.choice-option { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.4rem 0; }
+.choice-option input { min-height: auto; margin-top: 0.3rem; }
+.choice-confirm { padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid rgba(212, 167, 60, 0.45); background: rgba(40, 28, 8, 0.4); display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.choice-confirm p { flex-basis: 100%; margin: 0 0 0.25rem; }
+.choice-quiet { text-align: center; padding: 2.5rem 1.5rem; }
+.closing-line { font-family: var(--serif); font-size: clamp(1.3rem, 3vw, 1.9rem); color: #f3e7c4; letter-spacing: 0.03em; text-shadow: 0 0 24px rgba(197, 160, 89, 0.35); animation: closing-arrive 2.4s ease-out both; }
+/* After the choice, the observatory settles: the rings slow, the dust stills, the light softens. */
+.choice-complete .backdrop-rings { animation-duration: 900s; opacity: 0.6; }
+.choice-complete .backdrop-dust { animation-duration: 400s; opacity: 0.5; }
+.choice-complete .null-ambient { opacity: 0.35; transition: opacity 3s ease; }
+@keyframes closing-arrive { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+
+/* ===== Visual pass 2: hero scene, framed glass, calm task cards, instrument tabs ===== */
+body { overflow-x: clip; }
+/* The realm opens on its canonical panorama, crisp and bright, fading into the page. */
+.app-header { position: relative; min-height: clamp(16rem, 44vh, 30rem); align-items: flex-end; padding-bottom: 1.5rem; }
+/* The hero covers exactly the header and fades to obsidian (body clips any horizontal spill). */
+.app-header::before {
+  content: ''; position: absolute; z-index: -1; top: -1.5rem; bottom: -2rem; left: 50%; width: 100vw; transform: translateX(-50%);
+  background:
+    linear-gradient(180deg, rgba(7, 9, 13, 0.1) 0%, rgba(7, 9, 13, 0.05) 45%, rgba(7, 9, 13, 0.8) 85%, var(--obsidian) 100%),
+    image-set(url('./assets/env/clockspire-panorama-960.webp') 1x, url('./assets/env/clockspire-panorama.webp') 2x) center 40% / cover no-repeat;
+}
+.app-header h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); text-shadow: 0 2px 30px rgba(7, 9, 13, 0.9), 0 0 40px rgba(197, 160, 89, 0.35); }
+.app-header .tagline { color: #ece3cc; text-shadow: 0 1px 12px rgba(7, 9, 13, 0.95); font-size: 1.05rem; }
+.null-ambient { width: 6rem; }
+
+/* Framed glass: lighter surfaces with antique-gold corner brackets. */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(20, 13, 34, 0.62), rgba(9, 10, 17, 0.78));
+  backdrop-filter: blur(8px) saturate(1.1);
+  border-color: rgba(197, 160, 89, 0.18);
+}
+.panel::before, .panel::after {
+  content: ''; position: absolute; width: 1.1rem; height: 1.1rem; pointer-events: none;
+  border-color: rgba(212, 175, 95, 0.75); border-style: solid; border-width: 0;
+}
+.panel::before { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 0.6rem; }
+.panel::after { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 0.6rem; }
+.panel .panel::before, .panel .panel::after { display: none; }
+
+/* Task cards: one readable line of facts, one primary action, the rest behind "More". */
+#active-tasks { gap: 0.6rem; }
+#active-tasks li.task-card {
+  display: grid; gap: 0.5rem; padding: 0.75rem 0.9rem; border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(197, 160, 89, 0.14);
+  border-left: 3px solid rgba(0, 240, 255, 0.35);
+}
+#active-tasks li.task-card.overdue { border-left-color: rgba(220, 38, 38, 0.8); }
+#active-tasks li.task-card.due-due-soon, #active-tasks li.task-card.due-due-now { border-left-color: rgba(0, 240, 255, 0.85); }
+.task-head { display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; align-items: baseline; justify-content: space-between; }
+.task-head .item-title { font-weight: 600; font-size: 1.02rem; flex: 1 1 14rem; }
+.task-meta { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.badge.importance-3 { background: rgba(197, 160, 89, 0.22); color: #f2d99a; }
+.badge.importance-2 { background: rgba(138, 158, 167, 0.18); }
+.badge.importance-1 { background: rgba(138, 158, 167, 0.1); color: var(--ink-muted); }
+.task-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.task-actions button, .task-more summary { min-height: 2.25rem; padding: 0.3rem 0.8rem; font-size: 0.92rem; }
+button.primary { background: linear-gradient(180deg, #3e2a62, #26183f); border-color: rgba(197, 160, 89, 0.7); color: #fbf4e2; }
+.task-more { position: relative; }
+.task-more summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; border-radius: 0.35rem;
+  border: 1px solid rgba(138, 158, 167, 0.35); background: rgba(7, 9, 13, 0.6);
+}
+.task-more summary::-webkit-details-marker { display: none; }
+.task-more summary::after { content: '▾'; margin-left: 0.4rem; font-size: 0.75em; opacity: 0.7; }
+.task-more[open] summary { border-color: rgba(197, 160, 89, 0.7); }
+.task-more-body { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.45rem; }
+.task-more summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Instruments: one panel, three tabs. */
+.instruments { padding-top: 0.75rem; }
+.instrument-tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid rgba(197, 160, 89, 0.25); margin-bottom: 0.9rem; }
+.instrument-tabs button {
+  flex: 1; min-height: 2.6rem; border: 0; border-bottom: 2px solid transparent; border-radius: 0.35rem 0.35rem 0 0;
+  background: transparent; color: var(--ink-muted); font-family: var(--serif); letter-spacing: 0.04em;
+}
+.instrument-tabs button.active { color: var(--gold-text); border-bottom-color: var(--gold); background: rgba(197, 160, 89, 0.08); }
+.instruments .panel { border: 0; background: none; box-shadow: none; padding: 0; backdrop-filter: none; }
+.instruments .panel > h2 { display: none; }
+
+/* ===== Visual pass 3: the realm as one composed scene ===== */
+.realm-scene { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem 2rem; min-height: clamp(22rem, 62vh, 40rem); }
+.realm-scene .app-title { align-self: end; max-width: 38rem; }
+.tick-speech {
+  position: relative; margin-top: 1.25rem; padding: 0.75rem 1rem; max-width: 26rem; border-radius: 0.75rem;
+  background: rgba(7, 9, 13, 0.72); border: 1px solid rgba(0, 240, 255, 0.35); backdrop-filter: blur(6px);
+}
+.tick-speech::after {
+  content: ''; position: absolute; right: -0.55rem; bottom: 1.1rem; width: 1rem; height: 1rem; transform: rotate(45deg);
+  background: rgba(7, 9, 13, 0.85); border-top: 1px solid rgba(0, 240, 255, 0.35); border-right: 1px solid rgba(0, 240, 255, 0.35);
+}
+.tick-speech .tick-line { margin: 0; font-size: 1.05rem; color: #e9f6ff; }
+.scene-cast { position: relative; display: flex; align-items: flex-end; gap: 0; min-height: 22rem; }
+/* Nyxara stands in the cathedral: no card, her robe dissolves into the scene. */
+.scene-nyxara { width: clamp(13rem, 19vw, 17.5rem); filter: drop-shadow(0 0 40px rgba(168, 85, 247, 0.35)); }
+/* The ellipse reaches full transparency inside the image box, so no rectangular edge can show. */
+.scene-nyxara .nyxara-art {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 46%, #000 58%, rgba(0, 0, 0, 0.6) 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 46%, #000 58%, rgba(0, 0, 0, 0.6) 78%, transparent 100%);
+}
+.scene-nyxara .nyxara-grimoire-glow { display: none; }
+/* Tick perches at her side, in a round brass frame. */
+.scene-tick {
+  position: absolute; left: -5.5rem; bottom: 0.5rem; width: 8.5rem; aspect-ratio: 1;
+  border-radius: 50% !important; border: 2px solid rgba(197, 160, 89, 0.75) !important;
+  box-shadow: 0 0 0 4px rgba(7, 9, 13, 0.7), 0 0 30px rgba(0, 240, 255, 0.25), 0 14px 30px rgba(0, 0, 0, 0.6) !important;
+}
+.scene-tick .tick-art { width: 100%; height: 100%; object-fit: cover; object-position: 22% 30%; }
+.scene-tick .tick-eye-glow, .scene-tick .tick-heart-glow { display: none; }
+.scene-tick.tick-concerned { border-color: rgba(220, 38, 38, 0.8) !important; }
+.scene-tick.tick-alert { border-color: rgba(0, 240, 255, 0.8) !important; }
+.realm-scene .null-ambient { position: absolute; right: -1rem; top: -1rem; width: 4.5rem; opacity: 0.8; }
+
+/* The Ledger of Hours: tasks as numbered entries under gold rules. */
+.tasks-panel { display: block; }
+.ledger-kicker { margin: 0; font-size: 0.72rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--silver); }
+#active-tasks { counter-reset: ledger; }
+#active-tasks li.task-card { counter-increment: ledger; padding-left: 3.4rem; position: relative; }
+#active-tasks li.task-card::before {
+  content: counter(ledger, upper-roman); position: absolute; left: 0.9rem; top: 0.8rem; width: 1.8rem; text-align: center;
+  font-family: var(--serif); font-size: 1.05rem; color: var(--gold-text); opacity: 0.85;
+}
+
+@media (max-width: 60rem) {
+  .realm-scene { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .scene-cast { justify-content: flex-end; min-height: 0; }
+  .scene-nyxara { display: none; }
+  .scene-tick { position: relative; left: auto; bottom: auto; width: 6.5rem; }
+  .tick-speech::after { display: none; }
+}
+
+/* Hand of Time */
+.hand-video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.hand-status[data-hand='pinch'] { color: var(--cyan); }
+.hand-targets { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0.25rem 0 0; }
+.hand-targets li { padding: 0.25rem 0.6rem; border-radius: 1rem; border: 1px solid rgba(0, 240, 255, 0.25); font-size: 0.85rem; }
+.hand-targets li.pointed { border-color: var(--cyan); box-shadow: 0 0 12px rgba(0, 240, 255, 0.35); }
+.hand-targets li.held { background: rgba(0, 240, 255, 0.2); border-color: var(--cyan); }
+
+@keyframes clockspire-turn { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes clockspire-dust { to { background-position: 38rem -38rem; } }
+@keyframes drifter-float { 0%, 100% { transform: translate(0, -50%); } 50% { transform: translate(0.15rem, -62%); } }
+@keyframes candle-flicker { 0%, 100% { opacity: 1; } 45% { opacity: 0.85; } 60% { opacity: 0.95; } }
+
+@media (max-width: 60rem) {
+  .realm-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 40rem) {
+  .app { padding: 1rem; }
+  .null-ambient { width: 3.25rem; }
+  .threshold {
+    background:
+      linear-gradient(180deg, rgba(7, 9, 13, 0.35) 0%, rgba(7, 9, 13, 0.82) 48%, rgba(7, 9, 13, 0.95) 100%),
+      var(--threshold-scene) center top / cover no-repeat,
+      var(--obsidian);
+  }
+  .threshold-stage { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem 1.25rem 0; }
+  .threshold-figure { width: min(15rem, 72%); justify-self: center; aspect-ratio: 528 / 660; border-radius: 50% 50% 0 0 / 5rem 5rem 0 0; }
+  .threshold-text { padding-bottom: 1.5rem; }
+  /* Heading and Tick share a band; the task list gets the full width below. */
+  .tasks-panel { grid-template-columns: minmax(0, 1fr) 5rem; grid-template-areas: 'head tick' 'list list'; grid-template-rows: auto auto; row-gap: 0.75rem; }
+  .tasks-main > h2 { align-self: center; }
+}
+
+/* ===== Visual pass 4: the interface belongs to the observatory ===== */
+:root {
+  --brass: #b08a4a;
+  --brass-dim: rgba(176, 138, 74, 0.32);
+  --midnight: #0b1230;
+  --parchment-ink: #efe4c8;
+  --text-body: 1.02rem;
+}
+body { font-size: var(--text-body); line-height: 1.55; }
+.app { max-width: min(96rem, 100%); padding-inline: clamp(1rem, 3vw, 3rem); gap: 1.6rem; }
+
+/* The cathedral stays present for the whole scroll: sharper, brighter, vignetted rather than blurred. */
+.backdrop-art { opacity: 0.55; filter: blur(1px) saturate(0.95) brightness(0.85); -webkit-mask-image: none; mask-image: none; }
+.world-backdrop::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, transparent 30%, rgba(7, 9, 13, 0.72) 100%),
+    linear-gradient(180deg, rgba(11, 18, 48, 0.25), rgba(7, 9, 13, 0.55));
+}
+/* Light shafts from the cathedral windows, very slow. */
+.world-backdrop::before {
+  content: ''; position: absolute; inset: -10% -20%; z-index: 1;
+  background: repeating-linear-gradient(105deg, transparent 0 14vw, rgba(243, 220, 166, 0.035) 14vw 17vw, transparent 17vw 31vw);
+  animation: shaft-drift 60s ease-in-out infinite alternate;
+}
+
+/* Typography hierarchy */
+.panel h2, .observatory-head h2, .lens-head h2 {
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: 0.06em; color: var(--gold-text);
+  text-shadow: 0 1px 10px rgba(7, 9, 13, 0.9);
+}
+.ledger-kicker, .realm-kicker { font-size: 0.78rem; color: #b9c3d6; }
+.note, .meta { font-size: 0.95rem; }
+.badge { font-size: 0.82rem; letter-spacing: 0.03em; padding: 0.15rem 0.55rem; border-radius: 1rem; }
+
+/* Materials instead of boxes: a lacquered midnight plate with a brass rule on top, no side borders. */
+.panel {
+  border: 0; border-radius: 0.25rem;
+  background:
+    linear-gradient(180deg, rgba(197, 160, 89, 0.07), transparent 3rem),
+    linear-gradient(180deg, rgba(14, 18, 40, 0.72), rgba(8, 9, 16, 0.8));
+  backdrop-filter: blur(6px) saturate(1.05);
+  box-shadow: inset 0 1px 0 rgba(197, 160, 89, 0.55), inset 0 -1px 0 rgba(197, 160, 89, 0.12), 0 18px 40px rgba(0, 0, 0, 0.45);
+  padding: clamp(1rem, 1.6vw, 1.5rem);
+}
+.panel::before, .panel::after {
+  width: 0.55rem; height: 0.55rem; border: 0; border-radius: 50%;
+  top: -0.27rem; bottom: auto;
+  background: radial-gradient(circle at 35% 30%, #f6dea0, #a37a35 60%, #4a3414);
+  box-shadow: 0 0 6px rgba(197, 160, 89, 0.5);
+}
+.panel::before { left: 1rem; }
+.panel::after { right: 1rem; left: auto; }
+
+/* Controls in the realm's materials, never browser defaults. */
+input, select {
+  background: rgba(5, 7, 14, 0.7); border: 0; border-bottom: 1px solid var(--brass-dim);
+  border-radius: 0.2rem 0.2rem 0 0; color: var(--parchment-ink); color-scheme: dark;
+}
+input:focus-visible, select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; border-bottom-color: var(--gold); }
+select {
+  appearance: none; -webkit-appearance: none; padding-right: 2rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-position: calc(100% - 1rem) 55%, calc(100% - 0.65rem) 55%;
+  background-size: 0.35rem 0.35rem; background-repeat: no-repeat;
+}
+option { background: #0d1124; color: var(--parchment-ink); }
+button {
+  background: linear-gradient(180deg, rgba(40, 32, 66, 0.92), rgba(20, 16, 36, 0.92));
+  border: 1px solid rgba(197, 160, 89, 0.45); color: var(--parchment-ink); letter-spacing: 0.02em;
+}
+button.primary, #new-task button[type='submit'] {
+  background: linear-gradient(180deg, #d9b871, #a4803c 55%, #7a5a24); color: #1a1208; font-weight: 600;
+  border-color: #f0d99a; text-shadow: 0 1px 0 rgba(255, 240, 200, 0.4);
+}
+button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+label { color: #cfc6b0; font-size: 0.92rem; letter-spacing: 0.02em; }
+
+/* The Archivist's writing desk */
+.instruments {
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(243, 220, 166, 0.08), transparent 70%),
+    linear-gradient(180deg, rgba(34, 22, 14, 0.82), rgba(14, 10, 10, 0.9));
+}
+#new-task fieldset { gap: 0.5rem; }
+#new-task input, #new-task select { background-color: rgba(239, 228, 200, 0.05); font-family: var(--serif); font-size: 1.02rem; }
+#new-task button[type='submit'] { margin-top: 0.6rem; min-height: 2.75rem; font-family: var(--serif); font-size: 1.05rem; }
+
+/* The Ledger of Hours: ruled entries, not cards. */
+.tasks-panel { padding-inline: clamp(1rem, 2vw, 2rem); }
+.tasks-panel h2 { font-size: clamp(1.4rem, 2vw, 1.8rem); margin-bottom: 1rem; }
+#active-tasks { gap: 0; }
+#active-tasks li.task-card {
+  border: 0; border-radius: 0; background: none;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.18);
+  box-shadow: inset 3px 0 0 rgba(0, 240, 255, 0.0);
+  padding: 0.95rem 0.5rem 0.95rem 3.6rem;
+  transition: background 300ms ease;
+}
+#active-tasks li.task-card:first-child { border-top: 1px solid rgba(197, 160, 89, 0.35); }
+#active-tasks li.task-card:hover { background: rgba(197, 160, 89, 0.04); }
+#active-tasks li.task-card::before { font-size: 1.2rem; top: 0.95rem; }
+.task-head .item-title { font-family: var(--serif); font-size: 1.15rem; color: var(--parchment-ink); font-weight: 600; }
+/* Due soon: a cool cyan margin mark. Overdue: a deep crimson wash and a broken-seal numeral. */
+#active-tasks li.task-card.due-due-soon, #active-tasks li.task-card.due-due-now { box-shadow: inset 3px 0 0 rgba(0, 240, 255, 0.75); }
+#active-tasks li.task-card.overdue {
+  box-shadow: inset 3px 0 0 rgba(220, 38, 38, 0.85);
+  background: linear-gradient(90deg, rgba(120, 20, 30, 0.22), transparent 60%);
+}
+#active-tasks li.task-card.overdue::before { color: #ff9b9b; }
+.badge.overdue { background: rgba(220, 38, 38, 0.18); color: #ffb4b4; box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.6); }
+.badge.due-now, .badge.due-soon { background: rgba(0, 240, 255, 0.1); color: #a6f6ff; box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.45); }
+.bill { font-variant-numeric: tabular-nums; }
+
+/* Tick: the strongest presence. Larger, brass-ringed, with a slow breathing idle. */
+.scene-tick { width: clamp(9rem, 12vw, 12rem); left: -7rem; animation: tick-idle 6s ease-in-out infinite; }
+.scene-tick.tick-acknowledged { animation: tick-acknowledge 0.9s ease-out 2, tick-idle 6s ease-in-out 1.8s infinite; }
+.tick-speech { border: 0; border-left: 3px solid var(--cyan); border-radius: 0.2rem; background: linear-gradient(90deg, rgba(6, 14, 28, 0.88), rgba(6, 14, 28, 0.6)); }
+.tick-speech::after { display: none; }
+.tick-speech .tick-line { font-size: 1.12rem; }
+
+/* Drifters: the canonical parchment wisp is the creature, shown large; particles are only support. */
+.drifter-list { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.9rem; }
+.drifter {
+  min-height: 6.5rem; padding: 0.9rem 0.9rem 0.9rem 6.4rem; border-radius: 0.3rem;
+  border: 0; box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.28);
+  background: radial-gradient(circle at 3rem 50%, rgba(0, 240, 255, 0.18), transparent 4.5rem), rgba(6, 14, 26, 0.82);
+}
+.drifter-wisp {
+  left: 0.6rem; width: 5rem; height: 5rem; border: 0; border-radius: 0; object-fit: contain;
+  box-shadow: none; filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.55));
+  -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%); mask-image: radial-gradient(circle, #000 55%, transparent 72%);
+}
+.drifter-overdue { box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.5); }
+.drifter-overdue .drifter-wisp { filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.6)) hue-rotate(160deg) saturate(1.2); box-shadow: none; }
+.drifter-title { font-family: var(--serif); font-size: 1.08rem; }
+.drifter-pointed { box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.7), 0 0 26px rgba(0, 240, 255, 0.32); }
+.drifter-caught { box-shadow: inset 0 0 0 2px rgba(0, 240, 255, 0.9), 0 0 28px rgba(0, 240, 255, 0.4); }
+.drifter-panel { border: 0; border-left: 3px solid var(--cyan); border-radius: 0.2rem; }
+
+/* The candle: a ritual object on a brass holder, with its own pool of light. */
+.candle-flame {
+  width: 9rem; height: 12rem; margin: 1rem auto 0.5rem;
+  background: radial-gradient(ellipse 50% 45% at 50% 38%, rgba(248, 184, 78, 0.22), transparent 70%);
+}
+.candle-flame .wick {
+  width: 2.4rem; height: 5.2rem; bottom: 1.4rem; border-radius: 0.4rem 0.4rem 0.2rem 0.2rem;
+  background: linear-gradient(90deg, #cbbd9c, #f3ead4 45%, #b9a989);
+  box-shadow: inset 0 0.6rem 0.5rem -0.3rem rgba(255, 230, 170, 0.6);
+}
+.candle-flame::after {
+  content: ''; position: absolute; left: 50%; bottom: 0; width: 6.5rem; height: 1.6rem; transform: translateX(-50%);
+  border-radius: 50%; background: radial-gradient(ellipse at 50% 30%, #e7c27a, #a07a35 55%, #4a3414);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+}
+.candle-flame .flame { bottom: 6.5rem; width: 1.6rem; height: 3.4rem; margin-left: -0.8rem; box-shadow: 0 0 40px 8px rgba(248, 184, 78, 0.45); }
+.candle-flame.listening .wick { box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.45), inset 0 0.6rem 0.5rem -0.3rem rgba(255, 230, 170, 0.6); }
+
+/* The candle's task picker stays inside the desk on every width. */
+.candle .row:first-of-type { flex-wrap: nowrap; }
+.candle .row > select { flex: 1 1 0; width: 0; min-width: 0; }
+/* Radios and the "More" disclosure in the realm's materials. */
+input[type='radio'], input[type='checkbox'] { accent-color: var(--gold); width: 1.05rem; height: 1.05rem; }
+.task-more summary {
+  background: linear-gradient(180deg, rgba(40, 32, 66, 0.92), rgba(20, 16, 36, 0.92));
+  border-color: rgba(197, 160, 89, 0.45); color: var(--parchment-ink);
+}
+
+/* The Null grows only with recorded Conscious Choice events (presence comes from selectNullCue). */
+.realm-scene .null-ambient { transition: width 1.5s ease, filter 1.5s ease, opacity 1.5s ease; }
+.realm-scene .null-present { width: 6rem; filter: drop-shadow(0 0 22px rgba(138, 158, 167, 0.3)); }
+.realm-scene .null-defined { width: 7.5rem; opacity: 1; filter: drop-shadow(0 0 34px rgba(168, 85, 247, 0.35)); }
+.app:has(.null-defined) .world-backdrop::after {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, transparent 25%, rgba(4, 4, 10, 0.82) 100%),
+    linear-gradient(180deg, rgba(11, 18, 48, 0.3), rgba(7, 9, 13, 0.6));
+}
+
+/* Nyxara's presence: a soft violet aura that follows her expression cue (no new art, no new lines). */
+.scene-nyxara { transition: filter 900ms ease; }
+.scene-nyxara[data-expression='curious'] { filter: drop-shadow(0 0 46px rgba(0, 240, 255, 0.3)); }
+.scene-nyxara[data-expression='serious'] { filter: drop-shadow(0 0 46px rgba(168, 85, 247, 0.55)) saturate(0.9); }
+
+/* ===== Pass 5: cut-out characters on the shared CharacterStage (no frames, masks or borders) ===== */
+.tick, .scene-tick {
+  overflow: visible; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  aspect-ratio: auto; background: none; filter: none;
+}
+.scene-tick .tick-art { width: 100%; height: auto; object-fit: contain; }
+.scene-tick { width: clamp(10rem, 13vw, 13.5rem); left: -8.5rem; bottom: -0.5rem; animation: none; }
+.scene-tick.tick-acknowledged { animation: tick-acknowledge 0.9s ease-out 2; }
+/* Tick's state is told by the light behind him, not by a coloured ring. */
+.tick-alert .character-stage { --stage-aura: rgba(0, 220, 255, 0.42) !important; }
+.tick-concerned .character-stage { --stage-aura: rgba(220, 60, 50, 0.38) !important; }
+.tick-acknowledged .character-stage { --stage-aura: rgba(230, 190, 100, 0.5) !important; }
+.tick-idle { filter: none; }
+/* Tick's mainspring follows his state: steady at rest, quicker when alert, red when concerned, gold beats on acknowledgement. */
+.tick-alert .tick-heart { animation-duration: 1.6s; }
+.tick-concerned .tick-heart { --light: 255, 90, 70; animation-duration: 1.3s; }
+.tick-acknowledged .tick-heart { --light: 255, 210, 120; animation-duration: 0.9s; }
+.tick-idle .tick-heart { animation-duration: 3.2s; }
+
+.scene-nyxara { width: clamp(15rem, 21vw, 20rem); filter: none !important; }
+.scene-nyxara .nyxara-art { -webkit-mask-image: none; mask-image: none; }
+.scene-nyxara[data-expression='curious'] .character-stage { --stage-aura: rgba(80, 200, 255, 0.36) !important; }
+.scene-nyxara[data-expression='serious'] .character-stage { --stage-aura: rgba(150, 60, 230, 0.55) !important; }
+.nyxara.is-historical { filter: saturate(0.7); }
+.nyxara.is-historical .character-stage { --stage-aura: rgba(0, 200, 230, 0.3) !important; }
+
+/* The source art stops at her knees: let the robe fade into the floor instead of ending on a line. */
+.nyxara .stage-pose > img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+}
+.nyxara .stage-shadow { bottom: 2%; opacity: 0.6; }
+
+/* The Null: barely there, then more solid only with recorded choices. */
+.the-null { display: block; opacity: var(--null-opacity, 0.6); }
+.the-null .null-art { filter: drop-shadow(0 0 1px rgba(150, 160, 175, 0.25)); }
+.realm-scene .null-ambient { width: 5rem; top: -6rem; right: 0; }
+.realm-scene .null-present { width: 6.5rem; filter: none; }
+.realm-scene .null-defined { width: 8.5rem; filter: none; }
+
+/* The Threshold: Nyxara stands in the scene instead of inside an arch. */
+.threshold-figure {
+  aspect-ratio: auto; overflow: visible; border: 0; border-radius: 0; box-shadow: none;
+  -webkit-mask-image: none; mask-image: none; padding-bottom: 1.5rem;
+}
+
+/* Drifters: the parchment wisp creature, free of any circle. */
+.drifter-wisp {
+  -webkit-mask-image: none; mask-image: none; border-radius: 0; object-fit: contain;
+  filter: drop-shadow(0 0 1px rgba(160, 240, 255, 0.35)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
+}
+.drifter-overdue .drifter-wisp { filter: drop-shadow(0 0 1px rgba(255, 140, 140, 0.4)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5)) sepia(0.3) hue-rotate(-20deg); }
+
+@media (max-width: 60rem) {
+  .scene-tick { width: 8.5rem; left: auto; bottom: auto; }
+  /* Nyxara is hidden here, so the Null stands beside Tick instead of floating over his head. */
+  .realm-scene .null-ambient,
+  .realm-scene .null-present,
+  .realm-scene .null-defined { position: relative; top: auto; right: auto; order: -1; width: 4rem; margin-right: 0.25rem; align-self: flex-end; }
+}
+@media (max-width: 40rem) {
+  .scene-tick { width: 7rem; }
+  .threshold-figure { width: min(13rem, 62%); }
+}
+
+/* The Hand of Time status never shows an empty or unresolved target. */
+.hand-status { font-family: var(--serif); font-size: 1.05rem; }
+.hand-status:empty { display: none; }
+
+/* Completed entries read as faded ink. */
+#closed-tasks li { padding: 0.5rem 0; border-bottom: 1px solid rgba(197, 160, 89, 0.1); color: var(--ink-muted); }
+#closed-tasks .item-title { font-family: var(--serif); text-decoration: line-through; text-decoration-color: rgba(197, 160, 89, 0.45); }
+.chronicle li { padding: 0.2rem 0; }
+.chronicle time { font-variant-numeric: tabular-nums; color: var(--gold-text); margin-right: 0.4rem; }
+
+.realm-grid { grid-template-columns: minmax(19rem, 27rem) minmax(0, 1fr); gap: clamp(1rem, 2vw, 2rem); }
+@media (max-width: 60rem) {
+  .realm-grid { grid-template-columns: minmax(0, 1fr); }
+  .scene-tick { width: 7.5rem; left: auto; }
+}
+@media (max-width: 40rem) {
+  .drifter { padding-left: 5.2rem; }
+  .drifter-wisp { width: 4rem; height: 4rem; }
+  .candle-flame { transform: scale(0.85); }
+}
+
+@keyframes tick-idle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes tick-acknowledge { 0% { transform: scale(1); } 40% { transform: scale(1.06) rotate(-2deg); } 100% { transform: scale(1); } }
+@keyframes shaft-drift { to { transform: translateX(4vw); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .world-backdrop::before, .scene-tick { animation: none !important; }
+  .character, .character *, .threshold *, .tick, .nyxara { animation: none !important; transition: none !important; }
+  .mote { display: none; }
+  .backdrop-rings, .backdrop-dust, .drifter-wisp, .candle-flame .flame, .closing-line { animation: none; }
+  .world-backdrop { transition: none; }
+}

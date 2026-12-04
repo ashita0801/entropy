@@ -1,0 +1,35 @@
+/* The Observatory's finger line (owner 2026-12-04): three dots across the screen while the camera is on.
+   Touch the middle one, draw to the right one (one day forward) or the left one (one day back). Kiro Crew's file. */
+/* Owner: "overlapping visuals, dots far apart". The page behind is now veiled (it no longer shows through
+   under the dots and words), the three dots sit closer on one engraved track, and the words stay clear. */
+.finger-layer { position: fixed; inset: 0; z-index: 80; pointer-events: none;
+  background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(14, 16, 38, 0.9), rgba(3, 3, 10, 0.95) 75%); }
+.finger-layer::before { content: ''; position: absolute; left: 34%; right: 34%; top: 50%; height: 2px; translate: 0 -50%;
+  background: linear-gradient(90deg, rgba(243, 200, 106, 0.6), rgba(191, 244, 255, 0.6) 50%, rgba(243, 200, 106, 0.6)); opacity: 0.55; }
+.finger-layer::after { content: 'Your camera is on. Press Esc to stop.'; position: absolute; left: 50%; bottom: 8%; translate: -50% 0;
+  font-size: 0.85rem; letter-spacing: 0.04em; color: rgba(230, 222, 200, 0.7); }
+.finger-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.finger-dot { position: absolute; width: clamp(3.4rem, 9vmin, 5.4rem); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  border: 2px solid rgba(243, 200, 106, 0.75); background: radial-gradient(circle, rgba(243, 200, 106, 0.28), rgba(10, 12, 30, 0.35) 70%);
+  box-shadow: 0 0 24px rgba(243, 200, 106, 0.35); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.finger-dot-centre { border-color: rgba(191, 244, 255, 0.85); background: radial-gradient(circle, rgba(127, 233, 255, 0.32), rgba(10, 12, 30, 0.35) 70%);
+  animation: finger-call 1.8s ease-in-out infinite; }
+.finger-layer[data-phase='armed'] .finger-dot-centre { animation: none; box-shadow: 0 0 34px rgba(127, 233, 255, 0.85); }
+.finger-layer[data-phase='armed'] .finger-dot-left, .finger-layer[data-phase='armed'] .finger-dot-right { animation: finger-call 1s ease-in-out infinite; }
+.finger-layer[data-over='left'] .finger-dot-left, .finger-layer[data-over='right'] .finger-dot-right, .finger-layer[data-over='centre'] .finger-dot-centre {
+  transform: scale(1.18); border-color: #fff3cf; box-shadow: 0 0 40px rgba(255, 226, 160, 0.9); }
+.finger-layer.is-forward .finger-dot-right, .finger-layer.is-back .finger-dot-left { background: radial-gradient(circle, rgba(255, 241, 196, 0.9), rgba(243, 200, 106, 0.3) 70%); }
+@keyframes finger-call { 50% { box-shadow: 0 0 44px rgba(243, 200, 106, 0.7); } }
+.finger-label { position: absolute; translate: -50% calc(-50% + clamp(3.2rem, 7.5vmin, 4.6rem)); white-space: nowrap;
+  font: 600 clamp(0.85rem, 1.6vmin, 1.05rem) / 1.2 var(--serif, Georgia, serif); letter-spacing: 0.06em; color: #f6e6bd;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); padding: 0.25rem 0.7rem; border-radius: 999px; background: rgba(8, 7, 14, 0.6); }
+.finger-label-centre { color: #cff6ff; }
+.finger-viewing { position: absolute; left: 50%; top: 28%; translate: -50% 0; padding: 0.45rem 1rem; border-radius: 999px;
+  font: 600 1rem/1.2 var(--serif, Georgia, serif); color: #fff1c4; background: rgba(8, 7, 14, 0.72); border: 1px solid rgba(243, 200, 106, 0.5);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
+.finger-layer.is-forward .finger-viewing, .finger-layer.is-back .finger-viewing { border-color: #fff1c4; box-shadow: 0 0 30px rgba(255, 226, 160, 0.6); }
+/* while the camera starts: a turning ring, so the wait never looks like nothing is happening */
+.hand-loading { display: block; width: 2.2rem; height: 2.2rem; margin: 0.4rem auto 0; border-radius: 50%;
+  border: 3px solid rgba(243, 200, 106, 0.25); border-top-color: #f3c86a; animation: hand-spin 0.9s linear infinite; }
+@keyframes hand-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .finger-dot, .finger-dot-centre, .hand-loading { animation: none !important; transition: none; } }

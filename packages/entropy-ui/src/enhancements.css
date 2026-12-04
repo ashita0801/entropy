@@ -1,0 +1,19 @@
+/* Enhancement pack styles (Kiro IDE). Kept apart from ui.css and the realm stylesheets. */
+:root { --ghost-line: rgba(245, 158, 11, 0.85); --ghost-fill: rgba(245, 158, 11, 0.08); }
+
+/* Policy replay */
+.policy-replay.is-hypothetical { outline: 2px dashed var(--ghost-line); outline-offset: 4px; }
+.replay-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem 1rem; margin-bottom: 0.75rem; }
+.replay-field { display: grid; gap: 0.25rem; }
+.replay-field small { opacity: 0.7; font-size: 0.8rem; }
+.badge.hypothetical { border: 1px dashed var(--ghost-line); background: var(--ghost-fill); color: #f8d79a; padding: 0.1rem 0.5rem; border-radius: 0.3rem; }
+.replay-diff { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-variant-numeric: tabular-nums; }
+.replay-diff th, .replay-diff td { text-align: left; vertical-align: top; padding: 0.35rem 0.75rem 0.35rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.replay-diff thead th { opacity: 0.7; font-weight: normal; }
+.replay-diff td:nth-child(3) { color: #f8d79a; }
+.replay-causes { margin: 0; padding-left: 1rem; font-size: 0.85rem; }
+@media (max-width: 40rem) {
+  .replay-diff thead { display: none; }
+  .replay-diff tr { display: grid; padding: 0.4rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .replay-diff th, .replay-diff td { border: 0; padding: 0.1rem 0; }
+}

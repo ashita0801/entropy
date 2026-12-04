@@ -1,0 +1,127 @@
+/* The Gilded Abyss's places: each chamber of the treasury has its own light. Kiro Crew's file. */
+.place-header { position: relative; padding: clamp(3rem, 9vh, 6rem) clamp(1rem, 4vw, 3rem) 1.5rem; max-width: 78rem; margin: 0 auto; }
+.place-header h1 { margin: 0.2rem 0 0.4rem; font-size: clamp(2.2rem, 5.5vw, 4rem); letter-spacing: 0.06em; }
+.place-header .tagline { font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 40rem; }
+
+.app[data-place] .world-backdrop .backdrop-art { transition: transform 1.2s cubic-bezier(0.37, 0, 0.18, 1), filter 1.2s ease, opacity 1.2s ease; }
+/* The Ledger Chamber: closer to the desk, candlelit, warm paper. */
+.app[data-place='ledger'] .world-backdrop .backdrop-art { transform: scale(1.5) translate(-10%, 10%); filter: sepia(0.35) brightness(0.45) blur(1.5px); }
+.app[data-place='ledger'] .world-backdrop::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, rgba(255, 200, 120, 0.16), transparent 55%), linear-gradient(180deg, rgba(20, 8, 4, 0.2), rgba(10, 4, 2, 0.8)); }
+/* The Golden Contracts: the vault door, deeper and darker, gold catching the light. */
+.app[data-place='contracts'] .world-backdrop .backdrop-art { transform: scale(1.4) translate(6%, -4%); filter: brightness(0.5) saturate(1.2) contrast(1.1); }
+.app[data-place='contracts'] .world-backdrop::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 196, 110, 0.2), transparent 50%), radial-gradient(ellipse at 50% 100%, rgba(120, 20, 20, 0.35), transparent 60%); }
+.app[data-place='observatory'] .world-backdrop .backdrop-art { opacity: 0; }
+.app[data-place='observatory'] .world-backdrop { background: radial-gradient(ellipse at 50% 30%, #2a1a3a 0%, #120a1c 45%, #050308 100%); }
+.app[data-place='observatory'] .world-backdrop::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.8;
+  background: url('./assets/env/observatory.webp') center 20% / cover no-repeat; mix-blend-mode: screen; filter: sepia(0.4) hue-rotate(-20deg) brightness(0.7); }
+
+/* One column per chamber: the grid's other column is empty there. */
+.app[data-place='hall'] .realm-grid, .app[data-place='contracts'] .realm-grid { grid-template-columns: minmax(0, 1fr); max-width: 78rem; margin: 0 auto; }
+.app[data-place='ledger'] .realm-grid { max-width: 78rem; margin: 0 auto; }
+.app[data-place='hall'] .realm-main:empty, .app[data-place='contracts'] .realm-column:empty { display: none; }
+.app[data-place='observatory'] > .panel, .app[data-place='observatory'] .observatory { max-width: 78rem; margin-left: auto; margin-right: auto; }
+/* Page pass: one centred column below the mechanism; the small controls sit in a tidy centred row. */
+.app[data-place='observatory'] :is(.ghost-panel, .lightless-entry, .scrub-tester, .engine-lens, .policy-replay),
+.app[data-place='observatory'] > .panel:has(.chronicle) {
+  box-sizing: border-box; width: min(78rem, calc(100% - 2 * clamp(1rem, 4vw, 3rem))); margin-left: auto; margin-right: auto; }
+.app[data-place='observatory'] :is(.lightless-entry, .scrub-tester) {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 0.8rem; text-align: center; margin-top: 0.6rem; margin-bottom: 0.6rem; }
+.app[data-place='observatory'] .ghost-panel { width: min(34rem, calc(100% - 2rem)); text-align: center; margin-top: 1.2rem; margin-bottom: 1.2rem; }
+.app[data-place='observatory'] .ghost-panel .row { justify-content: center; }
+.app[data-place='observatory'] .engine-lens { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+.app[data-place='observatory'] .chronicle { columns: 2 22rem; column-gap: 2rem; }
+.app[data-place='observatory'] .chronicle li { break-inside: avoid; }
+.app[data-place='observatory'] :is(.ghost-panel, .lightless-entry, .scrub-tester, .engine-lens, .policy-replay),
+.app[data-place='observatory'] > .panel:has(.chronicle) { width: var(--wide); max-width: none; }
+.app[data-place='observatory'] .chronicle { columns: 3 22rem; }
+.app[data-place='observatory'] .ghost-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.8rem 1.4rem; }
+.app[data-place='observatory'] .ghost-panel > * { margin: 0; }
+/* Owner 2026-12-04: the ghost reads top to bottom: title and button, then the note, then the list under it. */
+.app[data-place='observatory'] .ghost-panel { flex-direction: column; }
+.app[data-place='observatory'] .ghost-panel .ghost-head { gap: 1rem; align-items: center; }
+.app[data-place='observatory'] .ghost-panel .ghost-head h2 { margin: 0; }
+.app[data-place='observatory'] .ghost-body { width: min(46rem, 100%); text-align: left; }
+.app[data-place='observatory'] .ghost-body .ghost-intro { margin: 0 0 0.5rem; text-align: center; }
+.app[data-place='observatory'] .ghost-body .ghost-list { width: fit-content; max-width: 100%; margin: 0 auto; padding-left: 1.2rem; }
+
+/* Owner 2026-12-04: Morvex watches over his contracts the way he keeps the Treasury Hall:
+   title on the left, Morvex standing on the right, his line in a panel to his left. A shorter scene than the hall. */
+.place-header-contracts { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem 2rem;
+  min-height: clamp(20rem, 52vh, 32rem); padding-top: clamp(4.5rem, 10vh, 6rem); padding-bottom: 0.5rem; }
+.place-header-contracts .place-title { align-self: center; max-width: 48rem; }
+.place-header-contracts h1 { font-size: clamp(2.2rem, 4.6vw, 4rem); }
+.contracts-morvex { display: flex; justify-content: flex-end; }
+.contracts-morvex .morvex { position: relative; flex: none; min-width: 0; width: clamp(13rem, 18vw, 17rem); grid-template-columns: 100%; }
+.contracts-morvex .morvex-stage { animation: morvex-breathe 6s ease-in-out infinite; transform-origin: 50% 100%; }
+@media (min-width: 60.01rem) {
+  .contracts-morvex .morvex-line { position: absolute; right: 88%; top: 16%; width: 17rem; max-width: none; z-index: 2; }
+  .contracts-morvex .morvex-line::after {
+    content: ''; position: absolute; right: -0.55rem; top: 1.6rem; width: 1rem; height: 1rem; transform: rotate(45deg);
+    background: rgba(36, 10, 18, 0.95); border-top: 1px solid rgba(232, 200, 119, 0.5); border-right: 1px solid rgba(232, 200, 119, 0.5);
+  }
+}
+@media (max-width: 60rem) {
+  .place-header-contracts { min-height: 0; }
+  .contracts-morvex .morvex { width: 10rem; }
+  .contracts-morvex .morvex-line { justify-self: end; width: min(15rem, calc(100vw - 2.5rem)); max-width: none; font-size: 0.85rem; }
+}
+/* Phones: one column. The title has the full width, then Morvex with his line under him (QA 2026-12-04:
+   two columns clipped "Contracts" and the panel covered the tagline at 390px). */
+@media (max-width: 40rem) {
+  .place-header-contracts { grid-template-columns: minmax(0, 1fr); }
+  .place-header-contracts h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .contracts-morvex { justify-content: center; }
+  .contracts-morvex .morvex { width: min(15rem, 100%); }
+  .contracts-morvex .morvex-line { position: static; justify-self: stretch; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .contracts-morvex .morvex-stage { animation: none; } }
+/* Owner: the "Saved in this browser only" storage line is not shown on the pages (kept in the DOM for tests). */
+.app > footer { display: none; }
+.app[data-place='contracts'] #active-subscriptions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1rem; }
+/* Page pass: the chambers fill their 78rem column instead of shrinking to their content. */
+.app:is([data-place='ledger'], [data-place='contracts'], [data-place='hall']) .realm-grid { box-sizing: border-box; width: min(78rem, calc(100% - 2 * clamp(1rem, 4vw, 3rem))); }
+.app[data-place='ledger'] .realm-grid { grid-template-columns: minmax(19rem, 0.9fr) minmax(0, 1.1fr); }
+@media (max-width: 52rem) { .app[data-place='ledger'] .realm-grid { grid-template-columns: minmax(0, 1fr); } }
+/* Owner: away from the Treasury Hall, the pages use the full width with a small margin left and right. */
+.app[data-place]:not([data-place='hall']) { --wide: min(120rem, calc(100% - 2 * clamp(1rem, 2.5vw, 2.5rem))); }
+.app[data-place]:not([data-place='hall']) .place-header { box-sizing: border-box; max-width: none; width: var(--wide); padding-left: 0; padding-right: 0; }
+.app[data-place]:not([data-place='hall']) .realm-grid { max-width: none; width: var(--wide); }
+.app[data-place]:not([data-place='hall']) .world-doorways { box-sizing: border-box; max-width: none; width: min(100rem, var(--wide)); }
+.app[data-place='observatory'] .observatory, .app[data-place='observatory'] > .panel { box-sizing: border-box; max-width: none; width: var(--wide); }
+/* Ledger entries read as one line each: name, amount, then a small Void at the end. */
+.app[data-place='ledger'] #ledger > li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.4rem 1rem; }
+.app[data-place='ledger'] #ledger > li > button, .app[data-place='ledger'] #ledger .void-confirm button { width: auto; padding: 0.3rem 0.85rem; font-size: 0.8rem; }
+.app[data-place='ledger'] #ledger .void-confirm { display: inline-flex; gap: 0.4rem; }
+/* Contract signals: a steady label column so the values get room to read. */
+.app[data-place='contracts'] .signals { grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr); }
+
+/* The re-lit backdrops are zoomed in; they must never widen the page (phones zoom out if they do). */
+.world-backdrop { overflow: hidden; contain: paint; }
+/* Morvex's pose art ran 12px past the right edge at 768px: keep it inside his box, and the page clips sideways. */
+.morvex .stage-pose, .morvex .morvex-base, .morvex .morvex-turn { max-width: 100%; }
+.morvex { max-width: calc(100vw - 2rem); }
+/* Clip sideways at the page, not at .app: clipping .app boxed the edge-to-edge hero art (owner: "smaller in the middle"). */
+html, body { overflow-x: clip; }
+
+/* Owner 2026-12-04: every room uses the whole width of the screen. No centred column with empty sides:
+   the rooms span the window with a modest margin; only long lines of prose keep a reading width. */
+.app { max-width: none; width: 100%; box-sizing: border-box; padding-inline: clamp(1rem, 2.6vw, 3rem); }
+.place-header,
+.app[data-place] .realm-grid,
+.app[data-place='hall'] .realm-grid,
+.app[data-place='observatory'] > .panel, .app[data-place='observatory'] .observatory,
+.app .world-doorways,
+.realm-condition { max-width: none; }
+.realm-condition { width: 100%; }
+.place-header { padding-inline: 0; }
+
+
+/* Folded drawers and notes open with a soft fade instead of popping in (timing only). */
+.world-drawer[open] > .world-controls, .message { animation: soft-open 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes soft-open { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .world-drawer[open] > .world-controls, .message { animation: none; } }
+/* After a few seconds the note fades away (useNoticeFade). */
+.message.leaving { animation: notice-out 0.9s ease forwards; }
+@keyframes notice-out { to { opacity: 0; transform: translateY(-4px); } }

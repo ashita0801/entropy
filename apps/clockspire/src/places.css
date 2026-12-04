@@ -1,0 +1,201 @@
+/* The Clockspire's places: each has its own light, depth and composition. Kiro Crew's file. */
+
+/* A place's own heading, away from the Sanctum. */
+.place-header { position: relative; padding: clamp(3rem, 9vh, 6rem) clamp(1rem, 4vw, 3rem) 1.5rem; max-width: 78rem; margin: 0 auto; }
+.place-header h1 { margin: 0.2rem 0 0.4rem; font-size: clamp(2.2rem, 5.5vw, 4rem); letter-spacing: 0.06em; }
+.place-header .tagline { font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 40rem; }
+/* Tick on every Clockspire page: perched at the right of the title, flying off to sit on the panels. */
+/* Owner: beside the title, never on it. The heading becomes two columns: words left, Tick right. */
+.place-header:has(.place-tick) { display: grid; grid-template-columns: minmax(0, max-content) auto; column-gap: clamp(1.5rem, 4vw, 3.5rem); align-items: end; }
+.place-header:has(.place-tick) > :not(.place-tick) { grid-column: 1; }
+.place-header .place-tick { grid-column: 2; grid-row: 1 / span 3; align-self: end; position: relative; width: clamp(6rem, 9vw, 8.5rem);
+  overflow: visible; border: 0; border-radius: 0; box-shadow: none; background: none; aspect-ratio: auto; }
+.place-header .place-tick .tick-art { width: 100%; height: auto; object-fit: contain; }
+.place-header .place-tick .tick-eye-glow, .place-header .place-tick .tick-heart-glow { display: none; }
+@media (max-width: 40rem) { .place-header .place-tick { width: 4.5rem; align-self: start; } }
+
+/* Each place re-lights the same clockwork world: a different crop, depth and colour of the panorama. */
+.app[data-place] .world-backdrop .backdrop-art { transition: transform 1.2s cubic-bezier(0.37, 0, 0.18, 1), filter 1.2s ease, opacity 1.2s ease; }
+.app[data-place='archive'] .world-backdrop .backdrop-art { transform: scale(1.35) translate(8%, 4%); filter: sepia(0.45) saturate(0.7) brightness(0.55) blur(1px); }
+.app[data-place='archive'] .world-backdrop::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 196, 120, 0.14), transparent 55%), linear-gradient(180deg, rgba(20, 12, 4, 0.2), rgba(8, 5, 2, 0.75)); }
+.app[data-place='drifters'] .world-backdrop .backdrop-art { transform: scale(1.25) translate(-6%, -2%); filter: hue-rotate(-25deg) saturate(1.1) brightness(0.5); }
+.app[data-place='drifters'] .world-backdrop::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 100%, rgba(150, 90, 230, 0.28), transparent 60%), radial-gradient(ellipse at 20% 30%, rgba(255, 220, 150, 0.08), transparent 40%); }
+.app[data-place='focus'] .world-backdrop .backdrop-art { transform: scale(1.6) translate(0, 8%); filter: brightness(0.32) saturate(0.6) blur(2px); }
+.app[data-place='focus'] .world-backdrop::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 55%, rgba(255, 190, 100, 0.22), transparent 38%), radial-gradient(circle at 50% 55%, transparent 40%, rgba(0, 0, 0, 0.7) 85%); }
+.app[data-place='observatory'] .world-backdrop .backdrop-art { opacity: 0; }
+.app[data-place='observatory'] .world-backdrop { background: radial-gradient(ellipse at 50% 30%, #1b1f4a 0%, #0b0c22 45%, #04040b 100%); }
+.app[data-place='observatory'] .world-backdrop::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.85;
+  background: url('./assets/env/observatory.webp') center 20% / cover no-repeat; mix-blend-mode: screen; filter: saturate(0.9) brightness(0.7); }
+.app[data-place='final'] .world-backdrop .backdrop-art { opacity: 0.08; filter: grayscale(1) blur(3px); }
+.app[data-place='final'] .world-backdrop { background: radial-gradient(ellipse at 50% 40%, #121018 0%, #050407 60%, #000 100%); }
+
+/* A place's content sits in its own stage: wider than the old column, readable, with breathing room. */
+.place-stage { max-width: 78rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); display: grid; gap: 1.5rem; }
+.place-stage .panel { font-size: 1.02rem; }
+.place-stage-archive { grid-template-columns: minmax(0, 1fr); }
+.place-stage-archive .panel { background: linear-gradient(180deg, rgba(30, 20, 10, 0.78), rgba(14, 10, 6, 0.82)); border-color: rgba(197, 160, 89, 0.45); }
+.app[data-place='archive'] .chronicle { columns: 2 22rem; column-gap: 2rem; }
+/* Owner: Nyxara keeps the Archive now. No card: she stands beside the shelves with her own animation. */
+/* Owner: she stands tall on the left; Completed and the Chronicle both sit on the right, so no gap is left.
+   --ac is the shared column (78rem), --an her width, --ag the gap; the Chronicle section lines up with the stage. */
+.app[data-place='archive'] { --ap: clamp(1rem, 4vw, 3rem); --ac: min(78rem, calc(100% - 2 * var(--ap))); --an: clamp(15rem, 25vw, 23rem); --ag: clamp(1rem, 2.5vw, 2rem); }
+.app[data-place='archive'] .place-stage.place-stage-archive:has(> .archive-nyxara) { position: relative; box-sizing: border-box; width: 100%; max-width: none; grid-template-columns: minmax(0, 1fr);
+  padding-left: calc((100% - var(--ac)) / 2 + var(--an) + var(--ag)); padding-right: calc((100% - var(--ac)) / 2); }
+.app[data-place='archive'] .character.archive-nyxara { position: absolute; z-index: 2; left: calc((100% - var(--ac)) / 2); top: -1rem; width: var(--an);
+  pointer-events: none; filter: drop-shadow(0 0 36px rgba(255, 190, 110, 0.22)); }
+.app[data-place='archive'] > .panel:has(#chronicle) { box-sizing: border-box; max-width: none;
+  width: calc(var(--ac) - var(--an) - var(--ag)); margin-left: calc((100% - var(--ac)) / 2 + var(--an) + var(--ag)); margin-right: auto;
+  min-height: calc(var(--an) * 1.39 - 8rem); }
+.app[data-place='archive'] .chronicle li { break-inside: avoid; }
+.archive-nyxara .nyxara-art {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 46%, #000 58%, rgba(0, 0, 0, 0.6) 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 46%, #000 58%, rgba(0, 0, 0, 0.6) 78%, transparent 100%); }
+.archive-nyxara .nyxara-grimoire-glow { display: none; }
+@media (max-width: 60rem) {
+  .app[data-place='archive'] .place-stage.place-stage-archive:has(> .archive-nyxara) { padding-left: var(--ap); padding-right: var(--ap); max-width: 78rem; }
+  .app[data-place='archive'] .character.archive-nyxara { position: relative; left: auto; top: auto; width: min(13rem, 56vw); justify-self: center; margin-bottom: -1rem; }
+  .app[data-place='archive'] > .panel:has(#chronicle) { width: auto; min-height: 0; margin-left: var(--ap); margin-right: var(--ap); }
+}
+.app[data-place='archive'] > .panel, .app[data-place='observatory'] > .panel { max-width: 78rem; margin-left: auto; margin-right: auto; }
+.place-stage-focus { max-width: 46rem; }
+/* Owner: the Candle and Focus sit side by side, not one below the other. */
+@media (min-width: 60rem) {
+  .place-stage-focus { max-width: 72rem; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; }
+  .place-stage-focus > .panel:not(.candle) { display: flex; flex-direction: column; justify-content: center; }
+}
+/* Page pass: the candle and focus rows sit centred like their text. */
+.place-stage-focus .row { justify-content: center; }
+.place-stage-focus .panel { text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(255, 190, 100, 0.12), rgba(8, 7, 5, 0.85) 70%); }
+
+/* The Drifter Grounds: the cards become a field of resting places; the camera stands beside them. */
+.app[data-place='drifters'] .place-stage-drifters { grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 1fr); align-items: stretch; }
+.app[data-place='drifters'] .drifter-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+@media (max-width: 60rem) { .app[data-place='drifters'] .place-stage-drifters { grid-template-columns: minmax(0, 1fr); } }
+
+/* Elsewhere in the Clockspire the Drifters still roam; their grounds stay out of sight until one is caught,
+   then just its choice panel opens as a sheet right where you are. */
+.drifters-away .hand-of-time { display: none; }
+.drifters-away .drifters { position: fixed; z-index: 60; right: 1rem; bottom: 1rem; width: min(28rem, calc(100% - 2rem)); max-height: 80vh; overflow: auto; margin: 0;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.7); }
+.drifters-away .drifters:not(:has(.drifter-panel)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); padding: 0; border: 0; }
+.drifters-away .drifters > h2, .drifters-away .drifters .drifter-list, .drifters-away .drifters .drifter-archive-note, .drifters-away .drifters .empty { display: none; }
+
+/* The Observatory: the mechanism at the centre, the lens and rules around it. */
+.app[data-place='observatory'] .observatory { max-width: 78rem; margin: 1rem auto 1.5rem; }
+/* Page pass: every block below the mechanism shares one centred column; the small controls sit in a tidy centred row. */
+.app[data-place='observatory'] :is(.ghost-panel, .lightless-entry, .scrub-tester, .engine-lens, .policy-replay) {
+  box-sizing: border-box; width: min(78rem, calc(100% - 2 * clamp(1rem, 4vw, 3rem))); margin-left: auto; margin-right: auto; }
+.app[data-place='observatory'] :is(.lightless-entry, .scrub-tester) {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 0.8rem; text-align: center; margin-top: 0.6rem; margin-bottom: 0.6rem; }
+.app[data-place='observatory'] .ghost-panel { width: min(34rem, calc(100% - 2rem)); text-align: center; margin-top: 1.2rem; margin-bottom: 1.2rem; }
+.app[data-place='observatory'] .ghost-panel .row { justify-content: center; }
+.app[data-place='observatory'] .engine-lens { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+
+/* The Final Chamber: empty, vast, timeless. The Null stands far off; the choice is the only light. */
+.final-null { display: grid; place-items: center; margin: 1rem auto 0; opacity: 0.9; }
+.final-null .the-null { width: clamp(9rem, 22vw, 16rem); }
+.app[data-place='final'] .conscious-choice, .app[data-place='final'] .panel { max-width: 52rem; margin-left: auto; margin-right: auto; }
+.app[data-place='final'] .panel { background: rgba(6, 6, 10, 0.82); border-color: rgba(200, 200, 230, 0.25); }
+/* Page pass: the chamber is one centred axis. Heading, the Null, a pale floor of light, then the choice. */
+.app[data-place='final'] .place-header { justify-content: center; text-align: center; }
+.app[data-place='final'] .place-header .tagline { margin-left: auto; margin-right: auto; }
+.app[data-place='final'] .final-null { position: relative; isolation: isolate; margin-top: 0.5rem; }
+.app[data-place='final'] .final-null .the-null { width: clamp(11rem, 24vw, 18rem); }
+.app[data-place='final'] .final-null::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 4%; width: min(34rem, 80vw); height: 92%;
+  transform: translateX(-50%); pointer-events: none; background: radial-gradient(ellipse 40% 50% at 50% 45%, rgba(150, 140, 220, 0.16), transparent 70%); }
+.app[data-place='final'] .final-null::after { content: ''; position: absolute; z-index: -1; left: 50%; bottom: -0.6rem; width: min(30rem, 70vw); height: 3.2rem;
+  transform: translateX(-50%); pointer-events: none; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(200, 195, 255, 0.2), transparent 70%); }
+.app[data-place='final'] :is(.conscious-choice, .panel) { box-sizing: border-box; width: min(46rem, calc(100% - 2rem)); }
+.app[data-place='final'] .panel { box-shadow: 0 0 60px rgba(140, 130, 220, 0.12), 0 20px 50px rgba(0, 0, 0, 0.6); }
+
+/* Owner: away from the Sanctum, the pages use the screen's full width with a small margin left and right,
+   instead of a narrow column in the middle. --wide is that width; every page block lines up on it. */
+.app[data-place]:not([data-place='sanctum']) { --wide: min(120rem, calc(100% - 2 * clamp(1rem, 2.5vw, 2.5rem))); --ac: var(--wide); }
+.app[data-place]:not([data-place='sanctum']) .place-header { box-sizing: border-box; max-width: none; width: var(--wide); padding-left: 0; padding-right: 0; }
+.app[data-place]:not([data-place='sanctum']) .place-stage { box-sizing: border-box; max-width: none; width: var(--wide); padding-left: 0; padding-right: 0; }
+.app[data-place]:not([data-place='sanctum']) .world-doorways { box-sizing: border-box; max-width: none; width: min(100rem, var(--wide)); }
+.app[data-place='archive'] > .panel { max-width: none; }
+.app[data-place='observatory'] .observatory { box-sizing: border-box; max-width: none; width: var(--wide); }
+.app[data-place='observatory'] :is(.lightless-entry, .scrub-tester, .engine-lens, .policy-replay, .ghost-panel) { width: var(--wide); max-width: none; }
+.app[data-place='observatory'] .ghost-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.8rem 1.4rem; }
+.app[data-place='observatory'] .ghost-panel > * { margin: 0; }
+/* Owner 2026-12-04: the ghost reads top to bottom: title and button, then the note, then the list under it. */
+.app[data-place='observatory'] .ghost-panel { flex-direction: column; }
+.app[data-place='observatory'] .ghost-panel .ghost-head { gap: 1rem; align-items: center; }
+.app[data-place='observatory'] .ghost-panel .ghost-head h2 { margin: 0; }
+.app[data-place='observatory'] .ghost-body { width: min(46rem, 100%); text-align: left; }
+.app[data-place='observatory'] .ghost-body .ghost-intro { margin: 0 0 0.5rem; text-align: center; }
+.app[data-place='observatory'] .ghost-body .ghost-list { width: fit-content; max-width: 100%; margin: 0 auto; padding-left: 1.2rem; }
+/* Turn time with your hand: the camera swipe, explained step by step, above the no-camera buttons */
+.app[data-place='observatory'] .hand-of-time-time { box-sizing: border-box; width: min(52rem, var(--wide)); margin: 1.6rem auto 0.4rem; text-align: center;
+  background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(120, 170, 255, 0.12), transparent 70%), rgba(8, 10, 22, 0.82); }
+.hand-of-time-time .hand-steps { display: grid; gap: 0.45rem; margin: 0.8rem auto; padding: 0; max-width: 38rem; list-style: none; counter-reset: step; text-align: left; }
+.hand-of-time-time .hand-steps li { counter-increment: step; position: relative; padding-left: 2.2rem; line-height: 1.5; color: #e4dcc6; }
+.hand-of-time-time .hand-steps li::before { content: counter(step); position: absolute; left: 0; top: 0.05rem; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; color: #0d0f1c; background: linear-gradient(180deg, #f0d48a, #c39a48); }
+.hand-of-time-time .hand-steps b { color: #f3dfa6; }
+.hand-of-time-time .row { justify-content: center; }
+.hand-of-time-time .hand-privacy { font-size: 0.85rem; opacity: 0.85; }
+.app[data-place='final'] :is(.conscious-choice, .panel) { width: min(68rem, var(--wide)); max-width: none; }
+@media (min-width: 60rem) { .app[data-place='focus'] .place-stage-focus { max-width: none; } }
+
+/* Nothing flying in from off-screen may widen the page. */
+.app { overflow-x: clip; }
+
+/* The Sanctum keeps its scene; the world navigation sits above it. */
+.app .world-plaque { position: relative; }
+
+/* The re-lit backdrops are zoomed in; they must never widen the page (phones zoom out if they do). */
+.world-backdrop { overflow: hidden; contain: paint; }
+
+
+/* World tools: the demo/world buttons folded away at the foot of the Sanctum. */
+.world-tools { margin: 1rem auto 2.5rem; width: min(66rem, calc(100% - 2rem)); color: #b9ad8e; }
+.world-tools > summary { cursor: pointer; width: max-content; margin: 0 auto; padding: 0.45rem 1rem; border-radius: 999px; font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; list-style: none; border: 1px solid rgba(197, 160, 89, 0.4); color: #cbbd97; }
+.world-tools > summary::-webkit-details-marker { display: none; }
+.world-tools[open] > summary { margin-bottom: 0.8rem; }
+.world-tools .note { text-align: center; font-size: 0.82rem; margin: 0.6rem 0 0; }
+/* Folded drawers open with a soft fade instead of popping in. */
+.world-tools[open] > :not(summary), .task-more[open] > .task-more-body, .message { animation: soft-open 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes soft-open { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .world-tools[open] > :not(summary), .task-more[open] > .task-more-body, .message { animation: none; } }
+/* After a few seconds the note fades away (useNoticeFade). */
+.message.leaving { animation: notice-out 0.9s ease forwards; }
+@keyframes notice-out { to { opacity: 0; transform: translateY(-4px); } }
+/* Owner: World tools live at the top right, under the sound button (like the Gilded Abyss's drawer),
+   not at the foot of the Sanctum; they open as a small drop-down. The storage note line is not shown. */
+.app > .world-tools { position: absolute; top: 3.6rem; right: 1rem; z-index: 45; width: auto; margin: 0; color: #cdbf9b; }
+.app > .world-tools > summary { margin: 0 0 0 auto; padding: 0.35rem 0.85rem; font-size: 0.72rem; letter-spacing: 0.18em; background: rgba(8, 8, 14, 0.7);
+  display: inline-flex; align-items: center; gap: 0.45rem; }
+.app > .world-tools > summary::before { content: '\2699'; font-size: 0.9rem; color: #d9b46a; letter-spacing: 0; }
+.app > .world-tools > summary:hover { color: #f3dfa6; border-color: rgba(214, 178, 104, 0.75); }
+.app > .world-tools[open] > summary { margin-bottom: 0; }
+.app > .world-tools[open] > :not(summary) { position: absolute; right: 0; top: calc(100% + 0.5rem); width: min(32rem, calc(100vw - 2rem)); box-sizing: border-box;
+  padding: 0.9rem 1rem; border-radius: 0.5rem; background: rgba(10, 10, 18, 0.96); border: 1px solid rgba(214, 178, 104, 0.35); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); }
+.app > .world-tools .note { display: none; }
+@media (max-width: 40rem) { .app > .world-tools { top: 6.4rem; right: 0.6rem; } }
+.field-note { margin: 0.3rem 0 0; font-size: 0.76rem; line-height: 1.35; color: #9f947a; }
+
+/* A postponed task's mark in the ledger, leading to the Drifter Grounds. */
+.badge.drifter-badge { text-decoration: none; cursor: pointer; border: 1px solid rgba(166, 255, 207, 0.55); background: rgba(20, 60, 44, 0.55); color: #c8ffe2; }
+.badge.drifter-badge:hover, .badge.drifter-badge:focus-visible { background: rgba(30, 90, 64, 0.7); color: #fff; outline: none; }
+.drifter-explain { margin: 0.2rem 0 0.9rem; font-size: 0.92rem; line-height: 1.5; color: #cdbf9b; }
+.drifter-explain b { color: #f3dfa6; font-weight: 600; }
+
+/* Owner 2026-12-04: every room uses the whole width of the screen. No centred column with empty sides:
+   the rooms span the window with a modest margin; only long lines of prose keep a reading width. */
+html, body { overflow-x: clip; }
+.app { max-width: none; width: 100%; box-sizing: border-box; padding-inline: clamp(1rem, 2.6vw, 3rem); }
+.place-header, .place-stage, .place-stage-focus,
+.app[data-place='archive'] > .panel, .app[data-place='observatory'] > .panel,
+.app[data-place='observatory'] .observatory,
+.app .world-doorways, .realm-condition,
+.app[data-place='archive'] .place-stage.place-stage-archive:has(> .archive-nyxara) { max-width: none; }
+.realm-condition { width: 100%; }
+.place-header, .place-stage { padding-inline: 0; }
+.app[data-place='observatory'] :is(.lightless-entry, .scrub-tester, .engine-lens, .policy-replay) { width: 100%; }
+/* The Final Chamber stays one quiet axis, but wider than before. */
+.app[data-place='final'] .conscious-choice, .app[data-place='final'] .panel { max-width: min(72rem, 100%); }

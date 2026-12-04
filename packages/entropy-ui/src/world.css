@@ -1,0 +1,36 @@
+/* ENTROPY world design rules (owner directive §3). Shared tokens every destination draws from, so the
+   two realms read as one universe with two lights. Loaded by WorldNav (on every page of both apps).
+   Kiro Crew's file. Stages 1-11 restyle each destination with these; nothing here changes behaviour. */
+:root {
+  /* type: elegant serif for rooms and narrative, plain sans for controls and data */
+  --world-serif: 'Cinzel', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --world-text: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --world-label-spacing: 0.34em;
+  --world-room-size: clamp(2.2rem, 5.5vw, 4rem);
+
+  /* the shared gold of the Turning: used sparingly, for edges and the one thing that matters */
+  --world-gold: #c5a059;
+  --world-gold-bright: #f1d898;
+  --world-ink: #e9dfc6;
+  --world-ink-soft: #b9ad90;
+
+  /* Clockspire: obsidian and blue illumination */
+  --spire-stone: rgba(10, 12, 26, 0.82);
+  --spire-light: rgba(0, 200, 255, 0.16);
+  --spire-edge: rgba(120, 170, 255, 0.35);
+
+  /* Gilded Abyss: burgundy leather, antique brass */
+  --abyss-leather: rgba(34, 10, 14, 0.84);
+  --abyss-light: rgba(255, 170, 70, 0.16);
+  --abyss-edge: rgba(212, 167, 60, 0.42);
+
+  /* Observatory: celestial glass */
+  --sky-glass: rgba(12, 18, 44, 0.7);
+  --sky-light: rgba(120, 200, 255, 0.18);
+
+  /* light falls from above in every room: a soft top glow and a deep shadow under each panel */
+  --world-panel-light: inset 0 1px 0 rgba(255, 236, 190, 0.1), 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* small uppercase letter-spaced labels for architectural headings */
+.world-label { font: 600 0.68rem/1.2 var(--world-text); letter-spacing: var(--world-label-spacing); text-transform: uppercase; color: var(--world-ink-soft); }

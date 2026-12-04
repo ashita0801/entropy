@@ -1,0 +1,96 @@
+/* The Null: larger in the scene, and its full-screen intrusion. Kiro Crew's file. */
+
+/* In the scene: the villain is bigger than Tick, looms behind him, and breathes in and out of the dark. */
+@media (min-width: 60.01rem) {
+  .realm-scene .the-null.null-ambient, .realm-scene .the-null.null-present, .realm-scene .the-null.null-defined {
+    right: auto; top: auto; left: -21rem; bottom: 2rem; z-index: 0;
+  }
+}
+.realm-scene .the-null.null-ambient { width: 8.5rem; }
+.realm-scene .the-null.null-present { width: 11rem; }
+.realm-scene .the-null.null-defined { width: 14rem; }
+.realm-scene .the-null { animation: null-loom 9s ease-in-out infinite; transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 18px rgba(60, 30, 100, 0.55)); }
+@keyframes null-loom { 0%, 100% { transform: scale(1); opacity: var(--null-opacity, 0.7); } 50% { transform: scale(1.08); opacity: calc(var(--null-opacity, 0.7) + 0.15); } }
+@media (max-width: 60rem) {
+  .realm-scene .the-null.null-ambient, .realm-scene .the-null.null-present, .realm-scene .the-null.null-defined { width: 6rem; }
+}
+
+/* Nyxara played from her studies: two registered layers that dissolve into each other. */
+.nyxara-frames { position: relative; display: block; width: 100%; aspect-ratio: 460 / 640; }
+.nyxara-frames img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; }
+
+/* The scene Null, played from the motion studies: two layers that dissolve into each other. */
+.null-frames { position: relative; width: 100%; aspect-ratio: 520 / 785; }
+.null-frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.realm-scene .the-null.null-moving { filter: drop-shadow(0 0 14px rgba(60, 30, 100, 0.45)); }
+
+.null-announce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ===== The intrusion ===== */
+/* The void covers the page while the Null is here. */
+.null-intrusion { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; cursor: pointer; overflow: hidden; }
+/* The whole scene shudders as it breaks in. */
+.null-intrusion .ni-figure, .null-intrusion .ni-veins { translate: 0 0; }
+.null-intrusion > .ni-void { animation: ni-flood 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both, ni-throb 3.4s ease-in-out 0.45s infinite; }
+.null-intrusion.ni-leaving { opacity: 0; transition: opacity 0.45s ease-in; }
+.null-intrusion.ni-leaving .ni-figure { transform: scale(0.85) translateY(4%); transition: transform 0.45s ease-in; animation: none; }
+/* The void floods in from the edges almost at once, then breathes. */
+.ni-void {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(20, 8, 36, 0.72) 0%, rgba(5, 2, 10, 0.93) 40%, #000 70%);
+  animation: ni-flood 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both, ni-throb 3.4s ease-in-out 0.45s infinite;
+}
+/* A brief flash of violet light as it breaks through. */
+.ni-void::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(200, 200, 220, 0.22), transparent 55%); opacity: 0; animation: ni-flash 0.7s ease-out 0.25s; }
+/* Ink veins creep across the screen. */
+.ni-veins {
+  position: absolute; inset: 0; opacity: 0;
+  background:
+    radial-gradient(ellipse 60% 3% at 18% 28%, rgba(110, 100, 140, 0.18), transparent 70%),
+    radial-gradient(ellipse 3% 55% at 82% 58%, rgba(110, 100, 140, 0.15), transparent 70%),
+    radial-gradient(ellipse 45% 2.5% at 72% 16%, rgba(180, 180, 200, 0.2), transparent 70%),
+    radial-gradient(ellipse 2.5% 45% at 24% 76%, rgba(180, 180, 200, 0.2), transparent 70%);
+  animation: ni-veins 1.2s ease-out 0.2s forwards;
+}
+.ni-figure {
+  position: relative; height: min(96vh, 62rem); aspect-ratio: 520 / 785; transform-origin: 50% 70%;
+  animation: ni-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both, ni-breathe 3.4s ease-in-out 1.1s infinite; will-change: transform, opacity;
+}
+/* A static glow behind the figure; no animated filters, so the page stays smooth. */
+.ni-figure::before { content: ''; position: absolute; inset: 5% -15% 0; z-index: -1; background: radial-gradient(ellipse at 50% 40%, rgba(90, 70, 130, 0.16), transparent 58%); }
+.ni-figure img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; will-change: opacity; }
+.null-strength-faint .ni-figure { height: min(80vh, 50rem); }
+.ni-caption {
+  position: absolute; bottom: 9vh; left: 0; right: 0; margin: 0; text-align: center;
+  font-family: var(--serif, Georgia, serif); font-style: italic; letter-spacing: 0.3em; font-size: clamp(1.3rem, 3.4vw, 2.6rem);
+  color: #e6e2f2; text-shadow: 0 0 22px rgba(150, 90, 240, 0.9), 0 0 2px #000; z-index: 2;
+}
+.ni-caption span { display: inline-block; opacity: 0; animation: ni-letter 0.5s ease-out forwards; white-space: pre; }
+.null-why-neglect .ni-veins { filter: hue-rotate(-70deg) saturate(1.4); }
+
+@keyframes ni-flood { from { opacity: 0; transform: scale(1.15); } to { opacity: 1; transform: none; } }
+/* Sudden, but eased: it rushes up out of the dark and settles, then breathes. */
+@keyframes ni-rise { 0% { opacity: 0; transform: scale(0.55) translateY(18%); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(1.04); } }
+@keyframes ni-breathe { 0%, 100% { transform: scale(1.04); } 50% { transform: scale(0.97) translateY(1.5%); } }
+@keyframes ni-throb { 0%, 100% { opacity: 1; } 50% { opacity: 0.86; } }
+@keyframes ni-flash { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ni-veins { to { opacity: 1; } }
+/* Bursts up huge from the dark, falls back, swells again: big and small, never steady. */
+@keyframes ni-surge {
+  0% { transform: scale(0.2) translateY(30%); opacity: 0; }
+  8% { transform: scale(1.3); opacity: 1; }
+  20% { transform: scale(0.85); }
+  34% { transform: scale(1.15); }
+  50% { transform: scale(0.96); }
+  66% { transform: scale(1.08); }
+  100% { transform: scale(0.9) translateY(6%); opacity: 1; }
+}
+@keyframes ni-letter { 0% { opacity: 0; transform: translateY(0.4em); } 100% { opacity: 1; transform: none; } }
+@keyframes ni-shudder { 0% { transform: translate(0, 0); } 25% { transform: translate(-6px, 3px); } 50% { transform: translate(5px, -4px); } 75% { transform: translate(-3px, -2px); } 100% { transform: translate(0, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .realm-scene .the-null { animation: none; }
+  .null-intrusion, .ni-void, .ni-void::after, .ni-veins, .ni-figure, .ni-caption span { animation: none !important; }
+  .ni-veins, .ni-caption span { opacity: 1; }
+}

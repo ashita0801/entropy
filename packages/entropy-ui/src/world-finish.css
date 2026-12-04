@@ -1,0 +1,176 @@
+/* ENTROPY, world finish (owner, Master Experience & Visual Design Directive, 2026-12-04).
+   Shared by both realms, imported last by each app's main.tsx. Three jobs:
+   1. Legibility: every room title, subtitle and doorway label stays readable on any artwork.
+   2. A faint field of glowing stars over the world (behind the content, never over it).
+   3. Small, deliberate character placement rules (Tick only where he belongs).
+   Visual only: no markup, routes, rules or events change here. */
+
+/* ---------- 1. Room titles and subtitles: lifted off the artwork ---------- */
+.app .place-header { isolation: isolate; }
+/* a soft pool of shadow behind the words only, so the scene stays visible around them */
+.app .place-header::before { content: ''; position: absolute; z-index: -1; pointer-events: none;
+  left: -4%; right: 18%; top: 18%; bottom: -6%;
+  background: radial-gradient(ellipse 62% 64% at 34% 54%, rgba(3, 2, 8, 0.62), rgba(3, 2, 8, 0.28) 55%, transparent 78%); }
+.app[data-place='final'] .place-header::before { left: 10%; right: 10%; background: radial-gradient(ellipse 52% 64% at 50% 54%, rgba(3, 2, 8, 0.62), rgba(3, 2, 8, 0.25) 58%, transparent 80%); }
+.app .place-header h1 { text-shadow: 0 2px 2px rgba(0, 0, 0, 0.75), 0 4px 26px rgba(0, 0, 0, 0.85), 0 0 46px rgba(0, 0, 0, 0.5); }
+/* Gilded titles are gold-gradient text (transparent fill): a text-shadow would show through and darken
+   them, so they get a drop-shadow and a brighter gold instead. */
+main.app:is([data-place='ledger'], [data-place='contracts'], [data-place='hall']) .place-header h1,
+main.app[data-time-mode][data-place='observatory'] .place-header h1 {
+  text-shadow: none; background: linear-gradient(180deg, #fff6d6, #f0c766 52%, #c08a2c); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.85)) drop-shadow(0 4px 18px rgba(0, 0, 0, 0.7)); }
+.app .place-header .realm-kicker { color: #e3d3a6; opacity: 1; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 14px rgba(0, 0, 0, 0.8); }
+.app .place-header .tagline { color: #f1e7cf; font-size: clamp(1.05rem, 1.7vw, 1.28rem); letter-spacing: 0.01em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 2px 14px rgba(0, 0, 0, 0.9); }
+/* a thin rule under the subtitle ties the title block together */
+.app .place-header .tagline::after { content: ''; display: block; width: min(14rem, 60%); height: 1px; margin-top: 0.8rem;
+  background: linear-gradient(90deg, rgba(232, 200, 130, 0.75), transparent); }
+.app[data-place='final'] .place-header .tagline::after { margin-left: auto; margin-right: auto; background: linear-gradient(90deg, transparent, rgba(200, 180, 255, 0.7), transparent); }
+
+/* ---------- 1b. Doorways: ONE architectural design on every page of a realm (owner) ----------
+   Tall pointed arches standing in one chamber: stone pilasters, a gold (Clockspire) or brass (Gilded)
+   frame, each door's own light pooled on the floor, the outer doors turned in toward the centre.
+   The words sit on a dark stone footing so they always read. Same links, same order, same clicks. */
+.app .world-doorways { position: relative; perspective: 1600px; margin-top: 2rem; padding: 1.4rem clamp(0.6rem, 2vw, 1.6rem) 1rem; }
+/* the polished floor in front of the entrances */
+.app .world-doorways::before { content: ''; position: absolute; left: 0; right: 0; bottom: -0.5rem; height: 45%; z-index: -3; pointer-events: none;
+  background: radial-gradient(ellipse 60% 70% at 50% 100%, var(--door-floor, rgba(140, 130, 210, 0.12)), transparent 70%),
+              repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 8%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 60%); mask-image: linear-gradient(180deg, transparent, #000 60%); }
+.app .world-doorways .doorways-kicker::before, .app .world-doorways .doorways-kicker::after { content: '\2726'; margin: 0 0.9rem; color: var(--door-star, #d9b46a); letter-spacing: 0; }
+
+.app .world-doorways .doorway { --ry: 0deg; --lift: 0px; --glow: rgba(150, 140, 230, 0.2); --line: rgba(214, 178, 104, 0.7); --stone: rgba(58, 52, 70, 0.95);
+  min-height: 21rem; padding-top: 15.2rem; transform-style: preserve-3d; transform-origin: 50% 100%;
+  transform: rotateY(var(--ry)) translateY(var(--lift)); border-radius: 0 0 0.6rem 0.6rem;
+  background-image: radial-gradient(ellipse 58% 12% at 50% 72%, var(--glow), transparent 72%),
+                    linear-gradient(180deg, transparent 50%, rgba(5, 4, 10, 0.55) 66%, rgba(5, 4, 10, 0.85) 100%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease; }
+.app .world-doorways .doorway::before, .app .world-doorways .doorway::after { height: 15.5rem; border-radius: 50% 50% 0 0 / 42% 42% 0 0; }
+.app .world-doorways .doorway::before { filter: saturate(0.85) brightness(0.72); }
+.app .world-doorways .doorway::after { border-width: 2px; border-color: var(--line); box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.55), inset 0 0 0 5px rgba(12, 10, 16, 0.55); }
+.app .world-doorways .door-arch { display: block; position: absolute; top: 2.6rem; left: -0.35rem; right: -0.35rem; height: 13rem; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, var(--stone) 0 0.42rem, transparent 0.42rem calc(100% - 0.42rem), var(--stone) calc(100% - 0.42rem));
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 70%, transparent); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 70%, transparent); }
+.app .world-doorways .doorway:hover, .app .world-doorways .doorway:focus-visible { --lift: -5px; transform: rotateY(var(--ry)) translateY(var(--lift)); filter: brightness(1.12); }
+.app .world-doorways .doorway:hover::before, .app .world-doorways .doorway:focus-visible::before { filter: saturate(1) brightness(0.95) drop-shadow(0 0 20px var(--glow)); }
+
+/* each destination's own light (Clockspire) */
+.app .world-doorways .door-sanctum     { --glow: rgba(130, 140, 255, 0.32); --line: rgba(196, 176, 255, 0.75); }
+.app .world-doorways .door-archive     { --glow: rgba(232, 186, 120, 0.26); --line: rgba(214, 178, 120, 0.7); }
+.app .world-doorways .door-drifters    { --glow: rgba(120, 95, 170, 0.24);  --line: rgba(150, 130, 190, 0.6); }
+.app .world-doorways .door-focus       { --glow: rgba(255, 176, 90, 0.3);   --line: rgba(240, 196, 120, 0.75); }
+.app .world-doorways .door-observatory { --glow: rgba(110, 170, 255, 0.3);  --line: rgba(220, 196, 130, 0.8); }
+.app .world-doorways .door-final       { --glow: rgba(160, 110, 255, 0.3);  --line: rgba(200, 180, 255, 0.7); }
+.app .world-doorways .door-portal      { --glow: rgba(190, 50, 70, 0.3);    --line: rgba(222, 180, 90, 0.85); }
+/* the Gilded Abyss: brass frames, burgundy stone, warm floor; its portal leads up to the blue Clockspire */
+.app .world-doorways:has(.door-ledger, .door-hall) { --door-floor: rgba(220, 150, 70, 0.12); --door-star: #e9b85a; }
+.app .world-doorways:has(.door-ledger, .door-hall) .doorway { --stone: rgba(70, 34, 36, 0.95); --line: rgba(222, 170, 80, 0.8); }
+.app .world-doorways .door-hall      { --glow: rgba(240, 180, 80, 0.3); }
+.app .world-doorways .door-ledger    { --glow: rgba(230, 150, 90, 0.28); }
+.app .world-doorways .door-contracts { --glow: rgba(200, 60, 70, 0.3); }
+.app .world-doorways:has(.door-ledger, .door-hall) .door-observatory { --glow: rgba(110, 160, 255, 0.28); }
+.app .world-doorways:has(.door-ledger, .door-hall) .door-portal { --glow: rgba(110, 150, 255, 0.3); --line: rgba(170, 190, 255, 0.75); }
+/* the old Gilded framed-card doorway gives way to the shared arch; it keeps its brass name plate */
+.app .world-doorways:has(.door-ledger, .door-hall) .doorway { overflow: visible; border: 0; border-radius: 0 0 0.6rem 0.6rem; justify-items: stretch; box-shadow: none; }
+.app .world-doorways:has(.door-ledger, .door-hall) .doorway:hover { box-shadow: none; }
+.app .world-doorways:has(.door-ledger, .door-hall) .doorway::after { background: none; }
+.app .world-doorways:has(.door-ledger, .door-hall) .doorway:hover::before, .app .world-doorways:has(.door-ledger, .door-hall) .doorway:focus-visible::before { transform: none; }
+.app .world-doorways:has(.door-ledger, .door-hall) .door-name { justify-self: center; }
+
+/* one curved row on wide screens; the outer doors turn in toward the centre */
+@media (min-width: 72rem) {
+  .app .world-doorways { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.8rem, 1.4vw, 1.6rem); }
+  .app .world-doorways > .doorway:nth-of-type(1) { --ry: 16deg; }
+  .app .world-doorways > .doorway:nth-of-type(2) { --ry: 8deg; }
+  .app .world-doorways > .doorway:nth-of-type(5) { --ry: -8deg; }
+  .app .world-doorways > .doorway:nth-of-type(6) { --ry: -16deg; }
+  /* the Gilded Abyss has four doors: same row, a narrower chamber */
+  .app .world-doorways:has(.door-ledger, .door-hall) { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(78rem, var(--wide, 100%)); }
+  .app .world-doorways:has(.door-ledger, .door-hall) > .doorway:nth-of-type(1) { --ry: 12deg; }
+  .app .world-doorways:has(.door-ledger, .door-hall) > .doorway:nth-of-type(2) { --ry: 4deg; }
+  .app .world-doorways:has(.door-ledger, .door-hall) > .doorway:nth-of-type(3) { --ry: -4deg; }
+  .app .world-doorways:has(.door-ledger, .door-hall) > .doorway:nth-of-type(4) { --ry: -12deg; }
+}
+@media (min-width: 52rem) and (max-width: 71.99rem) { .app .world-doorways { grid-template-columns: repeat(3, minmax(0, 1fr)); } .app .world-doorways:has(.door-ledger, .door-hall) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 30rem) {
+  .app .world-doorways .doorway { min-height: 14rem !important; padding-top: 10rem !important; }
+  .app .world-doorways .doorway::before, .app .world-doorways .doorway::after { height: 10.5rem !important; }
+  .app .world-doorways .door-arch { height: 8.5rem; top: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .app .world-doorways .doorway { transition: none; } }
+
+.world-doorways .door-name { color: #fbecc4; text-shadow: 0 1px 2px #000, 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 24px rgba(0, 0, 0, 0.8); }
+.world-doorways .door-purpose { color: #e6dcc4; text-shadow: 0 1px 2px #000, 0 1px 10px rgba(0, 0, 0, 0.95); }
+.world-doorways .doorways-kicker { color: #e0d2ad; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95); }
+
+/* ---------- 2. A faint field of glowing stars ---------- */
+/* .app::after is the last child, so among the fixed background layers (z-index -1) it paints on top:
+   above the artwork, below every panel and word. The middle of the screen is left clear. */
+.app { --star-a: rgba(255, 240, 205, 0.9); --star-b: rgba(170, 205, 255, 0.85); }
+.app::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(1.7px 1.7px at 38% 86%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 6% 36%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(2px 2px at 5% 94%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(2.1px 2.1px at 84% 45%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(2px 2px at 44% 11%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 20% 79%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 85% 3%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 56% 18%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(2.1px 2.1px at 38% 3%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 3% 48%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 82% 15%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 92% 87%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 13% 7%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 95% 71%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(2.1px 2.1px at 86% 70%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 59% 81%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 18% 66%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 71% 2%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 80% 57%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 87% 42%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 38% 20%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 49% 88%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(2px 2px at 20% 21%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 19% 98%, var(--star-a) 50%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 56% 8%, var(--star-b) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 76% 51%, var(--star-b) 50%, transparent 100%),
+    radial-gradient(2.3px 2.3px at 3% 34%, var(--star-b) 50%, transparent 100%),
+    radial-gradient(2.1px 2.1px at 76% 61%, var(--star-b) 50%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 17% 58%, var(--star-b) 50%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 28% 89%, var(--star-b) 50%, transparent 100%),
+    radial-gradient(2.3px 2.3px at 75% 91%, var(--star-b) 50%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 25% 18%, var(--star-b) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 4% 5%, var(--star-b) 50%, transparent 100%),
+    radial-gradient(1.9px 1.9px at 72% 78%, var(--star-b) 50%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 92% 46%, var(--star-b) 50%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 94% 16%, var(--star-b) 50%, transparent 100%),
+    radial-gradient(2.1px 2.1px at 65% 85%, var(--star-b) 50%, transparent 100%);
+  /* no filter here (lag): a drop-shadow on a full-screen layer was redrawn on every page change */
+  opacity: 0.75; will-change: opacity; animation: world-stars 9s ease-in-out infinite alternate; }
+@keyframes world-stars { from { opacity: 0.45; } to { opacity: 0.95; } }
+/* each realm tints its stars to its own light */
+.app[data-place='final'] { --star-a: rgba(230, 215, 255, 0.9); --star-b: rgba(180, 150, 255, 0.85); }
+.app[data-place='focus'] { --star-a: rgba(255, 214, 150, 0.75); --star-b: rgba(255, 190, 120, 0.6); }
+
+/* ---------- 3. Characters where they belong ---------- */
+/* Owner: no Tick in the Final Chamber, the Chamber of Focus or the Drifter Grounds. */
+.app:is([data-place='final'], [data-place='focus'], [data-place='drifters']) .place-header .place-tick { display: none; }
+.app:is([data-place='final'], [data-place='focus'], [data-place='drifters']) .place-header:has(.place-tick) { display: block; }
+
+/* The Null: clearly visible above the altar, with a violet glow behind it. */
+.app[data-place='final'] .final-null { opacity: 1; isolation: isolate; }
+.app[data-place='final'] .final-null .the-null { filter: brightness(1.18) contrast(1.06) drop-shadow(0 0 22px rgba(170, 110, 255, 0.55)) drop-shadow(0 0 60px rgba(120, 70, 220, 0.35)); }
+.app[data-place='final'] .final-null::before { z-index: -1; top: -6%; width: min(36rem, 90vw); height: 110%;
+  background: radial-gradient(ellipse 38% 46% at 50% 48%, rgba(170, 100, 255, 0.42), rgba(110, 60, 210, 0.18) 45%, transparent 72%);
+  animation: null-aura 8s ease-in-out infinite alternate; }
+@keyframes null-aura { from { opacity: 0.75; transform: translateX(-50%) scale(0.97); } to { opacity: 1; transform: translateX(-50%) scale(1.03); } }
+
+@media (prefers-reduced-motion: reduce) { .app::after, .app[data-place='final'] .final-null::before { animation: none; } }
+@media (prefers-contrast: more) { .app::after { display: none; } }
+/* Observatory camera (lag): while the finger layer covers the page, the moving decoration under it stops. */
+body:has(.finger-layer) .app::after, body:has(.finger-layer) .ambient-field, body:has(.finger-layer) #glimmers,
+body:has(.finger-layer) .decay-atmos, body:has(.finger-layer) .decay-layer { display: none !important; }
+/* the Lightless Hour is truly dark: no stars or floating motes over it */
+html:has(.lightless-layer) .app::after, html:has(.lightless-layer) .ambient-field,
+html:has(.lightless-layer) #glimmers, html:has(.lightless-layer) .butterfly, html:has(.lightless-layer) [class*='butterfl'] { display: none !important; }
