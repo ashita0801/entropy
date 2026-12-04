@@ -19,4 +19,16 @@ for (const realm of ['clockspire', 'gilded-abyss']) {
 for (const entry of readdirSync(path.join(here, 'public'))) cpSync(path.join(here, 'public', entry), path.join(dist, entry), { recursive: true });
 const headers = Object.entries(SECURITY_HEADERS).map(([name, value]) => `  ${name}: ${value}`).join('\n');
 writeFileSync(path.join(dist, '_headers'), `/*\n${headers}\n`);
+// Hosts without this server's fallback (Cloudflare) return 404 for a reload on a place such as
+// /clockspire/focus, because the place is a History API path, not a file. Serve the realm page for
+// exactly those paths (status 200 rewrite). Listed one by one, never as a /clockspire/* splat, because
+// Cloudflare applies redirects even when a real file matches, and a splat would hide the assets.
+const places = {
+  clockspire: ['archive', 'drifters', 'focus', 'observatory', 'final-chamber'],
+  'gilded-abyss': ['ledger', 'contracts', 'observatory'],
+};
+const redirects = Object.entries(places)
+  .flatMap(([realm, segments]) => segments.flatMap((segment) => [`/${realm}/${segment} /${realm}/index.html 200`, `/${realm}/${segment}/ /${realm}/index.html 200`]))
+  .join('\n');
+writeFileSync(path.join(dist, '_redirects'), `${redirects}\n`);
 console.log('Site ready in apps/entropy-host/dist: /, /clockspire/, /gilded-abyss/');
