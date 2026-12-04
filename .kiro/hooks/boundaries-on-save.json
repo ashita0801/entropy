@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check package boundaries on save",
+      "trigger": "PostFileSave",
+      "description": "After a .ts or .tsx file under packages/ or apps/ is saved (not node_modules or dist), run the boundary check B1 to B6 via scripts/hook-boundaries.ts, which writes the result to logs/boundaries-on-save.log (ignored by Git).",
+      "matcher": "^(?!.*[\\\\/](node_modules|dist)[\\\\/]).*(packages|apps)[\\\\/].*\\.tsx?$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/hook-boundaries.ts",
+        "timeout": 60
+      }
+    }
+  ]
+}

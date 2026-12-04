@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "entropy-experience-qa",
+  "version": "1.0.0",
+  "description": "Read-only experience QA procedure for the ENTROPY apps Clockspire and Gilded Abyss: journeys, states, accessibility, responsiveness and temporal invariants. Skills only; development-time guidance with no tools, agents, MCP servers or hooks.",
+  "author": {
+    "name": "Ashita Phulwani"
+  },
+  "keywords": ["entropy", "clockspire", "gilded abyss", "experience qa", "app experience review"]
+}

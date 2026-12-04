@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ticks-workshop",
+  "version": "1.0.0",
+  "description": "Tick's Workshop: ENTROPY engineering procedures for adding a replayable policy scenario, recording a camera or microphone device trial, and recording a decision with an honest status. Skills only; development-time guidance with no tools, agents, MCP servers or hooks.",
+  "author": {
+    "name": "Ashita Phulwani"
+  },
+  "keywords": ["entropy", "tick", "policy replay", "device trial", "decision record", "adr"]
+}
